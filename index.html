@@ -1,0 +1,365 @@
+
+<!doctype html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>CHRISTMAS RADIO｜聖誕復古音樂電台</title>
+
+  <meta name="description" content="CHRISTMAS RADIO - A Retro Christmas Music Station">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body data-page="home">
+
+  <!-- HEADER -->
+  <header class="site-header">
+
+    <a href="index.html" class="logo">
+      CHRISTMAS<span>RADIO</span>
+    </a>
+
+    <nav class="main-nav">
+      <a href="index.html" class="active">HOME</a>
+      <a href="detail.html">CHRISTMAS GUIDE</a>
+    </nav>
+
+  </header>
+
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero">
+
+      <p class="eyebrow">★ WELCOME TO THE WINTER MUSIC STATION ★</p>
+
+      <h1>
+        MERRY<br>
+        CHRISTMAS!
+      </h1>
+
+      <p class="hero-subtitle">
+        A LITTLE MUSIC, A LITTLE MAGIC.
+      </p>
+
+      <a href="#player" class="pixel-button">
+        START LISTENING ▶
+      </a>
+
+      <div class="hero-decoration">
+        ❄　★　❄　★　❄
+      </div>
+
+    </section>
+
+
+    <!-- PLAYER -->
+    <section class="player-section section-wrap" id="player">
+
+      <div class="section-heading">
+
+        <p class="eyebrow">NOW PLAYING</p>
+
+        <h2>WINAMP 2.95</h2>
+
+        <p>CHRISTMAS PIXEL MUSIC STATION</p>
+
+      </div>
+
+
+      <div class="winamp-window">
+
+        <!-- TITLE BAR -->
+        <div class="window-titlebar">
+
+          <span>🎄 CHRISTMAS WINAMP 2.95</span>
+
+          <div class="window-controls">
+            <span>_</span>
+            <span>□</span>
+            <span>×</span>
+          </div>
+
+        </div>
+
+
+        <div class="winamp-content">
+
+          <!-- VISUALIZER -->
+          <div class="visualizer-frame">
+
+            <canvas id="visualizer"></canvas>
+
+            <div class="visualizer-label">
+              MILKDROP VISUALIZER
+            </div>
+
+            <div class="visualizer-center" id="visualizerMessage">
+              CHRISTMAS RADIO
+            </div>
+
+          </div>
+
+
+          <!-- TRACK DISPLAY -->
+          <div class="player-display">
+
+            <div class="track-info">
+
+              <span class="playing-label">
+                NOW PLAYING
+              </span>
+
+              <strong id="currentTitle">
+                CHRISTMAS RADIO
+              </strong>
+
+              <small id="currentArtist">
+                SELECT A SONG TO BEGIN
+              </small>
+
+            </div>
+
+
+            <div class="time-display">
+
+              <span id="currentTime">00:00</span>
+
+              <span id="duration">00:00</span>
+
+            </div>
+
+
+            <input
+              type="range"
+              id="progress"
+              min="0"
+              max="100"
+              value="0"
+              aria-label="播放進度"
+            >
+
+
+            <div class="player-controls">
+
+              <button id="prevBtn" aria-label="上一首">
+                ◀◀
+              </button>
+
+              <button id="playBtn" class="play-control" aria-label="播放">
+                ▶
+              </button>
+
+              <button id="stopBtn" aria-label="停止">
+                ■
+              </button>
+
+              <button id="nextBtn" aria-label="下一首">
+                ▶▶
+              </button>
+
+            </div>
+
+
+            <div class="volume-control">
+
+              <span>VOL</span>
+
+              <input
+                type="range"
+                id="volume"
+                min="0"
+                max="100"
+                value="70"
+                aria-label="音量"
+              >
+
+              <span>♫</span>
+
+            </div>
+
+          </div>
+
+
+          <!-- YOUTUBE PLAYER -->
+          <div class="youtube-area">
+
+            <div class="youtube-heading">
+              <span>YOUTUBE MUSIC SOURCE</span>
+              <span class="youtube-status" id="youtubeStatus">
+                WAITING
+              </span>
+            </div>
+
+            <div class="youtube-frame">
+
+              <div id="youtubePlayer">
+                YouTube Player Loading...
+              </div>
+
+            </div>
+
+            <p class="youtube-note">
+              使用 YouTube 官方播放器播放歌曲。
+            </p>
+
+          </div>
+
+
+          <!-- STATUS -->
+          <div class="player-status" id="playerStatus">
+            ▶ READY TO PLAY - SELECT YOUR CHRISTMAS SONG.
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- PLAYLIST -->
+    <section class="playlist-section section-wrap">
+
+      <div class="section-heading">
+
+        <p class="eyebrow">MUSIC COLLECTION</p>
+
+        <h2>CHRISTMAS PLAYLIST</h2>
+
+        <p>CHOOSE YOUR FAVORITE CHRISTMAS SOUND.</p>
+
+      </div>
+
+
+      <div class="category-tabs" id="categoryTabs">
+
+        <button class="category-btn active" data-category="all">
+          ALL SONGS
+        </button>
+
+        <button class="category-btn" data-category="classic">
+          CLASSIC
+        </button>
+
+        <button class="category-btn" data-category="jazz">
+          JAZZ & SWING
+        </button>
+
+        <button class="category-btn" data-category="pop">
+          CHRISTMAS POP
+        </button>
+
+        <button class="category-btn" data-category="winter">
+          WINTER LOFI
+        </button>
+
+      </div>
+
+
+      <div class="playlist-list" id="playlist">
+
+        <p class="loading-text">
+          LOADING PLAYLIST...
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- ABOUT -->
+    <section class="about-section section-wrap">
+
+      <div class="about-image">
+
+        <div class="pixel-tree">🎄</div>
+
+        <span>EST. DECEMBER 25</span>
+
+      </div>
+
+
+      <div class="about-text">
+
+        <p class="eyebrow">ABOUT THIS STATION</p>
+
+        <h2>
+          LET THE MUSIC<br>
+          BRING CHRISTMAS.
+        </h2>
+
+        <p>
+          聖誕節不只有交換禮物與裝飾，
+          也有許多陪伴人們度過冬日的音樂。
+
+          這裡是一座復古聖誕音樂電台，
+          收藏經典旋律與冬日節慶的美好時光。
+        </p>
+
+        <a href="detail.html" class="text-link">
+          EXPLORE CHRISTMAS GUIDE →
+        </a>
+
+      </div>
+
+    </section>
+
+
+    <!-- KNOWLEDGE PREVIEW -->
+    <section class="knowledge-preview section-wrap">
+
+      <p class="eyebrow">DID YOU KNOW?</p>
+
+      <h2>A LITTLE CHRISTMAS KNOWLEDGE</h2>
+
+      <div class="knowledge-preview-card">
+
+        <span class="knowledge-icon">★</span>
+
+        <div>
+          <h3>為什麼聖誕節會有聖誕樹？</h3>
+
+          <p>
+            聖誕樹的傳統與歐洲冬季常綠植物的象徵有關。
+          </p>
+        </div>
+
+        <a href="detail.html?category=symbols" class="pixel-button">
+          READ MORE
+        </a>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+
+    <p>CHRISTMAS RADIO</p>
+
+    <small>
+      MADE WITH PIXELS & CHRISTMAS SPIRIT. © 2026
+    </small>
+
+    <a href="#">BACK TO TOP ↑</a>
+
+  </footer>
+
+
+  <script src="script.js"></script>
+
+</body>
+</html>

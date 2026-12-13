@@ -1,0 +1,223 @@
+
+{
+  "site": {
+    "title": "CHRISTMAS RADIO",
+    "subtitle": "A LITTLE MUSIC, A LITTLE MAGIC"
+  },
+
+  "songs": [
+    {
+      "id": 1,
+      "title": "Jingle Bells",
+      "artist": "Christmas Classic",
+      "category": "classic",
+      "categoryLabel": "CLASSIC",
+      "youtubeId": "3CWJNqyub3o"
+    },
+    {
+      "id": 2,
+      "title": "We Wish You a Merry Christmas",
+      "artist": "Traditional",
+      "category": "classic",
+      "categoryLabel": "CLASSIC",
+      "youtubeId": "g-OF7KGyDis"
+    },
+    {
+      "id": 3,
+      "title": "Silent Night",
+      "artist": "Traditional",
+      "category": "classic",
+      "categoryLabel": "CLASSIC",
+      "youtubeId": "nEH7_2c644Q"
+    },
+    {
+      "id": 4,
+      "title": "Let It Snow! Let It Snow! Let It Snow!",
+      "artist": "Dean Martin",
+      "category": "jazz",
+      "categoryLabel": "JAZZ & SWING",
+      "youtubeId": "3nvXwsuwL8k"
+    },
+    {
+      "id": 5,
+      "title": "The Christmas Song",
+      "artist": "Nat King Cole",
+      "category": "jazz",
+      "categoryLabel": "JAZZ & SWING",
+      "youtubeId": "wKhRnZZ0cJI"
+    },
+    {
+      "id": 6,
+      "title": "Last Christmas",
+      "artist": "Wham!",
+      "category": "pop",
+      "categoryLabel": "CHRISTMAS POP",
+      "youtubeId": "E8gmARGvPlI"
+    },
+    {
+      "id": 7,
+      "title": "All I Want for Christmas Is You",
+      "artist": "Mariah Carey",
+      "category": "pop",
+      "categoryLabel": "CHRISTMAS POP",
+      "youtubeId": "yXQViqx6GMY"
+    },
+    {
+      "id": 8,
+      "title": "Winter Wonderland",
+      "artist": "Traditional",
+      "category": "winter",
+      "categoryLabel": "WINTER LOFI",
+      "youtubeId": "wxVpmPBxrT0"
+    }
+  ],
+
+  "categories": [
+    {
+      "id": "traditions",
+      "title": "CHRISTMAS TRADITIONS",
+      "subtitle": "DISCOVER THE ORIGIN OF CHRISTMAS.",
+      "articleTitle": "聖誕節的由來",
+      "description": "聖誕節是每年 12 月 25 日慶祝耶穌基督誕生的節日。隨著時間發展，聖誕節逐漸融合不同地區的文化與習俗，成為世界各地廣泛慶祝的節日。從家庭聚會、交換禮物到聖誕裝飾，每個地方都有自己的節慶方式。"
+    },
+    {
+      "id": "symbols",
+      "title": "CHRISTMAS SYMBOLS",
+      "subtitle": "THE MEANING BEHIND CHRISTMAS DECORATIONS.",
+      "articleTitle": "聖誕節的代表符號",
+      "description": "聖誕樹、星星、鈴鐺、麋鹿與聖誕老人，都是常見的聖誕節象徵。這些符號來自不同時代與文化，逐漸成為人們辨認聖誕節的重要視覺元素。"
+    },
+    {
+      "id": "music",
+      "title": "CHRISTMAS MUSIC",
+      "subtitle": "LET THE CHRISTMAS MUSIC PLAY.",
+      "articleTitle": "聖誕歌曲的魅力",
+      "description": "聖誕歌曲有著不同的音樂風格，從傳統頌歌、爵士樂到現代流行歌曲，都留下許多經典旋律。音樂讓節慶氣氛更加鮮明，也成為許多人記憶中不可或缺的聖誕元素。"
+    },
+    {
+      "id": "stories",
+      "title": "WINTER STORIES",
+      "subtitle": "LITTLE STORIES FOR A COLD WINTER.",
+      "articleTitle": "冬日裡的節慶故事",
+      "description": "冬季是許多文化中充滿節慶與故事的季節。從雪景、燭光到家人團聚，人們透過各種傳統與活動，在寒冷的日子裡創造溫暖的回憶。"
+    }
+  ],
+
+  "knowledge": [
+    {
+      "id": 1,
+      "category": "traditions",
+      "question": "聖誕節固定在哪一天？",
+      "answer": "每年 12 月 25 日。聖誕節是基督教紀念耶穌基督誕生的節日。"
+    },
+    {
+      "id": 2,
+      "category": "traditions",
+      "question": "聖誕節前一天稱為什麼？",
+      "answer": "12 月 24 日稱為平安夜，也就是 Christmas Eve。"
+    },
+    {
+      "id": 3,
+      "category": "traditions",
+      "question": "交換禮物是聖誕節常見活動嗎？",
+      "answer": "是的。交換禮物已成為許多地區聖誕節的重要社交習俗。"
+    },
+    {
+      "id": 4,
+      "category": "symbols",
+      "question": "聖誕樹常見的樹種是什麼？",
+      "answer": "常見的有冷杉、雲杉與松樹等常綠樹種。"
+    },
+    {
+      "id": 5,
+      "category": "symbols",
+      "question": "聖誕樹頂端的星星代表什麼？",
+      "answer": "常與伯利恆之星的基督教故事連結。"
+    },
+    {
+      "id": 6,
+      "category": "symbols",
+      "question": "聖誕老人常見的交通工具是什麼？",
+      "answer": "由馴鹿拉著的雪橇，是聖誕老人故事中的經典形象。"
+    },
+    {
+      "id": 7,
+      "category": "music",
+      "question": "Jingle Bells 最初是聖誕歌曲嗎？",
+      "answer": "它最初並不是專為聖誕節創作，而是與冬季雪橇活動有關的歌曲。"
+    },
+    {
+      "id": 8,
+      "category": "music",
+      "question": "Silent Night 最初使用什麼語言創作？",
+      "answer": "它最初以德文創作，原名為 Stille Nacht。"
+    },
+    {
+      "id": 9,
+      "category": "music",
+      "question": "Last Christmas 是哪個團體的作品？",
+      "answer": "由英國流行雙人組合 Wham! 發行。"
+    },
+    {
+      "id": 10,
+      "category": "stories",
+      "question": "冬至通常是什麼時候？",
+      "answer": "冬至通常落在每年 12 月 21 日或 22 日，是北半球白晝最短的一天。"
+    },
+    {
+      "id": 11,
+      "category": "stories",
+      "question": "雪花通常有幾個主要分支？",
+      "answer": "常見雪晶具有六重對稱結構，但實際形態會因環境而有不同變化。"
+    },
+    {
+      "id": 12,
+      "category": "stories",
+      "question": "為什麼冬季常讓人聯想到熱飲？",
+      "answer": "熱飲能帶來溫暖感受，也常與冬季聚會及節慶文化連結。"
+    }
+  ],
+
+  "quiz": [
+    {
+      "question": "聖誕節是每年的哪一天？",
+      "options": [
+        "12 月 24 日",
+        "12 月 25 日",
+        "12 月 31 日"
+      ],
+      "answer": 1,
+      "explanation": "聖誕節定於每年 12 月 25 日。"
+    },
+    {
+      "question": "聖誕樹頂端常見的裝飾是什麼？",
+      "options": [
+        "星星",
+        "月亮",
+        "太陽"
+      ],
+      "answer": 0,
+      "explanation": "星星常與伯利恆之星的故事連結。"
+    },
+    {
+      "question": "Jingle Bells 最初並非專為哪個節日創作？",
+      "options": [
+        "萬聖節",
+        "聖誕節",
+        "中秋節"
+      ],
+      "answer": 1,
+      "explanation": "這首歌最初與冬季雪橇活動有關。"
+    },
+    {
+      "question": "Last Christmas 是哪個團體的作品？",
+      "options": [
+        "The Beatles",
+        "Wham!",
+        "ABBA"
+      ],
+      "answer": 1,
+      "explanation": "Last Christmas 是英國組合 Wham! 的經典歌曲。"
+    }
+  ]
+}
