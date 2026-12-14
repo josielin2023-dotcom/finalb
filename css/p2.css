@@ -1349,3 +1349,15 @@ a:focus-visible,
 .snowflake:nth-child(13) { left: 90%; animation-duration: 11.5s;animation-delay: 1.2s;width: 4px; height: 4px; }
 .snowflake:nth-child(14) { left: 95%; animation-duration: 8s;  animation-delay: 3.8s; width: 6px; height: 6px; }
 .snowflake:nth-child(15) { left: 48%; animation-duration: 9s;  animation-delay: 5s;   width: 5px; height: 5px; }
+
+/* 播放器填滿左右空間 */
+.winamp-container,
+.guide {
+    width: calc(100% - 32px);   /* 左右各留 16px */
+    max-width: none;            /* 解除 1050px 上限 */
+}
+
+/* 讓視覺畫面與影片同比例、高度對齊 */
+.milkdrop-visualizer-frame {
+    aspect-ratio: 16 / 9;
+}
