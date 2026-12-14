@@ -3,387 +3,457 @@
 <html lang="zh-Hant">
 
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>今天吃什麼？WHAT TO EAT</title>
+    <meta name="theme-color" content="#183d80">
+    <meta name="description" content="MY PIXEL WINAMP PLAYLIST - 復古音樂播放器與手繪像素音樂故事">
 
-<meta name="description" content="今天不知道吃什麼？一起探索主食、甜點與原型食物，找到今天的美味靈感。">
+    <title>MY PIXEL WINAMP PLAYLIST</title>
 
-<!-- Google Fonts -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- =================================
+         CSS
+    ================================== -->
+    <link href="css/style.css" rel="stylesheet" type="text/css">
 
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Noto+Serif+TC:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Website Icon -->
+    <link rel="icon" type="image/png" href="images/LOGO.png">
 
-<!-- Swiper -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css">
+    <!-- =================================
+         jQuery
+    ================================== -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 
-<!-- CSS -->
-<link href="css/p2.css" rel="stylesheet">
-
-<!-- JS -->
-<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
-
-<script src="js/p2.js" defer></script>
-<script src="js/main.js" defer></script>
+    <!-- =================================
+         Main JavaScript
+    ================================== -->
+    <script src="js/script.js" defer></script>
 
 </head>
 
 
 <body id="gototop">
 
-<!-- =================================
-     HEADER
-================================= -->
 
-<header>
+    <!-- =================================
+         01. STICKY HEADER
+         Logo + Hamburger + Navigation
+    ================================== -->
 
-    <div class="logo">
-        <a href="#gototop">
+    <div class="site-sticky-header">
 
-            <span class="logo-en">WHAT TO EAT</span>
+        <!-- HEADER -->
+        <header>
 
-            <span class="logo-zh">今天吃什麼？</span>
+            <!-- Logo -->
+            <div class="logo">
+                <a href="#gototop" aria-label="回到首頁">
 
-        </a>
+                    <img
+                        src="images/LOGO.png"
+                        class="pixel-img"
+                        alt="MY PIXEL WINAMP"
+                    >
+
+                </a>
+            </div>
+
+
+            <!-- Mobile Hamburger Menu -->
+            <button
+                type="button"
+                class="menu"
+                aria-label="開啟選單"
+                aria-expanded="false"
+                aria-controls="mainNav"
+            >
+
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 -960 960 960"
+                    aria-hidden="true"
+                >
+
+                    <path
+                        d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z"
+                        fill="currentColor"
+                    />
+
+                </svg>
+
+            </button>
+
+        </header>
+
+
+        <!-- NAVIGATION -->
+        <!-- 由 ex5.js 載入 nav.html -->
+
+        <nav
+            id="mainNav"
+            aria-label="主要導覽"
+        ></nav>
+
     </div>
 
 
-    <!-- Mobile Menu -->
-    <button class="menu" id="menuBtn"
-        aria-label="開啟選單"
-        aria-expanded="false"
-        aria-controls="nav">
 
-        <svg xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round">
+    <!-- =================================
+         02. MAIN CONTENT
+    ================================== -->
 
-            <path d="M3 6h18M3 12h18M3 18h18"/>
-
-        </svg>
-
-    </button>
-
-</header>
+    <main>
 
 
-<!-- =================================
-     NAV
-================================= -->
+        <!-- =================================
+             WINAMP PLAYER
+        ================================== -->
 
-<nav id="nav"></nav>
+        <section
+            class="winamp-container"
+            id="winampPlayer"
+            aria-label="Winamp 音樂播放器"
+        >
 
 
-<!-- =================================
-     HERO / SWIPER
-================================= -->
+            <!-- WINAMP TITLE BAR -->
 
-<div class="swiper mySwiper">
+            <div class="winamp-titlebar">
 
-    <div class="swiper-wrapper">
-
-        <div class="swiper-slide">
-
-            <img
-                src="images/christmas-bg.jpg"
-                alt="美味料理與食材"
-                fetchpriority="high">
-
-            <div class="hero-overlay"></div>
-
-            <div class="hero-content">
-
-                <span class="hero-tag">
-                    TODAY'S MENU / 每日食堂
+                <span>
+                    WINAMP 2.95 - PIXEL MUSIC STATION
                 </span>
 
-                <h1>今天吃什麼？</h1>
+                <div
+                    class="winamp-window-controls"
+                    aria-hidden="true"
+                >
 
-                <p>
-                    GOOD FOOD, GOOD MOOD.
-                    <br>
-                    每一餐，都是生活的小確幸。
-                </p>
+                    <span>[ _ ]</span>
+                    <span>[ □ ]</span>
+                    <span>[ X ]</span>
 
-                <a href="#product" class="hero-button">
-                    FIND YOUR FOOD ↓
-                </a>
-
-            </div>
-
-            <span class="hero-number">NO. 000</span>
-
-        </div>
-
-        <div class="swiper-slide">
-
-            <img
-                src="images/flower2.png"
-                alt="美味料理與食材"
-                fetchpriority="high">
-
-            <div class="hero-overlay"></div>
-
-            <div class="hero-content">
-
-                <span class="hero-tag">
-                    TODAY'S MENU / 每日食堂
-                </span>
-
-                <h1>便當？</h1>
-
-                <p>
-                    GOOD FOOD, GOOD MOOD.
-                    <br>
-                    每一餐，都是生活的小確幸。
-                </p>
-
-                <a href="#product" class="hero-button">
-                    FIND YOUR FOOD ↓
-                </a>
+                </div>
 
             </div>
 
-            <span class="hero-number">NO. 001</span>
-
-        </div>
 
 
-        <div class="swiper-slide">
+            <!-- =================================
+                 PLAYER BODY
+            ================================== -->
 
-            <img
-                src="images/flower3.png"
-                alt="美味料理與食材"
-                fetchpriority="high">
+            <div class="winamp-body">
 
-            <div class="hero-overlay"></div>
 
-            <div class="hero-content">
+                <!-- =================================
+                     LEFT: MILKDROP VISUALIZER
+                ================================== -->
 
-                <span class="hero-tag">
-                    TODAY'S MENU / 每日食堂
-                </span>
+                <div class="winamp-screen-box">
 
-                <h1>甜點？</h1>
 
-                <p>
-                    GOOD FOOD, GOOD MOOD.
-                    <br>
-                    每一餐，都是生活的小確幸。
-                </p>
+                    <!-- MilkDrop Canvas -->
 
-                <a href="#product" class="hero-button">
-                    FIND YOUR FOOD ↓
-                </a>
+                    <div class="milkdrop-visualizer-frame">
+
+                        <canvas
+                            id="milkdropCanvas"
+                            width="1000"
+                            height="500"
+                            aria-label="MilkDrop 音樂視覺化畫面"
+                        ></canvas>
+
+                    </div>
+
+
+                    <!-- MilkDrop Status -->
+
+                    <div
+                        id="milkdropStatus"
+                        class="milkdrop-status"
+                        role="status"
+                        aria-live="polite"
+                    >
+
+                        MILKDROP LOADING...
+
+                    </div>
+
+
+                    <!-- MilkDrop Controls -->
+
+                    <div class="milkdrop-controls">
+
+
+                        <button
+                            type="button"
+                            id="milkdropPlay"
+                        >
+
+                            ▶ PLAY DEMO SOUND
+
+                        </button>
+
+
+                        <button
+                            type="button"
+                            id="milkdropStop"
+                        >
+
+                            ■ STOP
+
+                        </button>
+
+
+                        <button
+                            type="button"
+                            id="milkdropNext"
+                        >
+
+                            ↻ NEXT VISUAL
+
+                        </button>
+
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================
+                     RIGHT: YOUTUBE PLAYER
+                ================================== -->
+
+                <div class="winamp-right-box">
+
+
+                    <!-- YouTube Video -->
+
+                    <div class="winamp-yt-box">
+
+                        <iframe
+                            id="ytPlayer"
+                            src="about:blank"
+                            title="YouTube 音樂播放器"
+                            allow="autoplay; encrypted-media; picture-in-picture"
+                            referrerpolicy="strict-origin-when-cross-origin"
+                            allowfullscreen
+                        ></iframe>
+
+                    </div>
+
+
+                    <!-- NOW PLAYING MARQUEE -->
+
+                    <div
+                        id="winamp-marquee"
+                        class="winamp-marquee"
+                        aria-live="polite"
+                    >
+
+                        <span>
+                            ▶ READY TO PLAY - 點擊下方歌曲開始播放音樂...
+                        </span>
+
+                    </div>
+
+
+                </div>
+                <!-- END RIGHT PLAYER -->
+
 
             </div>
-
-            <span class="hero-number">NO. 002</span>
-
-        </div>
-
-<div class="swiper-slide">
-
-            <img
-                src="images/flower4.png"
-                alt="美味料理與食材"
-                fetchpriority="high">
-
-            <div class="hero-overlay"></div>
-
-            <div class="hero-content">
-
-                <span class="hero-tag">
-                    TODAY'S MENU / 每日食堂
-                </span>
-
-                <h1>蔬果？</h1>
-
-                <p>
-                    GOOD FOOD, GOOD MOOD.
-                    <br>
-                    每一餐，都是生活的小確幸。
-                </p>
-
-                <a href="#product" class="hero-button">
-                    FIND YOUR FOOD ↓
-                </a>
-
-            </div>
-
-            <span class="hero-number">NO. 003</span>
-
-        </div>
-
-    </div>
-
-    <div class="swiper-pagination"></div>
-
-</div>
+            <!-- END WINAMP BODY -->
 
 
-<!-- =================================
-     MAIN CONTENT
-================================= -->
+        </section>
+        <!-- END WINAMP PLAYER -->
 
-<main id="about">
 
-    <section>
 
-        <!-- Section Heading -->
+        <!-- =================================
+             03. ABOUT SECTION
+        ================================== -->
 
-        <div class="section-heading">
+        <section
+            class="about-section"
+            id="about"
+        >
 
-            <div class="section-en">
-                WHAT'S ON THE TABLE?
-            </div>
+            <h2>ABOUT THIS PROJECT</h2>
 
-            <h2>今天的美味提案</h2>
 
             <p>
-                從日常主食到療癒甜點，
-                找到屬於你的美味時刻。
+                MY PIXEL WINAMP PLAYLIST
             </p>
 
-            <div class="heading-decoration">
-                ━━━━━━━━━ ✳ ━━━━━━━━━
-            </div>
 
-        </div>
+            <p>
+                Music is more than just sound. It is a collection of memories, emotions, and moments that stay with us through time.
 
+                Inspired by the classic Winamp player, this project brings together the nostalgic aesthetics of Windows 98, pixel art.
+            </p>
 
-        <!-- Category -->
-
-        <aside id="product" aria-label="食物分類">
-
-            <button class="list active"
-                type="button"
-                data-file="staple">
-
-                <span class="category-en">01 / MAIN</span>
-                <span>主食</span>
-
-            </button>
+        </section>
+        <!-- END ABOUT SECTION -->
 
 
-            <button class="list"
-                type="button"
-                data-file="dessert">
 
-                <span class="category-en">02 / SWEET</span>
-                <span>甜點</span>
+        <!-- =================================
+             04. PLAYLIST SECTION
+        ================================== -->
 
-            </button>
-
-
-            <button class="list"
-                type="button"
-                data-file="nature">
-
-                <span class="category-en">03 / NATURAL</span>
-                <span>原型食物</span>
-
-            </button>
-
-        </aside>
+        <section
+            class="playlist-section"
+            id="playlistSection"
+        >
 
 
-        <!-- Article -->
+            <!-- Playlist Heading -->
 
-        <article>
+            <h1>
+                PLAYLIST &amp; MEMORIES
+            </h1>
 
-            <div class="content" id="content">
 
-                <div class="loading">
-                    <span class="loading-icon">✳</span>
-                    <p>正在準備今日菜單...</p>
+            <!-- Playlist Subtitle -->
+
+            <p class="playlist-subtitle">
+
+                CLICK A SONG BELOW TO PLAY MUSIC.
+
+            </p>
+
+
+
+            <!-- =================================
+                 CATEGORY NAVIGATION
+            ================================== -->
+
+            <aside aria-label="歌曲分類">
+
+
+                <button
+                    type="button"
+                    class="list active"
+                    data-file="all"
+                    aria-pressed="true"
+                >
+
+                    全部神曲
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="list"
+                    data-file="90s"
+                    aria-pressed="false"
+                >
+
+                    90s 搖滾
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="list"
+                    data-file="7080s"
+                    aria-pressed="false"
+                >
+
+                    經典傳奇
+
+                </button>
+
+
+            </aside>
+
+
+
+            <!-- =================================
+                 SONG PLAYLIST GRID
+                 Cards generated by JavaScript
+            ================================== -->
+
+            <article
+                id="playlistGrid"
+                class="playlist-grid"
+                aria-label="歌曲清單"
+                aria-live="polite"
+            >
+
+                <div class="content">
+
+                    <p>
+                        ▶ LOADING PLAYLIST...
+                    </p>
+
                 </div>
 
-            </div>
+            </article>
 
 
-            <!-- Card Template -->
-
-            <template id="card-template">
-
-                <div class="card">
-
-                    <a data-field="link" target="_blank"
-                        rel="noopener noreferrer">
-
-                        <div class="imagebox">
-
-                            <img data-field="image" alt="" loading="lazy">
-
-                            <span class="card-number"></span>
-
-                        </div>
-
-                        <div class="card-info">
-
-                            <div class="card-category">
-                                TODAY'S PICK
-                            </div>
-
-                            <h3 data-field="title"></h3>
-
-                            <div class="card-details">
-
-                                <span class="detail-label">食材</span>
-                                <span data-field="material"></span>
-
-                                <span class="detail-label">份量</span>
-                                <span data-field="size"></span>
-
-                                <span class="detail-label">價格</span>
-                                <span data-field="cost"></span>
-
-                            </div>
-
-                            <div class="card-more">
-                                DISCOVER MORE →
-                            </div>
-
-                        </div>
-
-                    </a>
-
-                </div>
-
-            </template>
-
-        </article>
-
-    </section>
-
-</main>
+        </section>
+        <!-- END PLAYLIST SECTION -->
 
 
-<!-- =================================
-     BACK TO TOP
-================================= -->
-
-<div class="totopbt">
-
-    <a href="#gototop" aria-label="回到頂部">
-        ↑
-    </a>
-
-</div>
+    </main>
+    <!-- END MAIN CONTENT -->
 
 
-<!-- =================================
-     FOOTER
-================================= -->
 
-<footer id="contact"></footer>
+    <!-- =================================
+         05. BACK TO TOP
+    ================================== -->
+
+    <div class="totopbt">
+
+        <a
+            href="#gototop"
+            aria-label="回到頁面頂端"
+        >
+
+            TOP ↑
+
+        </a>
+
+    </div>
+
+
+
+    <!-- =================================
+         06. FOOTER
+    ================================== -->
+
+    <footer>
+
+        <p>
+            MY PIXEL WINAMP PLAYLIST
+        </p>
+
+        <p>
+            MADE WITH PIXELS &amp; MEMORIES.
+        </p>
+
+    </footer>
+
+
+
+    <!-- =================================
+         07. MILKDROP MODULE
+    ================================== -->
+
+    <script
+        type="module"
+        src="js/milkdrop.js"
+    ></script>
 
 
 </body>
+
 </html>
