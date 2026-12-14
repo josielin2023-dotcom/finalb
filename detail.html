@@ -3,205 +3,387 @@
 <html lang="zh-Hant">
 
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>CHRISTMAS GUIDE｜聖誕知識收藏</title>
+<title>今天吃什麼？WHAT TO EAT</title>
 
-  <meta name="description" content="Explore Christmas traditions, symbols and music.">
+<meta name="description" content="今天不知道吃什麼？一起探索主食、甜點與原型食物，找到今天的美味靈感。">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Noto+Serif+TC:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css">
+<!-- Swiper -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css">
+
+<!-- CSS -->
+<link href="css/p2.css" rel="stylesheet">
+
+<!-- JS -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+
+<script src="js/p2.js" defer></script>
+<script src="js/main.js" defer></script>
+
 </head>
 
 
-<body data-page="detail">
+<body id="gototop">
 
-  <!-- HEADER -->
-  <header class="site-header">
+<!-- =================================
+     HEADER
+================================= -->
 
-    <a href="index.html" class="logo">
-      CHRISTMAS<span>RADIO</span>
+<header>
+
+    <div class="logo">
+        <a href="#gototop">
+
+            <span class="logo-en">WHAT TO EAT</span>
+
+            <span class="logo-zh">今天吃什麼？</span>
+
+        </a>
+    </div>
+
+
+    <!-- Mobile Menu -->
+    <button class="menu" id="menuBtn"
+        aria-label="開啟選單"
+        aria-expanded="false"
+        aria-controls="nav">
+
+        <svg xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round">
+
+            <path d="M3 6h18M3 12h18M3 18h18"/>
+
+        </svg>
+
+    </button>
+
+</header>
+
+
+<!-- =================================
+     NAV
+================================= -->
+
+<nav id="nav"></nav>
+
+
+<!-- =================================
+     HERO / SWIPER
+================================= -->
+
+<div class="swiper mySwiper">
+
+    <div class="swiper-wrapper">
+
+        <div class="swiper-slide">
+
+            <img
+                src="images/christmas-bg.jpg"
+                alt="美味料理與食材"
+                fetchpriority="high">
+
+            <div class="hero-overlay"></div>
+
+            <div class="hero-content">
+
+                <span class="hero-tag">
+                    TODAY'S MENU / 每日食堂
+                </span>
+
+                <h1>今天吃什麼？</h1>
+
+                <p>
+                    GOOD FOOD, GOOD MOOD.
+                    <br>
+                    每一餐，都是生活的小確幸。
+                </p>
+
+                <a href="#product" class="hero-button">
+                    FIND YOUR FOOD ↓
+                </a>
+
+            </div>
+
+            <span class="hero-number">NO. 000</span>
+
+        </div>
+
+        <div class="swiper-slide">
+
+            <img
+                src="images/flower2.png"
+                alt="美味料理與食材"
+                fetchpriority="high">
+
+            <div class="hero-overlay"></div>
+
+            <div class="hero-content">
+
+                <span class="hero-tag">
+                    TODAY'S MENU / 每日食堂
+                </span>
+
+                <h1>便當？</h1>
+
+                <p>
+                    GOOD FOOD, GOOD MOOD.
+                    <br>
+                    每一餐，都是生活的小確幸。
+                </p>
+
+                <a href="#product" class="hero-button">
+                    FIND YOUR FOOD ↓
+                </a>
+
+            </div>
+
+            <span class="hero-number">NO. 001</span>
+
+        </div>
+
+
+        <div class="swiper-slide">
+
+            <img
+                src="images/flower3.png"
+                alt="美味料理與食材"
+                fetchpriority="high">
+
+            <div class="hero-overlay"></div>
+
+            <div class="hero-content">
+
+                <span class="hero-tag">
+                    TODAY'S MENU / 每日食堂
+                </span>
+
+                <h1>甜點？</h1>
+
+                <p>
+                    GOOD FOOD, GOOD MOOD.
+                    <br>
+                    每一餐，都是生活的小確幸。
+                </p>
+
+                <a href="#product" class="hero-button">
+                    FIND YOUR FOOD ↓
+                </a>
+
+            </div>
+
+            <span class="hero-number">NO. 002</span>
+
+        </div>
+
+<div class="swiper-slide">
+
+            <img
+                src="images/flower4.png"
+                alt="美味料理與食材"
+                fetchpriority="high">
+
+            <div class="hero-overlay"></div>
+
+            <div class="hero-content">
+
+                <span class="hero-tag">
+                    TODAY'S MENU / 每日食堂
+                </span>
+
+                <h1>蔬果？</h1>
+
+                <p>
+                    GOOD FOOD, GOOD MOOD.
+                    <br>
+                    每一餐，都是生活的小確幸。
+                </p>
+
+                <a href="#product" class="hero-button">
+                    FIND YOUR FOOD ↓
+                </a>
+
+            </div>
+
+            <span class="hero-number">NO. 003</span>
+
+        </div>
+
+    </div>
+
+    <div class="swiper-pagination"></div>
+
+</div>
+
+
+<!-- =================================
+     MAIN CONTENT
+================================= -->
+
+<main id="about">
+
+    <section>
+
+        <!-- Section Heading -->
+
+        <div class="section-heading">
+
+            <div class="section-en">
+                WHAT'S ON THE TABLE?
+            </div>
+
+            <h2>今天的美味提案</h2>
+
+            <p>
+                從日常主食到療癒甜點，
+                找到屬於你的美味時刻。
+            </p>
+
+            <div class="heading-decoration">
+                ━━━━━━━━━ ✳ ━━━━━━━━━
+            </div>
+
+        </div>
+
+
+        <!-- Category -->
+
+        <aside id="product" aria-label="食物分類">
+
+            <button class="list active"
+                type="button"
+                data-file="staple">
+
+                <span class="category-en">01 / MAIN</span>
+                <span>主食</span>
+
+            </button>
+
+
+            <button class="list"
+                type="button"
+                data-file="dessert">
+
+                <span class="category-en">02 / SWEET</span>
+                <span>甜點</span>
+
+            </button>
+
+
+            <button class="list"
+                type="button"
+                data-file="nature">
+
+                <span class="category-en">03 / NATURAL</span>
+                <span>原型食物</span>
+
+            </button>
+
+        </aside>
+
+
+        <!-- Article -->
+
+        <article>
+
+            <div class="content" id="content">
+
+                <div class="loading">
+                    <span class="loading-icon">✳</span>
+                    <p>正在準備今日菜單...</p>
+                </div>
+
+            </div>
+
+
+            <!-- Card Template -->
+
+            <template id="card-template">
+
+                <div class="card">
+
+                    <a data-field="link" target="_blank"
+                        rel="noopener noreferrer">
+
+                        <div class="imagebox">
+
+                            <img data-field="image" alt="" loading="lazy">
+
+                            <span class="card-number"></span>
+
+                        </div>
+
+                        <div class="card-info">
+
+                            <div class="card-category">
+                                TODAY'S PICK
+                            </div>
+
+                            <h3 data-field="title"></h3>
+
+                            <div class="card-details">
+
+                                <span class="detail-label">食材</span>
+                                <span data-field="material"></span>
+
+                                <span class="detail-label">份量</span>
+                                <span data-field="size"></span>
+
+                                <span class="detail-label">價格</span>
+                                <span data-field="cost"></span>
+
+                            </div>
+
+                            <div class="card-more">
+                                DISCOVER MORE →
+                            </div>
+
+                        </div>
+
+                    </a>
+
+                </div>
+
+            </template>
+
+        </article>
+
+    </section>
+
+</main>
+
+
+<!-- =================================
+     BACK TO TOP
+================================= -->
+
+<div class="totopbt">
+
+    <a href="#gototop" aria-label="回到頂部">
+        ↑
     </a>
 
-    <nav class="main-nav">
-      <a href="index.html">HOME</a>
-      <a href="detail.html" class="active">CHRISTMAS GUIDE</a>
-    </nav>
+</div>
 
-  </header>
 
+<!-- =================================
+     FOOTER
+================================= -->
 
-  <main>
+<footer id="contact"></footer>
 
-    <!-- HERO -->
-    <section class="detail-hero">
-
-      <p class="eyebrow">
-        CHRISTMAS KNOWLEDGE ARCHIVE
-      </p>
-
-      <h1 id="detailTitle">
-        CHRISTMAS<br>
-        STORIES
-      </h1>
-
-      <p id="detailSubtitle">
-        DISCOVER THE MAGIC OF CHRISTMAS.
-      </p>
-
-    </section>
-
-
-    <!-- GUIDE -->
-    <section class="section-wrap guide-section">
-
-      <div class="section-heading">
-
-        <p class="eyebrow">EXPLORE THE ARCHIVE</p>
-
-        <h2>CHOOSE A CATEGORY</h2>
-
-      </div>
-
-
-      <!-- CATEGORY TABS -->
-      <div class="guide-tabs" id="guideTabs">
-
-        <a href="detail.html?category=traditions" data-category="traditions">
-          TRADITIONS
-        </a>
-
-        <a href="detail.html?category=symbols" data-category="symbols">
-          SYMBOLS
-        </a>
-
-        <a href="detail.html?category=music" data-category="music">
-          MUSIC
-        </a>
-
-        <a href="detail.html?category=stories" data-category="stories">
-          WINTER STORIES
-        </a>
-
-      </div>
-
-
-      <!-- FEATURED ARTICLE -->
-      <article class="featured-article" id="featuredArticle">
-
-        <div class="article-number">
-          01 / FEATURED STORY
-        </div>
-
-        <p class="eyebrow" id="articleEnglishTitle">
-          CHRISTMAS TRADITIONS
-        </p>
-
-        <h2 id="articleTitle">
-          聖誕節的由來
-        </h2>
-
-        <p id="articleDescription"></p>
-
-      </article>
-
-
-      <!-- KNOWLEDGE -->
-      <div class="section-heading knowledge-heading">
-
-        <p class="eyebrow">DID YOU KNOW?</p>
-
-        <h2>CHRISTMAS FACTS</h2>
-
-        <p>點擊卡片，探索更多聖誕小知識。</p>
-
-      </div>
-
-
-      <div class="knowledge-grid" id="knowledgeGrid"></div>
-
-    </section>
-
-
-    <!-- QUIZ -->
-    <section class="quiz-section">
-
-      <div class="section-wrap">
-
-        <p class="eyebrow">
-          CHRISTMAS MINI QUIZ
-        </p>
-
-        <h2>HOW MUCH DO YOU KNOW?</h2>
-
-
-        <div class="quiz-box" id="quizBox">
-
-          <p class="quiz-count" id="quizCount">
-            QUESTION 01
-          </p>
-
-          <h3 id="quizQuestion">
-            載入題目中...
-          </h3>
-
-          <div class="quiz-options" id="quizOptions"></div>
-
-          <p id="quizFeedback" class="quiz-feedback"></p>
-
-          <button
-            id="nextQuestion"
-            class="pixel-button"
-            hidden
-          >
-            下一題 →
-          </button>
-
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <!-- BACK HOME -->
-    <section class="section-wrap back-home">
-
-      <p class="eyebrow">
-        BACK TO THE MUSIC
-      </p>
-
-      <h2>NEED SOME CHRISTMAS MUSIC?</h2>
-
-      <a href="index.html#player" class="pixel-button">
-        RETURN TO RADIO ▶
-      </a>
-
-    </section>
-
-  </main>
-
-
-  <!-- FOOTER -->
-  <footer class="site-footer">
-
-    <p>CHRISTMAS RADIO</p>
-
-    <small>
-      MADE WITH PIXELS & CHRISTMAS SPIRIT. © 2026
-    </small>
-
-    <a href="#">BACK TO TOP ↑</a>
-
-  </footer>
-
-
-  <script src="script.js"></script>
 
 </body>
 </html>
