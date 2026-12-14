@@ -1,101 +1,71 @@
 
 /* =========================================
-   MY PIXEL WINAMP PLAYLIST
-   Windows 98 × Winamp 2.95 × MS Paint
+   WHAT TO EAT
+   Retro Food Magazine Design
 ========================================= */
 
 
 /* =========================================
-   01. GOOGLE FONTS
-========================================= */
-
-@import url('https://fonts.googleapis.com/css2?family=DotGothic16&family=Montserrat:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
-
-
-/* =========================================
-   02. COLOR SYSTEM
+   01. FONT & COLOR
 ========================================= */
 
 :root {
-    --white: #ffffff;
-    --black: #000000;
+    --cream: #ec1919;
+    --cream-dark: #F5EAD7;
 
-    /* Winamp Blue */
-    --blue: #3ae05e;
-    --blue-light: #10d01d;
-    --blue-dark: #8bdf88;
+    --orange: #56ed42;
+    --orange-light: #F28A56;
+    --orange-dark: #B94325;
 
-    /* Windows 98 Silver */
-    --silver: #0bcd4b;
-    --silver-light: #ffaaaa;
-    --silver-dark: #ffffff;
-    --silver-deep: #520101;
+    --red: #A92F25;
+    --yellow: #f6f5f2;
 
-    /* Screen */
-    --screen: #080808;
-    --screen-green: #00ff00;
-    --screen-green-dark: #bbf8bb;
+    --brown: #493126;
+    --brown-light: #806653;
 
-    /* Main Theme */
-    --bg: #e32306;
-    --panel: #c88181;
-    --panel-light: #eeeeee;
-    --text: #202020;
-    --text-muted: #7a4848;
+    --white: #FFFFFF;
+    --line: #E5D4BC;
 
-    /* Pixel Accent */
-    --yellow: #ffff00;
-    --pink: #ff66cc;
-    --red: #ff3333;
+    --font-en: "Montserrat", sans-serif;
+    --font-zh: "Noto Serif TC", serif;
 
-    /* Shadow */
-    --shadow: rgba(0, 0, 0, 0.25);
-
-    /* Typography */
-    --font-main: "Montserrat", "Noto Sans TC", sans-serif;
-    --font-pixel: "DotGothic16", monospace;
-    --font-mono: "DotGothic16", monospace;
-
-    /* Header */
-    --header-height: 100px;
-    --nav-height: 42px;
-    --sticky-header-height: 142px;
+    --swiper-theme-color: var(--orange);
 }
 
 
 /* =========================================
-   03. GLOBAL
+   02. RESET
 ========================================= */
 
 * {
+    margin: 0;
+    padding: 0;
     box-sizing: border-box;
 }
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: calc(var(--sticky-header-height) + 15px);
+    scroll-padding-top: 115px;
 }
 
 body {
-    margin: 0;
-    padding: 0;
-
-    font-family: var(--font-main);
-    font-size: 16px;
-
-    color: var(--text);
-    background: var(--bg);
-
+    width: 100%;
     overflow-x: hidden;
+
+    padding-top: 100px;
+
+    color: var(--brown);
+    background: var(--cream);
+
+    font-family: var(--font-en), var(--font-zh), sans-serif;
+
+    font-size: 16px;
+    line-height: 1.7;
 }
 
-button,
-input {
-    font-family: inherit;
-}
-
-button {
-    color: inherit;
+img {
+    max-width: 100%;
+    display: block;
 }
 
 a {
@@ -103,77 +73,69 @@ a {
     text-decoration: none;
 }
 
-a:hover {
-    color: var(--blue-light);
-}
-
-img {
-    max-width: 100%;
+button {
+    font: inherit;
 }
 
 ::selection {
-    background: var(--blue);
+    background: var(--orange);
     color: var(--white);
-}
-
-.pixel-img,
-.card img {
-    image-rendering: pixelated;
-    image-rendering: crisp-edges;
 }
 
 
 /* =========================================
-   04. STICKY HEADER
-   Logo + Hamburger + Navigation
+   03. HEADER
 ========================================= */
 
-.site-sticky-header {
-    position: sticky;
-    top: 0;
-    z-index: 9999;
-
+header {
     width: 100%;
-
-    background: var(--silver);
-}
-
-/* Header */
-
-.site-sticky-header header {
-    position: relative;
-    z-index: 2;
-
-    width: 100%;
-    min-height: var(--header-height);
+    height: 100px;
 
     display: flex;
-    align-items: center;
     justify-content: center;
+    align-items: center;
 
-    background: var(--silver);
+    position: fixed;
+    top: 0;
+    left: 0;
 
-    border-bottom: 3px solid var(--silver-dark);
+    z-index: 2000;
+
+    background: var(--cream);
+    border-bottom: 1px solid var(--line);
 }
-
-/* Logo */
 
 .logo {
     text-align: center;
 }
 
-.logo img {
-    display: block;
-
-    width: 100px;
-    height: auto;
-
-    padding: 8px;
-
-    image-rendering: pixelated;
+.logo a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1.3;
 }
 
-/* Hamburger Menu */
+.logo-en {
+    font-family: var(--font-en);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 5px;
+    color: var(--orange);
+}
+
+.logo-zh {
+    font-family: var(--font-zh);
+    font-size: 27px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    color: var(--brown);
+}
+
+
+/* =========================================
+   04. MOBILE MENU
+========================================= */
 
 .menu {
     display: none;
@@ -181,24 +143,16 @@ img {
     width: 42px;
     height: 42px;
 
-    padding: 7px;
+    border: none;
+    background: transparent;
 
-    background: var(--silver);
-
-    border: 2px outset var(--silver-light);
-
+    color: var(--orange);
     cursor: pointer;
 }
 
 .menu svg {
-    display: block;
-
     width: 100%;
     height: 100%;
-}
-
-.menu:active {
-    border-style: inset;
 }
 
 
@@ -206,1146 +160,793 @@ img {
    05. NAVIGATION
 ========================================= */
 
-#mainNav {
-    position: relative;
-    top: auto;
-    z-index: 1;
-
+nav {
     width: 100%;
-    min-height: var(--nav-height);
+    height: 50px;
+
+    position: fixed;
+    top: 100px;
+    left: 0;
+
+    z-index: 1999;
 
     display: flex;
     justify-content: center;
     align-items: center;
 
-    background: var(--blue);
-
-    border-top: 2px solid #5c9de0;
-    border-bottom: 3px solid var(--blue-dark);
+    background: var(--orange);
+    box-shadow: 0 3px 10px rgba(73,49,38,.08);
 }
 
-#mainNav a {
-    flex: 0 0 auto;
-
-    padding: 10px 25px;
+nav a {
+    display: block;
+    padding: 12px 28px;
 
     color: var(--white);
 
-    font-family: var(--font-pixel);
-    font-size: 13px;
-    font-weight: bold;
+    font-family: var(--font-zh);
+    font-size: 15px;
+    font-weight: 700;
+
+    transition: .3s;
 }
 
-#mainNav a:hover {
+nav a:hover {
     color: var(--yellow);
+    background: var(--orange-dark);
 }
 
 
 /* =========================================
-   06. WINAMP MAIN PLAYER
+   06. HERO / SWIPER
 ========================================= */
 
-.winamp-container {
-    width: 86%;
-    max-width: 1050px;
-
-    margin: 35px auto;
-    padding: 0;
-
-    color: var(--screen-green);
-    background: #ddddc1;
-
-    border: 4px outset #eeeeee;
-
-    box-shadow:
-        5px 5px 0 rgba(0, 0, 0, 0.25),
-        8px 8px 18px var(--shadow);
-
-    font-family: var(--font-mono);
-
-    overflow: hidden;
-}
-
-
-/* =========================================
-   07. WINAMP TITLE BAR
-========================================= */
-
-.winamp-titlebar {
-    min-height: 32px;
-
-    padding: 5px 10px;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    gap: 10px;
-
-    background: linear-gradient(
-        90deg,
-        #000080 0%,
-        #0000a0 45%,
-        #1084d0 100%
-    );
-
-    color: var(--white);
-
-    font-size: 13px;
-    font-weight: bold;
-    letter-spacing: 0.5px;
-
-    border-bottom: 2px solid #777777;
-}
-
-.winamp-window-controls {
-    display: flex;
-
-    gap: 3px;
-
-    white-space: nowrap;
-    font-family: Arial, sans-serif;
-}
-
-
-/* =========================================
-   08. WINAMP PLAYER BODY
-========================================= */
-
-.winamp-body {
-    display: grid;
-
-    grid-template-columns:
-        minmax(0, 1fr)
-        minmax(0, 1fr);
-
-    align-items: start;
-
-    gap: 12px;
-
-    padding: 14px;
-}
-
-
-/* =========================================
-   09. MILKDROP VISUALIZER
-========================================= */
-
-.winamp-screen-box {
+.swiper {
     width: 100%;
-    min-width: 0;
+    height: 600px;
+    max-height: 75vh;
+    min-height: 380px;
 
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-
-    gap: 9px;
+    background: var(--brown);
 }
 
-/* MilkDrop Frame */
-
-.milkdrop-visualizer-frame {
+.swiper-slide {
     position: relative;
-
-    width: 100%;
-    aspect-ratio: 2 / 1;
-
-    overflow: hidden;
-
-    background: #000000;
-
-    border: 4px inset #777777;
-}
-
-/* MilkDrop Canvas */
-
-#milkdropCanvas {
-    position: absolute;
-    inset: 0;
-
-    display: block;
-
-    width: 100% !important;
-    height: 100% !important;
-
-    max-width: none;
-
-    padding: 0;
-    border: 0;
-
-    background: #000000;
-}
-
-/* Hidden Old Visualizer */
-
-#winampCanvas[hidden],
-#milkdropCanvas[hidden],
-#milkdropControls[hidden] {
-    display: none !important;
-}
-
-
-/* =========================================
-   10. MILKDROP STATUS
-========================================= */
-
-.milkdrop-status {
-    width: 100%;
-    min-height: 30px;
 
     display: flex;
     justify-content: center;
     align-items: center;
 
-    padding: 6px 8px;
-    margin: 0;
-
-    background: #080808;
-
-    border: 2px inset #777777;
-
-    color: var(--screen-green);
-
-    font-family: var(--font-mono);
-    font-size: 11px;
-
-    text-align: center;
-
-    overflow-wrap: anywhere;
-}
-
-
-/* =========================================
-   11. MILKDROP CONTROLS
-========================================= */
-
-.milkdrop-controls {
-    width: 100%;
-
-    display: grid;
-
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-
-    gap: 6px;
-
-    padding: 8px;
-    margin: 0;
-
-    background: #111111;
-
-    border: 3px inset #777777;
-}
-
-.milkdrop-controls button {
-    min-width: 0;
-    min-height: 34px;
-
-    padding: 5px 3px;
-
-    color: var(--black);
-    background: var(--silver);
-
-    border: 2px outset var(--silver-light);
-
-    font-family: var(--font-mono);
-    font-size: 10px;
-    font-weight: bold;
-
-    overflow-wrap: anywhere;
-
-    cursor: pointer;
-}
-
-.milkdrop-controls button:hover {
-    background: var(--screen-green);
-}
-
-.milkdrop-controls button:active {
-    border-style: inset;
-}
-
-
-/* =========================================
-   12. RIGHT PLAYER BOX
-========================================= */
-
-.winamp-right-box {
-    width: 100%;
-    min-width: 0;
-
-    display: flex;
-    flex-direction: column;
-
-    gap: 10px;
-}
-
-
-/* =========================================
-   13. YOUTUBE PLAYER
-========================================= */
-
-.winamp-yt-box {
-    width: 100%;
-    min-width: 0;
-
-    aspect-ratio: 16 / 9;
-
     overflow: hidden;
-
-    background: var(--black);
-
-    border: 4px inset #777777;
 }
 
-.winamp-yt-box iframe {
-    display: block;
-
-    width: 100%;
-    height: 100%;
-
-    min-height: 0;
-
-    border: 0;
-}
-
-
-/* =========================================
-   14. LED MARQUEE
-========================================= */
-
-.winamp-marquee {
-    width: 100%;
-    min-width: 0;
-    min-height: 48px;
-
-    display: flex;
-    align-items: center;
-
-    padding: 10px 14px;
-    margin: 0;
-
-    overflow: hidden;
-
-    background: var(--screen);
-    color: var(--screen-green);
-
-    border: 3px inset #777777;
-
-    font-family: var(--font-mono);
-    font-size: 12px;
-
-    white-space: nowrap;
-
-    text-shadow: 0 0 5px var(--screen-green);
-}
-
-/* Marquee Text */
-
-.winamp-marquee span {
-    display: inline-block;
-    flex-shrink: 0;
-
-    min-width: 100%;
-
-    padding-left: 100%;
-
-    animation: winamp-marquee-scroll 15s linear infinite;
-}
-
-/* Scrolling Animation */
-
-@keyframes winamp-marquee-scroll {
-    0% {
-        transform: translateX(0);
-    }
-
-    100% {
-        transform: translateX(-100%);
-    }
-}
-
-/* Pause on Hover */
-
-.winamp-marquee:hover span {
-    animation-play-state: paused;
-}
-
-
-/* =========================================
-   15. ABOUT SECTION
-========================================= */
-
-.about-section {
-    width: 86%;
-    max-width: 1050px;
-
-    margin: 50px auto;
-    padding: 35px 25px;
-
-    text-align: left;
-}
-
-.about-section h2 {
-    margin: 0 0 20px;
-
-    color: var(--blue);
-
-    font-family: var(--font-pixel);
-    font-size: clamp(22px, 3vw, 32px);
-
-    text-shadow: 2px 2px 0 var(--white);
-}
-
-.about-section p {
-    margin: 10px 0;
-
-    color: var(--blue);
-
-    font-size: 14px;
-    line-height: 1.8;
-}
-
-
-/* =========================================
-   16. PLAYLIST SECTION
-========================================= */
-
-.playlist-section {
-    width: 92%;               /* 三欄並排需要多一點空間，建議稍微放寬總寬度 */
-    max-width: 1250px;
-    margin: 50px auto;
-
-    /* 定義三欄寬度：左欄(標題) 200px、中欄(卡片) 自動填滿、右欄(選單) 110px */
-    display: grid;
-    grid-template-columns: 200px 1fr 110px;
-    /* 定義兩列高度：第一列給主標題，第二列給副標題並自動撐開剩餘高度 */
-    grid-template-rows: auto 1fr; 
-    column-gap: 24px;         /* 三個區塊之間的左右間距 */
-    align-items: start;
-}
-
-/* 1. 左邊區塊：主標題與副標題 */
-.playlist-section h1 {
-    grid-column: 1;           /* 放在第 1 欄（最左邊） */
-    grid-row: 1;              /* 第 1 列 */
-    margin: 0 0 12px;
-    text-align: left;         /* 靠左對齊（若想置中可改為 center） */
-    font-family: var(--font-pixel);
-    font-size: clamp(24px, 3vw, 36px); /* 稍微縮小字級以適應側欄寬度 */
-    font-weight: bold;
-    color: var(--blue);
-    text-shadow: 2px 2px 0 var(--white);
-    line-height: 1.3;
-}
-
-.playlist-subtitle {
-    grid-column: 1;           /* 放在第 1 欄（最左邊，主標題正下方） */
-    grid-row: 2;              /* 第 2 列 */
-    margin: 0;
-    text-align: left;
-    font-family: var(--font-pixel);
-    font-size: 11px;
-    letter-spacing: 2px;
-    color: var(--text-muted);
-    line-height: 1.6;
-}
-
-
-/* =========================================
-   17. CATEGORY TABS
-========================================= */
-
-.playlist-section {
-    display: grid;
-    grid-template-columns: 200px 1fr 110px;
-    gap: 24px;
-    align-items: start;
-}
-
-
-.playlist-section aside {
-    grid-column: 3;           /* 放在第 3 欄（最右邊） */
-    grid-row: 1 / -1;         /* 垂直橫跨到底，高度會自動與中間的卡片區等高 */
-    align-self: stretch;      /* 關鍵：讓選單框框上下拉長，填滿整個高度 */
-
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    margin: 0;
-    padding: 6px;
-    background: #dad3d3;
-    border: 3px inset var(--silver-light);
-    box-sizing: border-box;
-}
-
-.playlist-section aside .list {
-    flex: 1;                 /* 關鍵：讓每個按鈕平均伸展，填滿整個 <aside> 的剩餘高度 */
-    width: 100%;             /* 確保寬度也填滿 */
-
-    display: flex;
-    flex-direction: row;     /* 讓文字保持橫向顯示 */
-    justify-content: center; /* 文字水平置中（若想靠左請改為 flex-start） */
-    align-items: center;     /* 文字垂直置中 */
-    text-align: center;      /* 確保文字換行時也置中 */
-
-    padding: 10px;
-    background: var(--silver);
-    border: 2px outset var(--silver-light);
-    color: #222222;
-    font-size: 14px;
-    font-weight: bold;
-    cursor: pointer;
-    box-sizing: border-box;
-}
-
-
-.playlist-section aside .list:hover {
-    background: #e5e5e5;
-    color: var(--blue);
-}
-
-.playlist-section aside .list.active,
-.playlist-section aside .list.ch_bg {
-    background: #999999;
-
-    border-style: inset;
-
-    color: var(--blue);
-}
-
-
-/* =========================================
-   18. PLAYLIST GRID
-========================================= */
-
-/* 2. 中間區塊：專輯卡片 */
-.playlist-grid {
-    grid-column: 2;           /* 放在第 2 欄（正中間） */
-    grid-row: 1 / -1;         /* 垂直橫跨第 1 列到最後一列，與左右兩側頂端切齊 */
-
-    width: 100%;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
-    padding: 0;               /* 歸零以確保頂部與左右兩欄切齊 */
-    align-items: start;
-}
-/* JS Content Container */
-
-.playlist-grid > .content {
-    display: contents;
-}
-
-.content {
-    width: 100%;
-    min-width: 0;
-
-    display: grid;
-
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-
-    gap: 20px;
-
-    padding: 15px 0;
-}
-
-
-/* =========================================
-   19. SONG CARDS
-========================================= */
-
-.card {
-    min-width: 0;
-
-    position: relative;
-
-    overflow: hidden;
-
-    padding: 10px;
-
-    background: #e0e0e0;
-
-    border: 3px outset var(--silver-light);
-
-    box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.18);
-
-    cursor: pointer;
-
-    transition:
-        transform 0.2s ease,
-        box-shadow 0.2s ease,
-        background 0.2s ease;
-}
-
-/* Hover */
-
-.card:hover {
-    transform: translate(-2px, -3px);
-
-    background: var(--white);
-
-    box-shadow: 5px 6px 0 rgba(0, 0, 0, 0.2);
-}
-
-/* Playing */
-
-.card.playing {
-    background: #dcecff;
-
-    border: 3px solid var(--blue);
-
-    box-shadow:
-        0 0 0 2px var(--blue-light),
-        4px 4px 0 rgba(0, 0, 0, 0.2);
-}
-
-/* Image Box */
-
-.card .imgbox {
-    width: 100%;
-
-    aspect-ratio: 1 / 1;
-
-    overflow: hidden;
-
-    background: var(--screen);
-
-    border: 3px inset #888888;
-}
-
-.card img {
-    display: block;
+.swiper-slide > img {
+    position: absolute;
 
     width: 100%;
     height: 100%;
 
     object-fit: cover;
+    object-position: center;
 
-    image-rendering: pixelated;
+    inset: 0;
 }
 
-/* Title */
+.hero-overlay {
+    position: absolute;
+    inset: 0;
 
-.card h3 {
-    margin: 12px 0 5px;
-
-    color: var(--blue-dark);
-
-    font-family: var(--font-pixel);
-    font-size: 16px;
-
-    line-height: 1.5;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(35,22,15,.68),
+            rgba(35,22,15,.15)
+        );
 }
 
-/* Artist and Year */
+.hero-content {
+    position: relative;
+    z-index: 2;
 
-.card span {
-    display: block;
+    width: 85%;
+    max-width: 1200px;
 
-    color: #555555;
+    color: var(--white);
+}
 
+.hero-tag {
+    display: inline-block;
+
+    padding: 7px 15px;
+    margin-bottom: 25px;
+
+    background: var(--yellow);
+    color: var(--brown);
+
+    font-family: var(--font-en);
     font-size: 12px;
-    line-height: 1.6;
+    font-weight: 800;
+    letter-spacing: 2px;
 }
 
-/* Song Story */
+.hero-content h1 {
+    font-family: var(--font-zh);
+    font-size: clamp(48px, 8vw, 100px);
 
-.card .song-story {
-    display: block;
+    font-weight: 900;
+    letter-spacing: 5px;
+    line-height: 1.3;
 
-    margin-top: 10px;
+    text-shadow: 0 5px 20px rgba(0,0,0,.2);
+}
 
-    color: #333333;
+.hero-content p {
+    margin-top: 15px;
 
-    font-size: 13px;
-    line-height: 1.7;
+    font-size: 16px;
+    line-height: 2;
+    letter-spacing: 1px;
+}
 
-    overflow-wrap: anywhere;
+.hero-button {
+    display: inline-block;
+
+    margin-top: 30px;
+    padding: 12px 25px;
+
+    background: var(--orange);
+    color: var(--white);
+
+    font-family: var(--font-en);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+
+    transition: .3s;
+}
+
+.hero-button:hover {
+    background: var(--yellow);
+    color: var(--brown);
+    transform: translateY(-4px);
+}
+
+.hero-number {
+    position: absolute;
+    right: 5%;
+    bottom: 35px;
+
+    z-index: 2;
+
+    color: rgba(255,255,255,.7);
+
+    font-family: var(--font-en);
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+.swiper-pagination-bullet {
+    width: 10px;
+    height: 10px;
+
+    background: var(--white);
+    opacity: .6;
+}
+
+.swiper-pagination-bullet-active {
+    background: var(--yellow);
+    opacity: 1;
 }
 
 
 /* =========================================
-   20. LOADING / EMPTY STATE
+   07. MAIN SECTION
 ========================================= */
 
-.playlist-grid .loading,
-.playlist-grid .empty {
-    grid-column: 1 / -1;
+main {
+    width: 100%;
+}
 
-    padding: 35px 15px;
+section {
+    width: 86%;
+    max-width: 1300px;
 
-    text-align: center;
-
-    background: var(--silver);
-
-    border: 3px inset var(--silver-light);
-
-    font-family: var(--font-pixel);
-
-    color: var(--blue);
+    margin: 0 auto;
+    padding: 80px 0 100px;
 }
 
 
 /* =========================================
-   21. BACK TO TOP
+   08. SECTION HEADING
+========================================= */
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-en {
+    font-family: var(--font-en);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 5px;
+    color: var(--orange);
+}
+
+.section-heading h2 {
+    margin-top: 12px;
+
+    font-family: var(--font-zh);
+    font-size: clamp(28px, 4vw, 42px);
+
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.section-heading p {
+    margin-top: 12px;
+
+    color: var(--brown-light);
+
+    font-family: var(--font-zh);
+    font-size: 15px;
+}
+
+.heading-decoration {
+    margin-top: 20px;
+
+    color: var(--yellow);
+    font-size: 14px;
+    letter-spacing: 3px;
+}
+
+
+/* =========================================
+   09. CATEGORY
+========================================= */
+
+aside {
+    display: flex;
+    width: 100%;
+
+    margin-bottom: 35px;
+    border-bottom: 1px solid var(--line);
+}
+
+aside .list {
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 4px;
+    padding: 15px 10px;
+
+    border: none;
+    border-bottom: 4px solid transparent;
+
+    background: transparent;
+    color: var(--brown);
+
+    font-family: var(--font-zh);
+    font-size: 20px;
+    font-weight: 800;
+
+    cursor: pointer;
+    transition: .3s;
+}
+
+.category-en {
+    font-family: var(--font-en);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--brown-light);
+}
+
+aside .list:hover,
+aside .list.active {
+    color: var(--orange);
+    border-bottom-color: var(--orange);
+}
+
+aside .list.active .category-en {
+    color: var(--orange);
+}
+
+
+/* =========================================
+   10. ARTICLE / CONTENT
+========================================= */
+
+article {
+    width: 100%;
+}
+
+.content {
+    width: 100%;
+
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 30px;
+}
+
+.loading,
+.empty-message,
+.error-message {
+    grid-column: 1 / -1;
+
+    width: 100%;
+    padding: 70px 20px;
+
+    text-align: center;
+    color: var(--brown-light);
+
+    font-family: var(--font-zh);
+}
+
+.loading-icon {
+    display: block;
+
+    margin-bottom: 12px;
+
+    font-size: 35px;
+    color: var(--orange);
+
+    animation: loading 2s infinite;
+}
+
+@keyframes loading {
+    50% {
+        transform: rotate(180deg);
+    }
+}
+
+
+/* =========================================
+   11. FOOD CARD
+========================================= */
+
+.card {
+    min-width: 0;
+
+    background: var(--white);
+    border: 1px solid var(--line);
+
+    overflow: hidden;
+
+    transition:
+        transform .35s ease,
+        box-shadow .35s ease;
+}
+
+.card > a {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(73,49,38,.12);
+}
+
+.imagebox {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+
+    position: relative;
+    overflow: hidden;
+
+    background: var(--cream-dark);
+}
+
+.card img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    transition: transform .5s ease;
+}
+
+.card:hover img {
+    transform: scale(1.07);
+}
+
+.card-number {
+    position: absolute;
+
+    left: 12px;
+    top: 12px;
+
+    padding: 5px 10px;
+
+    background: var(--orange);
+    color: var(--white);
+
+    font-family: var(--font-en);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.card-info {
+    padding: 20px;
+}
+
+.card-category {
+    font-family: var(--font-en);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--orange);
+}
+
+.card h3 {
+    margin-top: 8px;
+    margin-bottom: 15px;
+
+    font-family: var(--font-zh);
+    font-size: 21px;
+    font-weight: 900;
+    line-height: 1.5;
+
+    color: var(--brown);
+}
+
+.card-details {
+    display: grid;
+    grid-template-columns: 45px 1fr;
+
+    gap: 5px 10px;
+
+    font-family: var(--font-zh);
+    font-size: 13px;
+    color: var(--brown-light);
+}
+
+.detail-label {
+    color: var(--orange);
+    font-weight: 700;
+}
+
+.card-more {
+    margin-top: 20px;
+    padding-top: 12px;
+
+    border-top: 1px solid var(--line);
+
+    font-family: var(--font-en);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+
+    color: var(--orange);
+    transition: .3s;
+}
+
+.card:hover .card-more {
+    letter-spacing: 3px;
+}
+
+
+/* =========================================
+   12. BACK TO TOP
 ========================================= */
 
 .totopbt {
     position: fixed;
 
-    right: 22px;
-    bottom: 22px;
+    right: 25px;
+    bottom: 25px;
 
-    z-index: 1000;
+    z-index: 900;
 }
 
 .totopbt a {
     display: flex;
 
-    align-items: center;
     justify-content: center;
+    align-items: center;
 
-    width: 52px;
-    height: 52px;
+    width: 48px;
+    height: 48px;
 
-    background: var(--blue);
+    border-radius: 50%;
 
+    background: var(--orange);
     color: var(--white);
 
-    border: 3px outset #8bb8e8;
+    font-family: var(--font-en);
+    font-size: 22px;
+    font-weight: 700;
 
-    font-family: var(--font-pixel);
-    font-size: 12px;
-
-    box-shadow: 3px 3px 0 var(--shadow);
+    box-shadow: 0 5px 15px rgba(73,49,38,.15);
+    transition: .3s;
 }
 
 .totopbt a:hover {
-    background: var(--blue-light);
-    color: var(--yellow);
-}
-
-.totopbt a:active {
-    border-style: inset;
+    background: var(--brown);
+    transform: translateY(-5px);
 }
 
 
 /* =========================================
-   22. FOOTER
+   13. FOOTER
 ========================================= */
 
 footer {
     width: 100%;
 
-    margin-top: 50px;
-    padding: 35px 15px;
+    padding: 55px 20px;
+
+    background: var(--brown);
+    color: var(--cream);
 
     text-align: center;
-
-    background: #333333;
-
-    border-top: 5px solid var(--silver);
-
-    color: #cccccc;
-
-    font-family: var(--font-pixel);
-    font-size: 11px;
-
-    line-height: 1.8;
 }
 
-footer p {
-    margin: 5px 0;
+footer a {
+    color: var(--yellow);
 }
 
 
 /* =========================================
-   23. TABLET
+   14. TABLET
 ========================================= */
 
-@media only screen and (max-width: 1024px) {
+@media screen and (max-width: 1200px) {
 
-    .winamp-container,
-    .about-section,
-    .playlist-section {
-        width: 92%;
+    section {
+        width: 90%;
     }
 
-    .playlist-grid,
     .content {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
     }
 
-    .winamp-body {
-        gap: 10px;
-        padding: 10px;
+    .swiper {
+        height: 500px;
     }
 
-    .card h3 {
-        font-size: 14px;
-    }
 }
 
 
 /* =========================================
-   24. MOBILE
+   15. MOBILE
 ========================================= */
 
-@media only screen and (max-width: 768px) {
+@media screen and (max-width: 768px) {
 
-    :root {
-        --header-height: 80px;
-        --nav-height: 0px;
-        --sticky-header-height: 80px;
+    html {
+        scroll-padding-top: 95px;
     }
 
     body {
-        font-size: 14px;
+        font-size: 15px;
+        padding-top: 75px;
     }
 
-    /* Header */
+    /* Header 固定 */
 
-    .site-sticky-header {
-        position: sticky;
+    header {
+        width: 100%;
+        height: 75px;
+        min-height: 75px;
+
+        position: fixed;
         top: 0;
-        z-index: 9999;
+        left: 0;
+
+        z-index: 2000;
     }
 
-    .site-sticky-header header {
-        min-height: 80px;
+    .logo-en {
+        font-size: 10px;
+        letter-spacing: 3px;
     }
 
-    .logo img {
-        width: 75px;
+    .logo-zh {
+        font-size: 22px;
     }
 
-    /* Hamburger */
+
+    /* 漢堡選單 */
 
     .menu {
         display: block;
 
         position: absolute;
+        right: 18px;
+        top: 50%;
 
-        right: 15px;
-        top: 18px;
+        transform: translateY(-50%);
     }
 
-    /* Mobile Navigation */
 
-    #mainNav {
+    /* 手機導覽列固定在 Header 下方 */
+
+    nav {
         display: none;
 
-        flex-direction: column;
-        align-items: stretch;
-        justify-content: flex-start;
-
         width: 100%;
+        height: auto;
+        min-height: auto;
 
-        position: relative;
-        top: auto;
+        position: fixed;
+        top: 75px;
+        left: 0;
 
-        background: var(--blue);
+        z-index: 1999;
+
+        flex-direction: column;
+        justify-content: center;
+        align-items: stretch;
     }
 
-    #mainNav a {
-        display: block;
+    nav.show {
+        display: flex;
+    }
 
+    nav a {
         width: 100%;
+        padding: 12px;
 
-        padding: 13px;
+        border-bottom: 1px solid rgba(255,255,255,.2);
 
         text-align: center;
-
-        border-bottom: 1px solid #555555;
     }
 
-    /* Winamp */
 
-    .winamp-container {
-        width: 94%;
-        margin: 22px auto;
+    /* Hero */
+
+    .swiper {
+        height: 55vh;
+        min-height: 350px;
+        max-height: 500px;
     }
 
-    .winamp-titlebar {
-        font-size: 10px;
+    .hero-content {
+        width: 88%;
     }
 
-    .winamp-body {
-        grid-template-columns: minmax(0, 1fr);
-
-        gap: 12px;
-
-        padding: 10px;
+    .hero-content h1 {
+        font-size: clamp(42px, 10vw, 65px);
+        letter-spacing: 2px;
     }
 
-    .winamp-screen-box {
-        width: 100%;
-        gap: 8px;
+    .hero-content p {
+        font-size: 13px;
     }
 
-    .milkdrop-visualizer-frame {
-        aspect-ratio: 16 / 9;
-    }
-
-    .milkdrop-controls {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .milkdrop-controls button {
-        min-height: 38px;
-        font-size: 10px;
-    }
-
-    /* Right Player */
-
-    .winamp-right-box {
-        width: 100%;
-    }
-
-    .winamp-yt-box {
-        width: 100%;
-        aspect-ratio: 16 / 9;
-    }
-
-    .winamp-marquee {
-        min-height: 38px;
-        font-size: 10px;
-    }
-
-    /* About */
-
-    .about-section {
-        width: 94%;
-
-        margin: 35px auto;
-
-        padding: 25px 15px;
-    }
-
-    /* Playlist */
-
-    .playlist-section {
-        width: 94%;
-
-        margin: 35px auto;
-    }
-
-    .playlist-section h1 {
-        font-size: 25px;
-    }
-
-    .playlist-subtitle {
+    .hero-tag {
         font-size: 9px;
-        letter-spacing: 1px;
     }
+
+    .hero-button {
+        padding: 10px 18px;
+        font-size: 10px;
+    }
+
+
+    /* Section */
+
+    section {
+        width: 90%;
+        padding: 55px 0 70px;
+    }
+
+    .section-heading {
+        margin-bottom: 30px;
+    }
+
+    .section-heading h2 {
+        font-size: 28px;
+    }
+
+    .section-heading p {
+        font-size: 13px;
+    }
+
 
     /* Category */
 
-    .playlist-section aside {
-        gap: 4px;
+    aside {
+        margin-bottom: 20px;
     }
 
-    .playlist-section aside .list {
-        min-height: 42px;
-
-        padding: 7px 4px;
-
-        font-size: 12px;
+    aside .list {
+        padding: 12px 5px;
+        font-size: 16px;
     }
 
-    /* Song Grid */
+    .category-en {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
 
-    .playlist-grid,
+
+    /* Content */
+
     .content {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-
-        gap: 10px;
-
-        padding: 10px 0;
+        gap: 12px;
     }
 
-    .card {
-        padding: 7px;
+
+    /* Card */
+
+    .card-info {
+        padding: 12px;
     }
 
     .card h3 {
-        margin: 8px 0 4px;
-
-        font-size: 12px;
+        font-size: 16px;
+        margin-bottom: 10px;
     }
 
-    .card span {
-        font-size: 10px;
-    }
-
-    .card .song-story {
-        margin-top: 6px;
-
+    .card-details {
         font-size: 11px;
-        line-height: 1.5;
+        grid-template-columns: 35px 1fr;
+        gap: 3px 6px;
     }
 
-    /* Back to Top */
+    .card-more {
+        margin-top: 12px;
+        font-size: 9px;
+    }
+
+    .card-number {
+        font-size: 8px;
+        padding: 4px 7px;
+    }
+
+
+    /* Top */
 
     .totopbt {
         right: 12px;
-        bottom: 12px;
+        bottom: 15px;
     }
 
     .totopbt a {
-        width: 42px;
-        height: 42px;
-
-        font-size: 10px;
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
     }
+
 }
 
 
 /* =========================================
-   25. SMALL MOBILE
+   16. SMALL MOBILE
 ========================================= */
 
-@media only screen and (max-width: 380px) {
+@media screen and (max-width: 380px) {
 
-    .winamp-titlebar {
-        font-size: 9px;
+    .content {
+        gap: 8px;
     }
 
-    .winamp-window-controls {
-        font-size: 9px;
-    }
-
-    .milkdrop-controls {
-        grid-template-columns: 1fr;
-    }
-
-    .milkdrop-controls button {
-        width: 100%;
-        font-size: 11px;
+    .card-info {
+        padding: 9px;
     }
 
     .card h3 {
-        font-size: 11px;
+        font-size: 14px;
     }
 
-    .card .song-story {
+    .card-details {
         font-size: 10px;
     }
-}
 
-
-/* =========================================
-   26. ANCHOR SCROLL
-========================================= */
-
-#gototop,
-#about,
-#winampPlayer,
-#playlistSection {
-    scroll-margin-top: calc(var(--sticky-header-height) + 15px);
-}
-
-
-/* =========================================
-   27. ACCESSIBILITY
-========================================= */
-
-button:focus-visible,
-a:focus-visible,
-.card:focus-visible {
-    outline: 2px dashed var(--blue);
-    outline-offset: 3px;
-}
-
-
-/* =========================================
-   28. REDUCED MOTION
-========================================= */
-
-@media (prefers-reduced-motion: reduce) {
-
-    html {
-        scroll-behavior: auto !important;
+    .category-en {
+        font-size: 7px;
     }
 
-    *,
-    *::before,
-    *::after {
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-    }
-
-    .winamp-marquee span {
-        animation: none;
-        padding-left: 0;
-        min-width: 0;
-    }
 }
-#winampPlayer {
-    scroll-margin-top: 150px;
-}
-
-@media (max-width: 768px) {
-    #winampPlayer {
-        scroll-margin-top: 95px;
-    }
-}
-
-/* =========================================
-   SNOWFALL EFFECT (復古像素下雪特效)
-========================================= */
-
-.snow-container {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    pointer-events: none; /* 關鍵：讓滑鼠可以穿透雪花，不影響點擊按鈕和卡片 */
-    z-index: 9999;        /* 讓雪花飄在最上層（若想讓雪花躲在卡片後面，可改為 0 或 1） */
-    overflow: hidden;
-}
-
-/* 像素風方形雪花 */
-.snowflake {
-    position: absolute;
-    top: -10px;
-    width: 10px;           /* 像素雪花大小 */
-    height: 10px;
-    background: #ffffff;
-    box-shadow: 0 0 2px rgba(255, 255, 255, 0.8);
-    opacity: 0.85;
-    animation: snowfall linear infinite;
-}
-
-/* 定義飄落與左右微幅擺動軌跡 */
-@keyframes snowfall {
-    0% {
-        transform: translateY(0) translateX(0);
-    }
-    50% {
-        transform: translateY(50vh) translateX(15px); /* 飄到一半時往右微偏 */
-    }
-    100% {
-        transform: translateY(105vh) translateX(-10px); /* 落出螢幕底部 */
-    }
-}
-
-/* 讓每一片雪花的「水平位置、大小、速度、延遲時間」錯開，看起來才自然 */
-.snowflake:nth-child(1)  { left: 5%;  animation-duration: 7s;  animation-delay: 0s;   width: 4px; height: 4px; }
-.snowflake:nth-child(2)  { left: 12%; animation-duration: 10s; animation-delay: 2s;   width: 6px; height: 6px; }
-.snowflake:nth-child(3)  { left: 20%; animation-duration: 8s;  animation-delay: 4s;   width: 5px; height: 5px; }
-.snowflake:nth-child(4)  { left: 28%; animation-duration: 11s; animation-delay: 1s;   width: 7px; height: 7px; opacity: 0.6; }
-.snowflake:nth-child(5)  { left: 35%; animation-duration: 6.5s;animation-delay: 3s;   width: 4px; height: 4px; }
-.snowflake:nth-child(6)  { left: 42%; animation-duration: 9s;  animation-delay: 0.5s; width: 6px; height: 6px; }
-.snowflake:nth-child(7)  { left: 50%; animation-duration: 12s; animation-delay: 2.5s; width: 5px; height: 5px; opacity: 0.7; }
-.snowflake:nth-child(8)  { left: 58%; animation-duration: 7.5s;animation-delay: 4.5s; width: 6px; height: 6px; }
-.snowflake:nth-child(9)  { left: 65%; animation-duration: 9.5s;animation-delay: 1.5s; width: 4px; height: 4px; }
-.snowflake:nth-child(10) { left: 72%; animation-duration: 8.5s;animation-delay: 3.5s; width: 7px; height: 7px; }
-.snowflake:nth-child(11) { left: 78%; animation-duration: 10.5s;animation-delay: 0.2s;width: 5px; height: 5px; opacity: 0.6; }
-.snowflake:nth-child(12) { left: 84%; animation-duration: 7s;  animation-delay: 2.8s; width: 6px; height: 6px; }
-.snowflake:nth-child(13) { left: 90%; animation-duration: 11.5s;animation-delay: 1.2s;width: 4px; height: 4px; }
-.snowflake:nth-child(14) { left: 95%; animation-duration: 8s;  animation-delay: 3.8s; width: 6px; height: 6px; }
-.snowflake:nth-child(15) { left: 48%; animation-duration: 9s;  animation-delay: 5s;   width: 5px; height: 5px; }

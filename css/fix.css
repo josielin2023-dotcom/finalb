@@ -1,0 +1,25 @@
+/* 載入順序：放在 p2.css 之後 */
+
+/* 修正錨點位移被重複計算 */
+#gototop, #about, #winampPlayer, #playlistSection { scroll-margin-top: 0; }
+
+/* 提高卡片標題可讀性 */
+.card h3 { color: #0a5c1f; }
+
+/* 平板與手機：歌單改為單欄，分類橫排 */
+@media (max-width: 1024px) {
+    .playlist-section { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 12px; }
+    .playlist-section h1,
+    .playlist-section .playlist-subtitle,
+    .playlist-section aside,
+    .playlist-section .playlist-grid { grid-column: 1; grid-row: auto; margin: 0; }
+    .playlist-section aside { flex-direction: row; }
+}
+
+@media (max-width: 768px) {
+    #mainNav.mobile-open { display: flex; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .snow-container { display: none; }
+}
