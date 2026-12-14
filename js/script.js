@@ -206,7 +206,7 @@ $(document).ready(function () {
     }
 
 
-    /* =====================================
+       /* =====================================
        06. LOAD JSON PLAYLIST
     ===================================== */
 
@@ -219,13 +219,10 @@ $(document).ready(function () {
             currentRequest.abort();
         }
 
-        playlistContainer.empty();
-
-        playlistContainer.append(
-            $("<div>")
-                .addClass("loading")
-                .text("▶ LOADING PLAYLIST...")
-        );
+        // 僅在「第一次進網站（容器內完全沒有卡片）」時才顯示 Loading，切換分類時不顯示以避免畫面跳動
+        if (playlistContainer.children(".card").length === 0) {
+            playlistContainer.html('<div class="loading">▶ LOADING PLAYLIST...</div>');
+        }
 
         var request = $.ajax({
 
@@ -236,67 +233,52 @@ $(document).ready(function () {
 
             success: function (data) {
 
-                playlistContainer.empty();
-
                 if (!Array.isArray(data)) {
-
-                    playlistContainer.append(
-                        $("<div>")
-                            .addClass("empty")
-                            .text("PLAYLIST DATA FORMAT ERROR.")
-                    );
-
+                    playlistContainer.html('<div class="empty">PLAYLIST DATA FORMAT ERROR.</div>');
                     return;
                 }
 
+                var newCards = [];
                 var songCount = 0;
+
+                // 取得目前正在播放的影片 ID（若有全域變數 currentYtId 可直接比對，若無則略過）
+                var activeYtId = (typeof currentYtId !== "undefined") ? currentYtId : "";
 
                 $.each(data, function (index, song) {
 
                     // 分類篩選
-                    if (
-                        type !== "all" &&
-                        song.type !== type
-                    ) {
+                    if (type !== "all" && song.type !== type) {
                         return;
                     }
 
                     songCount++;
 
+                    var ytId = song.youtubeId || "";
+                    var songTitle = song.title || "Unknown";
+                    var songArtist = song.artist || "Unknown";
+
                     // Song Card
                     var card = $("<div>")
                         .addClass("card")
-                        .attr("data-yt", song.youtubeId || "")
-                        .attr(
-                            "data-title",
-                            (song.title || "Unknown") +
-                            " - " +
-                            (song.artist || "Unknown")
-                        )
+                        .attr("data-yt", ytId)
+                        .attr("data-title", songTitle + " - " + songArtist)
                         .attr("role", "button")
                         .attr("tabindex", "0")
-                        .attr(
-                            "aria-label",
-                            "播放歌曲：" + (song.title || "Unknown")
-                        );
+                        .attr("aria-label", "播放歌曲：" + songTitle);
+
+                    // 若這首歌剛好是目前正在播放的曲目，保留 playing 樣式
+                    if (activeYtId && ytId === activeYtId) {
+                        card.addClass("playing");
+                    }
 
                     // Song Image
-                    var imgBox = $("<div>")
-                        .addClass("imgbox");
+                    var imgBox = $("<div>").addClass("imgbox");
 
                     var img = $("<img>")
-                        .attr(
-                            "src",
-                            song.image || "images/LOGO.png"
-                        )
-                        .attr(
-                            "alt",
-                            (song.title || "Song") + " 像素插畫"
-                        )
-                        .attr("loading", "lazy");
+                        .attr("src", song.image || "images/LOGO.png")
+                        .attr("alt", songTitle + " 像素插畫");
 
                     img.on("error", function () {
-
                         $(this)
                             .off("error")
                             .attr("src", "images/LOGO.png");
@@ -305,65 +287,45 @@ $(document).ready(function () {
                     imgBox.append(img);
 
                     // Song Title
-                    var title = $("<h3>")
-                        .text(
-                            "▶ " + (song.title || "Unknown Song")
-                        );
+                    var title = $("<h3>").text("▶ " + (song.title || "Unknown Song"));
 
                     // Song Artist
-                    var artist = $("<span>")
-                        .text(
-                            (song.artist || "Unknown Artist") +
-                            " (" +
-                            (song.year || "N/A") +
-                            ")"
-                        );
+                    var artist = $("<span>").text(
+                        (song.artist || "Unknown Artist") + " (" + (song.year || "N/A") + ")"
+                    );
 
                     // Song Story
                     var story = $("<span>")
                         .addClass("song-story")
-                        .text(
-                            song.story ||
-                            "A song with a special memory."
-                        );
+                        .text(song.story || "A song with a special memory.");
 
-                    card.append(imgBox);
-                    card.append(title);
-                    card.append(artist);
-                    card.append(story);
-
-                    playlistContainer.append(card);
+                    card.append(imgBox, title, artist, story);
+                    newCards.push(card);
                 });
 
+                // 一次性清空舊內容並插入所有新卡片（消除閃爍與重繪殘影）
+                playlistContainer.empty();
 
                 /* Empty State */
-
                 if (songCount === 0) {
-
                     playlistContainer.append(
                         $("<div>")
                             .addClass("empty")
                             .text("NO SONGS FOUND IN THIS CATEGORY.")
                     );
-
                     return;
                 }
 
+                playlistContainer.append(newCards);
 
                 /* =====================================
                    首次進入網站：自動播放第一首歌
                 ===================================== */
+                if (type === "all" && !hasAutoStarted) {
 
-                if (
-                    type === "all" &&
-                    !hasAutoStarted
-                ) {
-
-                    var firstCard =
-                        playlistContainer.find(".card").first();
+                    var firstCard = playlistContainer.find(".card").first();
 
                     if (firstCard.length) {
-
                         hasAutoStarted = true;
 
                         playSong(
@@ -376,37 +338,22 @@ $(document).ready(function () {
                 }
             },
 
-
             /* AJAX ERROR */
-
             error: function (xhr, status) {
 
                 if (status === "abort") {
                     return;
                 }
 
-                playlistContainer.empty();
-
-                playlistContainer.append(
-                    $("<div>")
-                        .addClass("empty")
-                        .text(
-                            "ERROR LOADING PLAYLIST. PLEASE TRY AGAIN."
-                        )
+                playlistContainer.html(
+                    '<div class="empty">ERROR LOADING PLAYLIST. PLEASE TRY AGAIN.</div>'
                 );
 
-                console.error(
-                    "Playlist loading error:",
-                    status,
-                    xhr.status
-                );
+                console.error("Playlist loading error:", status, xhr.status);
             },
 
-
             /* AJAX COMPLETE */
-
             complete: function () {
-
                 if (currentRequest === request) {
                     currentRequest = null;
                 }

@@ -611,42 +611,43 @@ img {
 ========================================= */
 
 .playlist-section {
-    width: 86%;
-    max-width: 1050px;
-
+    width: 92%;               /* 三欄並排需要多一點空間，建議稍微放寬總寬度 */
+    max-width: 1250px;
     margin: 50px auto;
+
+    /* 定義三欄寬度：左欄(標題) 200px、中欄(卡片) 自動填滿、右欄(選單) 110px */
+    display: grid;
+    grid-template-columns: 200px 1fr 110px;
+    /* 定義兩列高度：第一列給主標題，第二列給副標題並自動撐開剩餘高度 */
+    grid-template-rows: auto 1fr; 
+    column-gap: 24px;         /* 三個區塊之間的左右間距 */
+    align-items: start;
 }
 
-/* Heading */
-
+/* 1. 左邊區塊：主標題與副標題 */
 .playlist-section h1 {
-    margin: 0 0 10px;
-
-    text-align: center;
-
+    grid-column: 1;           /* 放在第 1 欄（最左邊） */
+    grid-row: 1;              /* 第 1 列 */
+    margin: 0 0 12px;
+    text-align: left;         /* 靠左對齊（若想置中可改為 center） */
     font-family: var(--font-pixel);
-    font-size: clamp(25px, 4vw, 42px);
-
+    font-size: clamp(24px, 3vw, 36px); /* 稍微縮小字級以適應側欄寬度 */
     font-weight: bold;
-
     color: var(--blue);
-
     text-shadow: 2px 2px 0 var(--white);
+    line-height: 1.3;
 }
-
-/* Subtitle */
 
 .playlist-subtitle {
-    margin: 0 0 30px;
-
-    text-align: center;
-
+    grid-column: 1;           /* 放在第 1 欄（最左邊，主標題正下方） */
+    grid-row: 2;              /* 第 2 列 */
+    margin: 0;
+    text-align: left;
     font-family: var(--font-pixel);
     font-size: 11px;
-
     letter-spacing: 2px;
-
     color: var(--text-muted);
+    line-height: 1.6;
 }
 
 
@@ -655,24 +656,27 @@ img {
 ========================================= */
 
 .playlist-section {
-    display: flex;
-    flex-direction: row-reverse; /* 關鍵：把 HTML 原本在上面的 <aside> 放到「右邊」，卡片放左邊 */
-    align-items:stretch;    
-    gap: 20px;                   /* 左邊卡片與右邊選單之間的距離 */
+    display: grid;
+    grid-template-columns: 200px 1fr 110px;
+    gap: 24px;
+    align-items: start;
 }
 
 
 .playlist-section aside {
-    width:100px;                /* 設定選單區塊的固定寬度（可依需求調整，如 180px~250px） */
-    flex-shrink: 0;              /* 防止畫面縮小時，選單被左邊的卡片擠壓變形 */
-    
+    grid-column: 3;           /* 放在第 3 欄（最右邊） */
+    grid-row: 1 / -1;         /* 垂直橫跨到底，高度會自動與中間的卡片區等高 */
+    align-self: stretch;      /* 關鍵：讓選單框框上下拉長，填滿整個高度 */
+
+    width: 100%;
     display: flex;
     flex-direction: column;
     gap: 5px;
-    margin: 0;                   /* 移到側邊後，上方通常不需要留 25px，改為 0 即可與卡片頂端對齊 */
+    margin: 0;
     padding: 6px;
     background: #dad3d3;
     border: 3px inset var(--silver-light);
+    box-sizing: border-box;
 }
 
 .playlist-section aside .list {
@@ -715,20 +719,18 @@ img {
    18. PLAYLIST GRID
 ========================================= */
 
+/* 2. 中間區塊：專輯卡片 */
 .playlist-grid {
+    grid-column: 2;           /* 放在第 2 欄（正中間） */
+    grid-row: 1 / -1;         /* 垂直橫跨第 1 列到最後一列，與左右兩側頂端切齊 */
+
     width: 100%;
-
     display: grid;
-
     grid-template-columns: repeat(3, minmax(0, 1fr));
-
     gap: 20px;
-
-    padding: 15px 0;
-
+    padding: 0;               /* 歸零以確保頂部與左右兩欄切齊 */
     align-items: start;
 }
-
 /* JS Content Container */
 
 .playlist-grid > .content {
