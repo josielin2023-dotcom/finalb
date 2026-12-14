@@ -654,42 +654,47 @@ img {
    17. CATEGORY TABS
 ========================================= */
 
-.playlist-section aside {
+.playlist-section {
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: row-reverse; /* 關鍵：把 HTML 原本在上面的 <aside> 放到「右邊」，卡片放左邊 */
+    align-items:stretch;    
+    gap: 20px;                   /* 左邊卡片與右邊選單之間的距離 */
+}
 
+
+.playlist-section aside {
+    width:100px;                /* 設定選單區塊的固定寬度（可依需求調整，如 180px~250px） */
+    flex-shrink: 0;              /* 防止畫面縮小時，選單被左邊的卡片擠壓變形 */
+    
+    display: flex;
+    flex-direction: column;
     gap: 5px;
-
-    margin: 25px 0 20px;
+    margin: 0;                   /* 移到側邊後，上方通常不需要留 25px，改為 0 即可與卡片頂端對齊 */
     padding: 6px;
-
     background: #dad3d3;
-
     border: 3px inset var(--silver-light);
 }
 
 .playlist-section aside .list {
-    flex: 1 1 0;
-
-    min-height: 45px;
+    flex: 1;                 /* 關鍵：讓每個按鈕平均伸展，填滿整個 <aside> 的剩餘高度 */
+    width: 100%;             /* 確保寬度也填滿 */
 
     display: flex;
-    align-items: center;
-    justify-content: center;
+    flex-direction: row;     /* 讓文字保持橫向顯示 */
+    justify-content: center; /* 文字水平置中（若想靠左請改為 flex-start） */
+    align-items: center;     /* 文字垂直置中 */
+    text-align: center;      /* 確保文字換行時也置中 */
 
     padding: 10px;
-
     background: var(--silver);
-
     border: 2px outset var(--silver-light);
-
     color: #222222;
-
     font-size: 14px;
     font-weight: bold;
-
     cursor: pointer;
+    box-sizing: border-box;
 }
+
 
 .playlist-section aside .list:hover {
     background: #e5e5e5;
