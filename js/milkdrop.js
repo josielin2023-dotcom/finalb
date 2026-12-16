@@ -341,6 +341,7 @@ function pauseRenderingDuringScroll() {
     if (!visualizer) return;
 
     isPageScrolling = true;
+    canvas.classList.add("is-page-scrolling");
 
     if (scrollResumeTimer !== null) {
         clearTimeout(scrollResumeTimer);
@@ -350,7 +351,8 @@ function pauseRenderingDuringScroll() {
         scrollResumeTimer = null;
         isPageScrolling = false;
         visualizer?.render();
-    }, 120);
+        requestAnimationFrame(() => canvas.classList.remove("is-page-scrolling"));
+    }, 180);
 }
 
 window.addEventListener("scroll", pauseRenderingDuringScroll, { passive: true });
