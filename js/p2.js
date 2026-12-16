@@ -5,6 +5,7 @@ $(function () {
     let songs = null;          // 歌單只下載一次
     let category = "90s";
     let currentYtId = "";
+    const desktopViewport = window.matchMedia("(min-width: 769px)");
 
     /* 共用區塊 */
     $nav.load("nav.html");
@@ -12,11 +13,29 @@ $(function () {
 
     /* 手機選單：只切換 class，顯示方式交給 CSS */
     function setMenu(open) {
-        $nav.toggleClass("mobile-open", open);
-        $menu.attr("aria-expanded", String(open));
+        $nav.toggleClass("show", open);
+        $menu.attr("aria-expanded", String(open))
+            .attr("aria-label", open ? "關閉選單" : "開啟選單");
     }
     $menu.on("click", () => setMenu($menu.attr("aria-expanded") !== "true"));
     $nav.on("click", "a", () => setMenu(false));
+    $(document).on("keydown", event => {
+        if (event.key === "Escape") setMenu(false);
+    });
+    function updateMiniPlayer() {
+        const player = document.querySelector("#winampPlayer");
+        const showMiniPlayer = !desktopViewport.matches &&
+            currentYtId !== "" &&
+            player.getBoundingClientRect().bottom <= 75;
+        document.body.classList.toggle("mini-player-active", showMiniPlayer);
+    }
+    window.addEventListener("scroll", updateMiniPlayer, { passive: true });
+    window.addEventListener("resize", updateMiniPlayer);
+    desktopViewport.addEventListener("change", event => {
+        if (event.matches) setMenu(false);
+        updateMiniPlayer();
+    });
+    updateMiniPlayer();
 
     /* 跑馬燈 */
     function setMarquee(text) {
@@ -34,6 +53,7 @@ $(function () {
         markPlaying();
         $("#ytPlayer").attr("src",
             `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=${muted ? 1 : 0}&playsinline=1&rel=0`);
+        updateMiniPlayer();
         const name = `${song.title} - ${song.artist}`;
         setMarquee(muted
             ? `♪ 聖誕派對預備：${name} - 點擊播放器開啟聲音`

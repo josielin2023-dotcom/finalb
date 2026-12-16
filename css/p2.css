@@ -11,6 +11,7 @@
     --black: #081810;
     --blue: #173A30;
     --blue-light: #2C7650;
+    --orange: #C83F4A;
     --silver: #F8F0D8;
     --silver-light: #D5B85C;
     --screen: #07140F;
@@ -27,8 +28,8 @@
     --font-mono: "Silkscreen", "DotGothic16", monospace;
     /* Header */
     --header-height: 100px;
-    --nav-height: 42px;
-    --sticky-header-height: 142px;
+    --nav-height: 50px;
+    --sticky-header-height: 150px;
 }
 
 /* =========================================
@@ -119,17 +120,17 @@ img {
     font-size: 27px;
     font-weight: 900;
     letter-spacing: 3px;
-    color: var(--white);
+    color: var(--silver);
 }
 /* Hamburger Menu */
 .menu {
     display: none;
     width: 42px;
     height: 42px;
-    padding: 7px;
-    background: transparent;
-    border: 0;
+    border: 3px solid var(--yellow);
+    background: var(--red);
     color: var(--yellow);
+    box-shadow: 3px 3px 0 var(--black);
     cursor: pointer;
 }
 .menu svg {
@@ -154,16 +155,16 @@ img {
     border-bottom: 4px solid var(--yellow);
 }
 #mainNav a {
-    flex: 0 0 auto;
-    padding: 10px 25px;
+    display: block;
+    padding: 12px 28px;
     color: var(--white);
     font-family: var(--font-main);
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 700;
 }
 #mainNav a:hover {
     color: var(--yellow);
-    background: var(--blue);
+    background: var(--orange);
 }
 
 /* =========================================
@@ -420,7 +421,7 @@ img {
 .playlist-section {
     width: 92%;               /* 三欄並排需要多一點空間，建議稍微放寬總寬度 */
     max-width: 1250px;
-    margin: 50px auto;
+    margin: 24px auto;
     padding: 22px;
     background: var(--silver);
     border: 4px solid var(--yellow);
@@ -641,20 +642,22 @@ img {
 ========================================= */
 footer {
     width: 100%;
-    margin-top: 50px;
-    padding: 35px 15px;
+    padding: 55px 20px;
     text-align: center;
     background: var(--red);
     border-top: 4px solid var(--yellow);
-    color: var(--white);
+    color: var(--silver);
     font-family: var(--font-main);
-    font-size: 14px;
-    line-height: 1.8;
+    font-size: 16px;
+    line-height: 1.7;
 }
 footer p {
-    margin: 5px 0;
+    margin: 0;
 }
 footer a {
+    color: var(--yellow);
+}
+footer a:hover {
     color: var(--yellow);
 }
 
@@ -698,10 +701,13 @@ footer a {
    24. MOBILE
 ========================================= */
 @media only screen and (max-width: 768px) {
+    html {
+        scroll-padding-top: 95px;
+    }
     :root {
-        --header-height: 80px;
+        --header-height: 75px;
         --nav-height: 0px;
-        --sticky-header-height: 80px;
+        --sticky-header-height: 75px;
     }
     body {
         font-size: 14px;
@@ -710,22 +716,31 @@ footer a {
     .menu {
         display: block;
         position: absolute;
-        right: 15px;
-        top: 18px;
+        right: 28px;
+        top: 50%;
+        transform: translateY(-50%);
     }
     /* Mobile Navigation */
     #mainNav {
         display: none;
+        position: fixed;
+        top: var(--header-height);
+        left: 0;
+        z-index: 1999;
+        width: 100%;
         flex-direction: column;
         align-items: stretch;
         justify-content: flex-start;
     }
+    #mainNav.show {
+        display: flex;
+    }
     #mainNav a {
         display: block;
         width: 100%;
-        padding: 13px;
+        padding: 12px;
         text-align: center;
-        border-bottom: 1px solid #555555;
+        border-bottom: 1px solid rgba(255,255,255,.2);
     }
     /* Winamp */
     .winamp-container {
@@ -770,8 +785,8 @@ footer a {
     }
     /* Playlist */
     .playlist-section {
-        width: 94%;
-        margin: 35px auto;
+        width: calc(100% - 32px);
+        margin: 12px auto 35px;
     }
     .playlist-section h1 {
         font-size: 25px;
@@ -791,9 +806,22 @@ footer a {
     }
     /* Song Grid */
     .playlist-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: minmax(0, 1fr);
         gap: 10px;
         padding: 10px 0;
+    }
+    body.mini-player-active .winamp-container {
+        overflow: visible;
+    }
+    body.mini-player-active .winamp-yt-box {
+        position: fixed;
+        top: calc(var(--header-height) + 8px);
+        right: 12px;
+        z-index: 9000;
+        width: min(140px, 38vw);
+        aspect-ratio: 16 / 9;
+        border-width: 3px;
+        box-shadow: 3px 3px 0 var(--black);
     }
     .card {
         padding: 7px;
@@ -820,8 +848,8 @@ footer a {
         height: 42px;
         font-size: 10px;
     }
-    #mainNav.mobile-open {
-        display: flex;
+    footer {
+        font-size: 15px;
     }
     .site-sticky-header,
     .site-sticky-header header {
