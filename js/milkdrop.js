@@ -27,6 +27,18 @@ function setStatus(message) {
     if (statusText) statusText.textContent = message;
 }
 
+function getCanvasSize() {
+    if (!canvas?.parentElement) return null;
+
+    const rect = canvas.parentElement.getBoundingClientRect();
+    const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+
+    return {
+        width: Math.max(1, Math.round(rect.width * pixelRatio)),
+        height: Math.max(1, Math.round(rect.height * pixelRatio))
+    };
+}
+
 /* =====================================
    01. LOAD MILKDROP
 ===================================== */
@@ -73,33 +85,19 @@ async function initializeMilkDrop() {
         masterGain.gain.value = 0.0001;
         masterGain.connect(audioContext.destination);
 
-       const frame = canvas.parentElement;
-const rect = frame.getBoundingClientRect();
+        const size = getCanvasSize();
+        if (!size) throw new Error("MilkDrop canvas is unavailable");
 
-const dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-const renderWidth = Math.max(1, Math.round(rect.width * dpr));
-const renderHeight = Math.max(1, Math.round(rect.height * dpr));
-
-// 同步 Canvas 實際繪圖緩衝區
-canvas.width = renderWidth;
-canvas.height = renderHeight;
-
-visualizer = butterchurn.createVisualizer(
-    audioContext,
-    canvas,
-    {
-        width: renderWidth,
-        height: renderHeight,
-        pixelRatio: 1,
-        textureRatio: 1
-    }
-);
-
+        canvas.width = size.width;
+        canvas.height = size.height;
+        visualizer = butterchurn.createVisualizer(audioContext, canvas, {
+            ...size,
+            pixelRatio: 1,
+            textureRatio: 1
+        });
         visualizer.connectAudio(masterGain);
 
         changePreset();
-        resizeVisualizer();
         startRendering();
 
         setStatus("MILKDROP READY - VISUALIZER PLAYING");
@@ -257,6 +255,8 @@ function stopOriginalAudio() {
     isPlaying = false;
 }
 
+document.addEventListener("song:play", stopOriginalAudio);
+
 /* =====================================
    05. PLAY BUTTON
 ===================================== */
@@ -342,57 +342,24 @@ function startRendering() {
 function resizeVisualizer() {
     if (!visualizer || !canvas) return;
 
-    const frame = canvas.parentElement;
+    const size = getCanvasSize();
+    if (!size || size.width <= 1 || size.height <= 1) return;
+    if (canvas.width === size.width && canvas.height === size.height) return;
 
-    if (!frame) return;
-
-    const rect = frame.getBoundingClientRect();
-
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-    const width = Math.max(1, Math.round(rect.width * dpr));
-    const height = Math.max(1, Math.round(rect.height * dpr));
-
-    if (width <= 1 || height <= 1) return;
-
-    // 重要：更新 Canvas 真正的繪圖尺寸
-    if (
-        canvas.width !== width ||
-        canvas.height !== height
-    ) {
-        canvas.width = width;
-        canvas.height = height;
-    }
-
-    // 同步 Butterchurn WebGL Renderer
-    visualizer.setRendererSize(width, height);
-
-    // 重新繪製
+    canvas.width = size.width;
+    canvas.height = size.height;
+    visualizer.setRendererSize(size.width, size.height);
     visualizer.render();
 }
 
 // 視窗尺寸改變時重新調整
 window.addEventListener("resize", resizeVisualizer);
 
-const milkdropFrame = document.querySelector(
-    ".milkdrop-visualizer-frame"
-);
+const milkdropFrame = canvas?.parentElement;
 
 if (window.ResizeObserver && milkdropFrame) {
-    const resizeObserver = new ResizeObserver(() => {
-        resizeVisualizer();
-    });
-
+    const resizeObserver = new ResizeObserver(resizeVisualizer);
     resizeObserver.observe(milkdropFrame);
-}
-
-// 容器尺寸改變時也重新調整
-if (window.ResizeObserver && canvas) {
-    const milkdropResizeObserver = new ResizeObserver(() => {
-        resizeVisualizer();
-    });
-
-    milkdropResizeObserver.observe(canvas);
 }
 
 /* =====================================

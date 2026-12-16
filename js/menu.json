@@ -27,6 +27,33 @@
         "link": ""
     },
     {
+        "type": "gift",
+        "image": "images/santa.png",
+        "title": "暖冬居家禮物組",
+        "material": "毛襪、熱飲杯與暖暖包",
+        "size": "2–8 人",
+        "cost": "400 元左右",
+        "link": ""
+    },
+    {
+        "type": "gift",
+        "image": "images/christmas-tree.png",
+        "title": "派對交換驚喜盒",
+        "material": "實用小物與手寫祝福卡",
+        "size": "4–12 人",
+        "cost": "300–500 元",
+        "link": ""
+    },
+    {
+        "type": "gift",
+        "image": "images/LOGO.png",
+        "title": "親子手作吊飾",
+        "material": "木片、緞帶與彩色筆",
+        "size": "2–6 人",
+        "cost": "200 元左右",
+        "link": ""
+    },
+    {
         "type": "food",
         "image": "images/flower2.png",
         "title": "溫暖節慶便當",
@@ -49,6 +76,33 @@
         "image": "images/flower4.png",
         "title": "繽紛蔬果餐桌",
         "material": "水果、沙拉與季節蔬菜",
+        "size": "4–10 人",
+        "cost": "500 元左右",
+        "link": ""
+    },
+    {
+        "type": "food",
+        "image": "images/flower2.png",
+        "title": "聖誕烤雞分享餐",
+        "material": "香料烤雞、馬鈴薯與蔬菜",
+        "size": "4–8 人",
+        "cost": "1,200 元左右",
+        "link": ""
+    },
+    {
+        "type": "food",
+        "image": "images/flower3.png",
+        "title": "派對迷你漢堡拼盤",
+        "material": "迷你漢堡與起司小點",
+        "size": "6–10 人",
+        "cost": "800 元左右",
+        "link": ""
+    },
+    {
+        "type": "food",
+        "image": "images/flower4.png",
+        "title": "繽紛蔬菜沾醬盤",
+        "material": "新鮮蔬菜、烤時蔬與沾醬",
         "size": "4–10 人",
         "cost": "500 元左右",
         "link": ""
@@ -77,6 +131,33 @@
         "title": "復古舞池時刻",
         "material": "Michael Jackson｜全場起舞",
         "size": "舞池模式",
+        "cost": "歡唱不設限",
+        "link": "detail.html"
+    },
+    {
+        "type": "music",
+        "image": "images/beatles_event.png",
+        "title": "披頭四經典合唱",
+        "material": "The Beatles｜旋律全場共鳴",
+        "size": "適合全場",
+        "cost": "歡唱不設限",
+        "link": "detail.html"
+    },
+    {
+        "type": "music",
+        "image": "images/nirvana_event.png",
+        "title": "另類搖滾時段",
+        "material": "Nirvana｜吉他搖滾",
+        "size": "搖滾愛好者",
+        "cost": "歡唱不設限",
+        "link": "detail.html"
+    },
+    {
+        "type": "music",
+        "image": "images/skidrow_event.png",
+        "title": "金屬搖滾高潮",
+        "material": "Skid Row｜派對加速",
+        "size": "舞池時段",
         "cost": "歡唱不設限",
         "link": "detail.html"
     }

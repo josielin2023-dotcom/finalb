@@ -6,7 +6,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="theme-color" content="#183d80">
+    <meta name="theme-color" content="#173A30">
     <meta name="description" content="聖誕節同樂會音樂清單 - 用懷舊旋律點亮節慶派對">
 
     <title>聖誕音樂派對</title>
@@ -21,7 +21,7 @@
     <!-- =================================
          jQuery
     ================================== -->
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" defer></script>
 
     <!-- =================================
          Main JavaScript
@@ -331,20 +331,8 @@
                 <button
                     type="button"
                     class="list active"
-                    data-file="all"
-                    aria-pressed="true"
-                >
-
-                    全部歌曲
-
-                </button>
-
-
-                <button
-                    type="button"
-                    class="list"
                     data-file="90s"
-                    aria-pressed="false"
+                    aria-pressed="true"
                 >
 
                     90 年代搖滾
@@ -355,11 +343,23 @@
                 <button
                     type="button"
                     class="list"
-                    data-file="7080s"
+                    data-file="british"
                     aria-pressed="false"
                 >
 
-                    經典傳奇
+                    英倫經典
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="list"
+                    data-file="party"
+                    aria-pressed="false"
+                >
+
+                    舞池派對
 
                 </button>
 
@@ -437,7 +437,7 @@
     ></script>
 
 
-<!-- 復古像素下雪背景容器 -->
+<!-- 下雪背景容器 -->
 <div class="snow-container" aria-hidden="true">
     <div class="snowflake"></div>
     <div class="snowflake"></div>

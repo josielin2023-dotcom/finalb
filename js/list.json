@@ -25,7 +25,7 @@
         "youtubeId": "h_D3VFfhvs4",
         "story": "霓虹燈閃爍的城市夜晚，一場神祕的追逐正在展開。皮鞋踏著急促節拍，彷彿走進一部充滿懸疑與舞蹈的電影。",
         "year": "1987",
-        "type": "7080s"
+        "type": "party"
     },
     {
         "image": "images/queen_event.png",
@@ -34,7 +34,7 @@
         "youtubeId": "fJ9rUzIMcZQ",
         "story": "一個人坐在深夜的房間裡，思緒從平靜逐漸變得混亂。情緒像一場華麗的舞台劇，不斷轉換場景，最後隨著音樂徹底爆發。",
         "year": "1975",
-        "type": "7080s"
+        "type": "british"
     },
     {
         "image": "images/beatles_event.png",
@@ -43,7 +43,7 @@
         "youtubeId": "m2uTFF_3MaA",
         "story": "搭乘黃色潛水艇，潛入充滿奇幻生物的海底世界。五彩斑斕的魚群從窗外游過，大家一起唱歌，像回到無憂無慮的童年。",
         "year": "1966",
-        "type": "7080s"
+        "type": "british"
     },
     {
         "image": "images/skidrow_event.png",
@@ -53,5 +53,32 @@
         "story": "深夜的房間沒有開燈，窗外下著雨，回憶卻一幕幕浮現。那些說不出口的遺憾與傷痛，在吉他的旋律中慢慢被釋放。",
         "year": "1991",
         "type": "90s"
+    },
+    {
+        "image": "images/queen_event.png",
+        "title": "Don't Stop Me Now",
+        "artist": "Queen",
+        "youtubeId": "HgzGwKwLmgM",
+        "story": "節奏明快、氣氛高昂，適合派對逐漸熱絡時播放，讓大家一起跟著旋律投入其中。",
+        "year": "1978",
+        "type": "party"
+    },
+    {
+        "image": "images/mj_event.png",
+        "title": "Billie Jean",
+        "artist": "Michael Jackson",
+        "youtubeId": "Zi_XLOBDo_Y",
+        "story": "標誌性的低音節奏帶動舞池氣氛，適合派對進入熱舞時段時點播。",
+        "year": "1982",
+        "type": "party"
+    },
+    {
+        "image": "images/beatles_event.png",
+        "title": "Here Comes the Sun",
+        "artist": "The Beatles",
+        "youtubeId": "KQetemT1sWc",
+        "story": "輕快明亮的旋律適合派對中場，讓大家稍作休息，也能一起輕聲合唱。",
+        "year": "1969",
+        "type": "british"
     }
 ]

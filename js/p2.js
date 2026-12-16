@@ -3,7 +3,7 @@ $(function () {
     const $menu = $(".menu");
     const $grid = $("#playlistGrid");
     let songs = null;          // 歌單只下載一次
-    let category = "all";
+    let category = "90s";
     let currentYtId = "";
 
     /* 共用區塊 */
@@ -65,7 +65,7 @@ $(function () {
     }
 
     function render() {
-        const list = songs.filter(s => category === "all" || s.type === category);
+        const list = songs.filter(song => song.type === category);
         $grid.empty().append(list.length
             ? list.map(createCard)
             : $("<div>", { class: "empty", text: "NO SONGS FOUND IN THIS CATEGORY." }));
