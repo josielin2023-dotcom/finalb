@@ -950,3 +950,48 @@ footer a {
     }
 
 }
+
+/* =========================================
+   17. FINAL OPTIMIZATION OVERRIDES
+========================================= */
+
+.heading-decoration { color: var(--red); }
+
+.hero-content .hero-title {
+    margin: 0;
+    font: 900 clamp(48px, 8vw, 100px)/1.3 var(--font-zh);
+    letter-spacing: 5px;
+    text-shadow: 0 5px 20px rgba(0,0,0,.2);
+}
+
+:focus-visible {
+    outline: 3px solid #E9A23B;
+    outline-offset: 3px;
+}
+
+.card > a:focus-visible {
+    outline-offset: -3px;
+}
+
+@media (min-width: 769px) {
+    html { scroll-padding-top: 165px; }
+    body { padding-top: 150px; }
+}
+
+@media (max-width: 768px) {
+    .hero-content .hero-title {
+        font-size: clamp(42px, 10vw, 65px);
+        letter-spacing: 2px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
