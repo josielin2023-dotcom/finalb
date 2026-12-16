@@ -27,7 +27,7 @@ $(function () {
     function playSong(song, muted) {
         const id = String(song.youtubeId || "");
         if (!/^[\w-]{11}$/.test(id)) {
-            setMarquee("⚠ 此歌曲的 YouTube 影片 ID 未設定或格式錯誤");
+            setMarquee("⚠ 此聖誕歌曲的 YouTube 影片 ID 未設定或格式錯誤");
             return;
         }
         currentYtId = id;
@@ -36,8 +36,8 @@ $(function () {
             `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=${muted ? 1 : 0}&playsinline=1&rel=0`);
         const name = `${song.title} - ${song.artist}`;
         setMarquee(muted
-            ? `♪ AUTOPLAY (MUTED) : ${name} - 點擊播放器開啟聲音`
-            : `♪ NOW PLAYING : ${name}`);
+            ? `♪ 聖誕派對預備：${name} - 點擊播放器開啟聲音`
+            : `♪ 正在播放聖誕派對音樂：${name}`);
         // 通知 MilkDrop 停止示範音效，避免兩種聲音重疊
         if (!muted) document.dispatchEvent(new CustomEvent("song:play"));
     }

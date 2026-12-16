@@ -1,15 +1,95 @@
-// Google Sheet 菜單卡片
+// 聖誕節同樂會：禮物、美食與音樂
 (() => {
-    const API_URL = "https://script.google.com/macros/s/AKfycbzB35lMOQvZg12fm1UVAm4skxg7ZVsokZ4_PcWUXBPpVGzpQhD6L_VeE6YnZ8NCuap4/exec";
-    const CACHE_KEY = "whatToEat:menu";
-
     const container = document.querySelector("#content");
     const template = document.querySelector("#card-template");
     const tabs = document.querySelectorAll("aside .list");
     if (!container || !template) return;
 
-    let allData = null;
-    let currentType = document.querySelector("aside .list.active")?.dataset.file ?? tabs[0]?.dataset.file;
+    const partyIdeas = [
+        {
+            type: "gift",
+            image: "images/santa.png",
+            title: "聖誕驚喜交換禮物",
+            material: "包裝精美的小禮物",
+            size: "2–10 人",
+            cost: "300–500 元",
+            link: ""
+        },
+        {
+            type: "gift",
+            image: "images/christmas-tree.png",
+            title: "手作聖誕禮盒",
+            material: "卡片、小飾品與甜點",
+            size: "全家一起",
+            cost: "500 元左右",
+            link: ""
+        },
+        {
+            type: "gift",
+            image: "images/LOGO.png",
+            title: "同樂會紀念禮",
+            material: "合照、手繪卡或小徽章",
+            size: "全體參加者",
+            cost: "依需求自訂",
+            link: ""
+        },
+        {
+            type: "food",
+            image: "images/flower2.png",
+            title: "溫暖節慶便當",
+            material: "烤雞、麵包與時蔬",
+            size: "4–8 人",
+            cost: "800 元左右",
+            link: ""
+        },
+        {
+            type: "food",
+            image: "images/flower3.png",
+            title: "聖誕甜點分享盤",
+            material: "餅乾、蛋糕與熱可可",
+            size: "6–12 人",
+            cost: "600 元左右",
+            link: ""
+        },
+        {
+            type: "food",
+            image: "images/flower4.png",
+            title: "繽紛蔬果餐桌",
+            material: "水果、沙拉與季節蔬菜",
+            size: "4–10 人",
+            cost: "500 元左右",
+            link: ""
+        },
+        {
+            type: "music",
+            image: "images/queen_event.png",
+            title: "經典搖滾暖場",
+            material: "Queen｜節奏開場",
+            size: "派對進場",
+            cost: "歡唱不設限",
+            link: "detail.html"
+        },
+        {
+            type: "music",
+            image: "images/oasis_event.png",
+            title: "合唱懷舊金曲",
+            material: "Oasis｜朋友合唱",
+            size: "全場參與",
+            cost: "歡唱不設限",
+            link: "detail.html"
+        },
+        {
+            type: "music",
+            image: "images/mj_event.png",
+            title: "復古舞池時刻",
+            material: "Michael Jackson｜全場起舞",
+            size: "舞池模式",
+            cost: "歡唱不設限",
+            link: "detail.html"
+        }
+    ];
+
+    let currentType = "gift";
 
     function safeUrl(url) {
         if (typeof url !== "string" || !url.trim()) return "";
@@ -39,7 +119,7 @@
                 const src = safeUrl(value);
                 if (!src) return (box.hidden = true);
                 el.addEventListener("error", () => (box.hidden = true), { once: true });
-                el.alt = item.title || "美食照片";
+                el.alt = item.title || "聖誕派對提案";
                 el.src = src;
             } else if (el.tagName === "A") {
                 const href = safeUrl(value);
@@ -55,41 +135,12 @@
     }
 
     function render() {
-        const items = allData.filter(item => !currentType || String(item?.type ?? "").trim() === currentType);
-        if (!items.length) return showMessage("empty-message", "這個分類目前還沒有美味提案，敬請期待！");
+        const items = partyIdeas.filter(item => String(item?.type ?? "") === currentType);
+        if (!items.length) return showMessage("empty-message", "這個分類目前沒有派對提案，敬請期待！");
 
         const fragment = document.createDocumentFragment();
         items.forEach((item, i) => fragment.append(createCard(item, i)));
         container.replaceChildren(fragment);
-    }
-
-    // 先顯示上次的資料，再到背景抓最新版
-    async function loadData() {
-        let cached = null;
-        try {
-            cached = localStorage.getItem(CACHE_KEY);
-            const data = JSON.parse(cached);
-            if (Array.isArray(data)) {
-                allData = data;
-                render();
-            }
-        } catch { /* 快取無法使用時忽略 */ }
-
-        try {
-            const response = await fetch(API_URL, { signal: AbortSignal.timeout(15000) });
-            if (!response.ok) throw new Error(`API Error: ${response.status}`);
-            const data = await response.json();
-            if (!Array.isArray(data)) throw new Error("Invalid data format");
-
-            const fresh = JSON.stringify(data);
-            if (allData && fresh === cached) return;
-            allData = data;
-            render();
-            try { localStorage.setItem(CACHE_KEY, fresh); } catch { /* 忽略 */ }
-        } catch (error) {
-            console.error("Google Sheet Error:", error);
-            if (!allData) showMessage("error-message", "菜單暫時無法載入，請稍後重新整理頁面。");
-        }
     }
 
     tabs.forEach(tab => tab.addEventListener("click", () => {
@@ -99,8 +150,8 @@
             t.classList.toggle("active", t === tab);
             t.setAttribute("aria-pressed", String(t === tab));
         });
-        if (allData) render();
+        render();
     }));
 
-    loadData();
+    render();
 })();

@@ -1,7 +1,7 @@
 
 /* =========================================
-   WHAT TO EAT
-   Retro Food Magazine Design
+   CHRISTMAS PARTY
+   Festive Celebration Design
 ========================================= */
 
 
@@ -10,15 +10,15 @@
 ========================================= */
 
 :root {
-    --cream: #ec1919;
+    --cream: #FFF8E8;
     --cream-dark: #F5EAD7;
 
-    --orange: #56ed42;
-    --orange-light: #F28A56;
-    --orange-dark: #B94325;
+    --orange: #B91C2B;
+    --orange-light: #D94A55;
+    --orange-dark: #7A151F;
 
     --red: #A92F25;
-    --yellow: #f6f5f2;
+    --yellow: #E4B85C;
 
     --brown: #493126;
     --brown-light: #806653;
