@@ -19,6 +19,8 @@ let soundNodes = [];
 
 let animationFrame = null;
 let isPlaying = false;
+let isPageScrolling = false;
+let scrollResumeTimer = null;
 
 let demoTimer = null;
 let demoStep = 0;
@@ -326,7 +328,7 @@ function startRendering() {
     function render() {
         if (!visualizer) return;
 
-        visualizer.render();
+        if (!isPageScrolling) visualizer.render();
 
         animationFrame =
             requestAnimationFrame(render);
@@ -334,6 +336,24 @@ function startRendering() {
 
     render();
 }
+
+function pauseRenderingDuringScroll() {
+    if (!visualizer) return;
+
+    isPageScrolling = true;
+
+    if (scrollResumeTimer !== null) {
+        clearTimeout(scrollResumeTimer);
+    }
+
+    scrollResumeTimer = window.setTimeout(() => {
+        scrollResumeTimer = null;
+        isPageScrolling = false;
+        visualizer?.render();
+    }, 120);
+}
+
+window.addEventListener("scroll", pauseRenderingDuringScroll, { passive: true });
 
 /* =====================================
    09. RESPONSIVE RESIZE
@@ -374,6 +394,10 @@ initializeMilkDrop();
 
 window.addEventListener("beforeunload", () => {
     stopOriginalAudio();
+
+    if (scrollResumeTimer !== null) {
+        clearTimeout(scrollResumeTimer);
+    }
 
     if (animationFrame !== null) {
         cancelAnimationFrame(animationFrame);

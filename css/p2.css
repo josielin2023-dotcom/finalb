@@ -365,6 +365,19 @@ img {
     white-space: nowrap;
     text-shadow: 0 0 5px var(--screen-green);
 }
+
+@media only screen and (min-width: 769px) {
+    .winamp-body {
+        align-items: stretch;
+    }
+    .winamp-yt-box {
+        flex: 0 0 auto;
+    }
+    .winamp-marquee {
+        flex: 1 1 auto;
+    }
+}
+
 /* Marquee Text */
 .winamp-marquee span {
     display: inline-block;
