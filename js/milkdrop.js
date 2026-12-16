@@ -3,6 +3,8 @@ const BUTTERCHURN_URL = "https://esm.sh/butterchurn@2.6.7";
 const PRESETS_URL = "https://esm.sh/butterchurn-presets@2.4.7";
 
 const canvas = document.getElementById("milkdropCanvas");
+const backgroundCanvas = document.getElementById("milkdropBackgroundCanvas");
+const backgroundContext = backgroundCanvas?.getContext("2d", { alpha: false });
 const statusText = document.getElementById("milkdropStatus");
 
 const playButton = document.getElementById("milkdropPlay");
@@ -39,6 +41,50 @@ function getCanvasSize() {
         width: Math.max(1, Math.round(rect.width * pixelRatio)),
         height: Math.max(1, Math.round(rect.height * pixelRatio))
     };
+}
+
+function resizeBackgroundCanvas() {
+    if (!backgroundCanvas || !backgroundContext) return;
+
+    const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
+    const width = Math.max(1, Math.round(window.innerWidth * pixelRatio));
+    const height = Math.max(1, Math.round(window.innerHeight * pixelRatio));
+
+    if (backgroundCanvas.width === width && backgroundCanvas.height === height) return;
+
+    backgroundCanvas.width = width;
+    backgroundCanvas.height = height;
+}
+
+function updateBackgroundCanvas() {
+    if (!backgroundCanvas || !backgroundContext || !canvas?.width || !canvas.height) return;
+
+    const sourceRatio = canvas.width / canvas.height;
+    const destinationRatio = backgroundCanvas.width / backgroundCanvas.height;
+    let sourceX = 0;
+    let sourceY = 0;
+    let sourceWidth = canvas.width;
+    let sourceHeight = canvas.height;
+
+    if (sourceRatio > destinationRatio) {
+        sourceWidth = canvas.height * destinationRatio;
+        sourceX = (canvas.width - sourceWidth) / 2;
+    } else {
+        sourceHeight = canvas.width / destinationRatio;
+        sourceY = (canvas.height - sourceHeight) / 2;
+    }
+
+    backgroundContext.drawImage(
+        canvas,
+        sourceX,
+        sourceY,
+        sourceWidth,
+        sourceHeight,
+        0,
+        0,
+        backgroundCanvas.width,
+        backgroundCanvas.height
+    );
 }
 
 /* =====================================
@@ -90,6 +136,7 @@ async function initializeMilkDrop() {
         const size = getCanvasSize();
         if (!size) throw new Error("MilkDrop canvas is unavailable");
 
+        resizeBackgroundCanvas();
         canvas.width = size.width;
         canvas.height = size.height;
         visualizer = butterchurn.createVisualizer(audioContext, canvas, {
@@ -328,7 +375,10 @@ function startRendering() {
     function render() {
         if (!visualizer) return;
 
-        if (!isPageScrolling) visualizer.render();
+        if (!isPageScrolling) {
+            visualizer.render();
+            updateBackgroundCanvas();
+        }
 
         animationFrame =
             requestAnimationFrame(render);
@@ -342,6 +392,7 @@ function pauseRenderingDuringScroll() {
 
     isPageScrolling = true;
     canvas.classList.add("is-page-scrolling");
+    backgroundCanvas?.classList.add("is-page-scrolling");
 
     if (scrollResumeTimer !== null) {
         clearTimeout(scrollResumeTimer);
@@ -351,7 +402,11 @@ function pauseRenderingDuringScroll() {
         scrollResumeTimer = null;
         isPageScrolling = false;
         visualizer?.render();
-        requestAnimationFrame(() => canvas.classList.remove("is-page-scrolling"));
+        updateBackgroundCanvas();
+        requestAnimationFrame(() => {
+            canvas.classList.remove("is-page-scrolling");
+            backgroundCanvas?.classList.remove("is-page-scrolling");
+        });
     }, 180);
 }
 
@@ -364,6 +419,8 @@ window.addEventListener("scroll", pauseRenderingDuringScroll, { passive: true })
 function resizeVisualizer() {
     if (!visualizer || !canvas) return;
 
+    resizeBackgroundCanvas();
+
     const size = getCanvasSize();
     if (!size || size.width <= 1 || size.height <= 1) return;
     if (canvas.width === size.width && canvas.height === size.height) return;
@@ -372,10 +429,12 @@ function resizeVisualizer() {
     canvas.height = size.height;
     visualizer.setRendererSize(size.width, size.height);
     visualizer.render();
+    updateBackgroundCanvas();
 }
 
 // 視窗尺寸改變時重新調整
 window.addEventListener("resize", resizeVisualizer);
+window.addEventListener("resize", resizeBackgroundCanvas);
 
 const milkdropFrame = canvas?.parentElement;
 
@@ -388,6 +447,7 @@ if (window.ResizeObserver && milkdropFrame) {
    10. AUTO START VISUALIZER
 ===================================== */
 
+resizeBackgroundCanvas();
 initializeMilkDrop();
 
 /* =====================================

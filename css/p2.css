@@ -43,6 +43,8 @@ html {
     scroll-padding-top: calc(var(--sticky-header-height) + 15px);
 }
 body {
+    position: relative;
+    isolation: isolate;
     margin: 0;
     font-family: var(--font-main);
     font-size: 16px;
@@ -234,6 +236,18 @@ img {
     display: flex;
     flex-direction: column;
     gap: 9px;
+}
+#milkdropBackgroundCanvas {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    width: 100vw;
+    height: 100vh;
+    opacity: 0.3;
+    pointer-events: none;
+}
+#milkdropBackgroundCanvas.is-page-scrolling {
+    visibility: hidden;
 }
 /* MilkDrop Frame */
 .milkdrop-visualizer-frame {
