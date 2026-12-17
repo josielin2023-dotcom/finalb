@@ -407,8 +407,10 @@ article {
     overflow: hidden;
     transition:
         transform .12s steps(2, end),
+        filter .12s steps(2, end),
         box-shadow .12s steps(2, end);
     box-shadow: 5px 5px 0 #081810;
+    filter: grayscale(1);
 }
 .card > a {
     display: block;
@@ -426,9 +428,11 @@ article {
 .card > a:focus-visible {
     outline-offset: -3px;
 }
-.card:hover {
-    transform: translate(-3px, -3px);
+.card[data-aos]:hover {
+    transform: scale(1.04) !important;
+    filter: grayscale(0);
     box-shadow: 8px 8px 0 #081810;
+    z-index: 1;
 }
 .imagebox {
     width: 100%;
@@ -442,10 +446,6 @@ article {
     height: 100%;
     object-fit: cover;
     image-rendering: pixelated;
-    transition: transform .12s steps(2, end);
-}
-.card:hover img {
-    transform: scale(1.04);
 }
 .card-number {
     position: absolute;
@@ -492,21 +492,6 @@ article {
     color: var(--orange);
     font-weight: 700;
 }
-.card-more {
-    margin-top: 20px;
-    padding-top: 12px;
-    border-top: 2px solid var(--line);
-    font-family: var(--font-en);
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 2px;
-    color: var(--orange);
-    transition: color .12s steps(2, end);
-}
-.card:hover .card-more {
-    color: var(--orange-dark);
-}
-
 [data-aos]:not(.aos-init) {
     opacity: 1 !important;
     transform: none !important;
@@ -688,10 +673,6 @@ article {
         font-size: 11px;
         grid-template-columns: 35px 1fr;
         gap: 3px 6px;
-    }
-    .card-more {
-        margin-top: 12px;
-        font-size: 9px;
     }
     .card-number {
         font-size: 8px;
