@@ -54,7 +54,7 @@ body {
         linear-gradient(rgba(248,240,216,.035) 1px, transparent 1px),
         linear-gradient(90deg, rgba(248,240,216,.035) 1px, transparent 1px);
     background-size: 24px 24px;
-    overflow-x: hidden;
+    overflow-x: clip;
 }
 button,
 input {
@@ -182,7 +182,7 @@ img {
         7px 7px 0 var(--black),
         12px 12px 0 rgba(8,24,16,.22);
     font-family: var(--font-mono);
-    overflow: hidden;
+    overflow: visible;
 }
 
 /* =========================================
@@ -246,9 +246,6 @@ img {
     opacity: 0.3;
     pointer-events: none;
 }
-#milkdropBackgroundCanvas.is-page-scrolling {
-    visibility: hidden;
-}
 /* MilkDrop Frame */
 .milkdrop-visualizer-frame {
     position: relative;
@@ -271,17 +268,11 @@ img {
     padding: 0;
     border: 0;
     background: #000000;
-    transform: translateZ(0);
-    backface-visibility: hidden;
 }
 /* Hide the canvas when it is disabled. */
 #milkdropCanvas[hidden] {
     display: none !important;
 }
-#milkdropCanvas.is-page-scrolling {
-    visibility: hidden;
-}
-
 /* =========================================
    10. MILKDROP STATUS
 ========================================= */
@@ -573,7 +564,7 @@ img {
 /* Hover */
 .card:hover {
     transform: translate(-2px, -3px);
-    background: var(--cream);
+    background: var(--silver);
     box-shadow: 7px 7px 0 var(--black);
 }
 /* Playing */
@@ -598,7 +589,6 @@ img {
     height: 100%;
     object-fit: cover;
     image-rendering: crisp-edges;
-    image-rendering: pixelated;
     image-rendering: pixelated;
 }
 /* Title */
@@ -657,7 +647,6 @@ img {
     background: var(--blue);
     color: var(--white);
     border: 3px solid var(--yellow);
-    box-shadow: 4px 4px 0 var(--black);
     font-family: var(--font-pixel);
     font-size: 12px;
     box-shadow: 3px 3px 0 var(--shadow);
@@ -843,8 +832,12 @@ footer a:hover {
         gap: 10px;
         padding: 10px 0;
     }
-    body.mini-player-active .winamp-container {
-        overflow: visible;
+    body.mini-player-active .winamp-right-box::before {
+        content: "";
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        flex: 0 0 auto;
     }
     body.mini-player-active .winamp-yt-box {
         position: fixed;
@@ -965,47 +958,49 @@ a:focus-visible,
     width: 100vw;
     height: 100vh;
     pointer-events: none; /* 關鍵：讓滑鼠可以穿透雪花，不影響點擊按鈕和卡片 */
-    z-index: 9999;        /* 讓雪花飄在最上層（若想讓雪花躲在卡片後面，可改為 0 或 1） */
+    z-index: 999;
     overflow: hidden;
 }
 /* 雪花 */
 .snowflake {
     position: absolute;
     top: -10px;
+    left: var(--flake-x);
     --size: 10px;
     width: var(--size);
     height: var(--size);
     background: #ffffff;
     box-shadow: 0 0 2px rgba(255, 255, 255, 0.8);
     opacity: 0.85;
-    animation: snowfall linear infinite;
+    will-change: transform;
+    animation: snowfall linear infinite backwards;
 }
 /* 定義飄落與左右微幅擺動軌跡 */
 @keyframes snowfall {
     0% {
-        transform: translateY(0) translateX(0);
+        transform: translate3d(0, 0, 0);
     }
     50% {
-        transform: translateY(50vh) translateX(15px); /* 飄到一半時往右微偏 */
+        transform: translate3d(15px, 50vh, 0);
     }
     100% {
-        transform: translateY(105vh) translateX(-10px); /* 落出螢幕底部 */
+        transform: translate3d(-10px, calc(105vh + 10px), 0);
     }
 }
 /* 讓每一片雪花的「水平位置、大小、速度、延遲時間」錯開 */
-.snowflake:nth-child(1)  { left: 5%;  animation-duration: 7s;   animation-delay: 0s;   --size: 4px; }
-.snowflake:nth-child(2)  { left: 12%; animation-duration: 10s;  animation-delay: 2s;   --size: 6px; }
-.snowflake:nth-child(3)  { left: 20%; animation-duration: 8s;   animation-delay: 4s;   --size: 5px; }
-.snowflake:nth-child(4)  { left: 28%; animation-duration: 11s;  animation-delay: 1s;   --size: 7px; opacity: 0.6; }
-.snowflake:nth-child(5)  { left: 35%; animation-duration: 6.5s; animation-delay: 3s;   --size: 4px; }
-.snowflake:nth-child(6)  { left: 42%; animation-duration: 9s;   animation-delay: 0.5s; --size: 6px; }
-.snowflake:nth-child(7)  { left: 50%; animation-duration: 12s;  animation-delay: 2.5s; --size: 5px; opacity: 0.7; }
-.snowflake:nth-child(8)  { left: 58%; animation-duration: 7.5s; animation-delay: 4.5s; --size: 6px; }
-.snowflake:nth-child(9)  { left: 65%; animation-duration: 9.5s; animation-delay: 1.5s; --size: 4px; }
-.snowflake:nth-child(10) { left: 72%; animation-duration: 8.5s; animation-delay: 3.5s; --size: 7px; }
-.snowflake:nth-child(11) { left: 78%; animation-duration: 10.5s; animation-delay: 0.2s; --size: 5px; opacity: 0.6; }
-.snowflake:nth-child(12) { left: 84%; animation-duration: 7s;   animation-delay: 2.8s; --size: 6px; }
-.snowflake:nth-child(13) { left: 90%; animation-duration: 11.5s; animation-delay: 1.2s; --size: 4px; }
-.snowflake:nth-child(14) { left: 95%; animation-duration: 8s;   animation-delay: 3.8s; --size: 6px; }
-.snowflake:nth-child(15) { left: 48%; animation-duration: 9s;   animation-delay: 5s;   --size: 5px; }
+.snowflake:nth-child(1)  { --flake-x: 5%;  animation-duration: 7s;   animation-delay: 0s;   --size: 4px; }
+.snowflake:nth-child(2)  { --flake-x: 12%; animation-duration: 10s;  animation-delay: 2s;   --size: 6px; }
+.snowflake:nth-child(3)  { --flake-x: 20%; animation-duration: 8s;   animation-delay: 4s;   --size: 5px; }
+.snowflake:nth-child(4)  { --flake-x: 28%; animation-duration: 11s;  animation-delay: 1s;   --size: 7px; opacity: 0.6; }
+.snowflake:nth-child(5)  { --flake-x: 35%; animation-duration: 6.5s; animation-delay: 3s;   --size: 4px; }
+.snowflake:nth-child(6)  { --flake-x: 42%; animation-duration: 9s;   animation-delay: 0.5s; --size: 6px; }
+.snowflake:nth-child(7)  { --flake-x: 50%; animation-duration: 12s;  animation-delay: 2.5s; --size: 5px; opacity: 0.7; }
+.snowflake:nth-child(8)  { --flake-x: 58%; animation-duration: 7.5s; animation-delay: 4.5s; --size: 6px; }
+.snowflake:nth-child(9)  { --flake-x: 65%; animation-duration: 9.5s; animation-delay: 1.5s; --size: 4px; }
+.snowflake:nth-child(10) { --flake-x: 72%; animation-duration: 8.5s; animation-delay: 3.5s; --size: 7px; }
+.snowflake:nth-child(11) { --flake-x: 78%; animation-duration: 10.5s; animation-delay: 0.2s; --size: 5px; opacity: 0.6; }
+.snowflake:nth-child(12) { --flake-x: 84%; animation-duration: 7s;   animation-delay: 2.8s; --size: 6px; }
+.snowflake:nth-child(13) { --flake-x: 90%; animation-duration: 11.5s; animation-delay: 1.2s; --size: 4px; }
+.snowflake:nth-child(14) { --flake-x: 95%; animation-duration: 8s;   animation-delay: 3.8s; --size: 6px; }
+.snowflake:nth-child(15) { --flake-x: 48%; animation-duration: 9s;   animation-delay: 5s;   --size: 5px; }
 /* 指南內容左右各保留 16px。 */

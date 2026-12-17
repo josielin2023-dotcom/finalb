@@ -1,6 +1,8 @@
 
 const BUTTERCHURN_URL = "https://esm.sh/butterchurn@2.6.7";
 const PRESETS_URL = "https://esm.sh/butterchurn-presets@2.4.7";
+const VISUALIZER_FRAME_INTERVAL = 1000 / 30;
+const BACKGROUND_FRAME_INTERVAL = 1000 / 15;
 
 const canvas = document.getElementById("milkdropCanvas");
 const backgroundCanvas = document.getElementById("milkdropBackgroundCanvas");
@@ -21,8 +23,7 @@ let soundNodes = [];
 
 let animationFrame = null;
 let isPlaying = false;
-let isPageScrolling = false;
-let scrollResumeTimer = null;
+let lastBackgroundDraw = 0;
 
 let demoTimer = null;
 let demoStep = 0;
@@ -46,9 +47,9 @@ function getCanvasSize() {
 function resizeBackgroundCanvas() {
     if (!backgroundCanvas || !backgroundContext) return;
 
-    const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
-    const width = Math.max(1, Math.round(window.innerWidth * pixelRatio));
-    const height = Math.max(1, Math.round(window.innerHeight * pixelRatio));
+    const scale = 0.25;
+    const width = Math.max(1, Math.round(window.innerWidth * scale));
+    const height = Math.max(1, Math.round(window.innerHeight * scale));
 
     if (backgroundCanvas.width === width && backgroundCanvas.height === height) return;
 
@@ -58,6 +59,10 @@ function resizeBackgroundCanvas() {
 
 function updateBackgroundCanvas() {
     if (!backgroundCanvas || !backgroundContext || !canvas?.width || !canvas.height) return;
+
+    const now = performance.now();
+    if (now - lastBackgroundDraw < BACKGROUND_FRAME_INTERVAL) return;
+    lastBackgroundDraw = now;
 
     const sourceRatio = canvas.width / canvas.height;
     const destinationRatio = backgroundCanvas.width / backgroundCanvas.height;
@@ -139,6 +144,7 @@ async function initializeMilkDrop() {
         resizeBackgroundCanvas();
         canvas.width = size.width;
         canvas.height = size.height;
+
         visualizer = butterchurn.createVisualizer(audioContext, canvas, {
             ...size,
             pixelRatio: 1,
@@ -178,6 +184,8 @@ function changePreset() {
         2.5
     );
 
+    visualizer.render();
+    updateBackgroundCanvas();
     setStatus("MILKDROP : " + presetName);
 }
 
@@ -372,10 +380,13 @@ nextButton.addEventListener("click", async () => {
 function startRendering() {
     if (animationFrame !== null) return;
 
-    function render() {
+    let lastFrame = 0;
+
+    function render(timestamp) {
         if (!visualizer) return;
 
-        if (!isPageScrolling) {
+        if (timestamp - lastFrame >= VISUALIZER_FRAME_INTERVAL) {
+            lastFrame = timestamp;
             visualizer.render();
             updateBackgroundCanvas();
         }
@@ -384,33 +395,9 @@ function startRendering() {
             requestAnimationFrame(render);
     }
 
-    render();
+    animationFrame =
+        requestAnimationFrame(render);
 }
-
-function pauseRenderingDuringScroll() {
-    if (!visualizer) return;
-
-    isPageScrolling = true;
-    canvas.classList.add("is-page-scrolling");
-    backgroundCanvas?.classList.add("is-page-scrolling");
-
-    if (scrollResumeTimer !== null) {
-        clearTimeout(scrollResumeTimer);
-    }
-
-    scrollResumeTimer = window.setTimeout(() => {
-        scrollResumeTimer = null;
-        isPageScrolling = false;
-        visualizer?.render();
-        updateBackgroundCanvas();
-        requestAnimationFrame(() => {
-            canvas.classList.remove("is-page-scrolling");
-            backgroundCanvas?.classList.remove("is-page-scrolling");
-        });
-    }, 180);
-}
-
-window.addEventListener("scroll", pauseRenderingDuringScroll, { passive: true });
 
 /* =====================================
    09. RESPONSIVE RESIZE
@@ -456,10 +443,6 @@ initializeMilkDrop();
 
 window.addEventListener("beforeunload", () => {
     stopOriginalAudio();
-
-    if (scrollResumeTimer !== null) {
-        clearTimeout(scrollResumeTimer);
-    }
 
     if (animationFrame !== null) {
         cancelAnimationFrame(animationFrame);
