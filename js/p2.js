@@ -8,7 +8,7 @@ $(function () {
     let currentYtId = "";
     const desktopViewport = window.matchMedia("(min-width: 769px)");
 
-    // 計算元素相對整份文件的頂端座標，供迷你播放器判斷和點歌後捲動定位。
+    // 計算元素相對整份文件的頂端座標，供點歌後捲動定位。
     function getDocumentTop(element) {
         let top = 0;
         let current = element;
@@ -34,23 +34,9 @@ $(function () {
     $(document).on("keydown", event => {
         if (event.key === "Escape") setMenu(false);
     });
-    // 手機上播放器捲出頂部後固定為迷你視窗；桌面版不啟用此行為。
-    function updateMiniPlayer() {
-        const player = document.querySelector("#youtubePlayerWindow");
-        if (!player) return;
-        const playerBottom = getDocumentTop(player) + player.offsetHeight - window.scrollY;
-        const showMiniPlayer = !desktopViewport.matches &&
-            currentYtId !== "" &&
-            playerBottom <= 75;
-        document.body.classList.toggle("mini-player-active", showMiniPlayer);
-    }
-    window.addEventListener("scroll", updateMiniPlayer, { passive: true });
-    window.addEventListener("resize", updateMiniPlayer);
     desktopViewport.addEventListener("change", event => {
         if (event.matches) setMenu(false);
-        updateMiniPlayer();
     });
-    updateMiniPlayer();
 
     /* 跑馬燈 */
     // 使用 text() 寫入跑馬燈，避免歌曲資料被當成 HTML。
@@ -70,7 +56,6 @@ $(function () {
         markPlaying();
         $("#ytPlayer").attr("src",
             `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=${muted ? 1 : 0}&playsinline=1&rel=0`);
-        updateMiniPlayer();
         const name = `${song.title} - ${song.artist}`;
         setMarquee(muted
             ? `♪ 聖誕派對預備：${name} - 點擊播放器開啟聲音`

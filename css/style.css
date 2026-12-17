@@ -549,8 +549,8 @@ article {
 ========================================= */
 .totopbt {
     position: fixed;
-    right: 25px;
-    bottom: 25px;
+    right: max(25px, env(safe-area-inset-right));
+    bottom: max(25px, env(safe-area-inset-bottom));
     z-index: 1000;
 }
 .totopbt a {
@@ -596,23 +596,7 @@ article {
 }
 
 /* =========================================
-   13. TABLET
-========================================= */
-@media screen and (max-width: 1200px) {
-    #about > section {
-        width: 90%;
-    }
-    .content {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 22px;
-    }
-    .swiper {
-        height: 500px;
-    }
-}
-
-/* =========================================
-   14. MOBILE
+   13. MOBILE
 ========================================= */
 @media screen and (max-width: 768px) {
     html {
@@ -754,8 +738,8 @@ article {
     }
     /* Top */
     .totopbt {
-        right: 12px;
-        bottom: 15px;
+        right: max(12px, env(safe-area-inset-right));
+        bottom: max(12px, env(safe-area-inset-bottom));
     }
     .totopbt a {
         width: 40px;
@@ -764,26 +748,6 @@ article {
     }
 }
 
-/* =========================================
-   15. SMALL MOBILE
-========================================= */
-@media screen and (max-width: 380px) {
-    .content {
-        gap: 8px;
-    }
-    .card-info {
-        padding: 9px;
-    }
-    .card h3 {
-        font-size: 14px;
-    }
-    .card-details {
-        font-size: 10px;
-    }
-    .category-en {
-        font-size: 7px;
-    }
-}
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *,

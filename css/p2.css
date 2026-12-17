@@ -1,7 +1,7 @@
 /* =========================================
    01. GOOGLE FONTS
 ========================================= */
-/* [p2 專用] 由 p2.html 載入；音樂播放器、歌單與手機迷你播放器的樣式集中在此。 */
+/* [p2 專用] 由 p2.html 載入；音樂播放器與歌單的樣式集中在此。 */
 @import url('https://fonts.googleapis.com/css2?family=DotGothic16&family=Noto+Sans+TC:wght@400;500;700;900&family=Silkscreen:wght@400;700&display=swap');
 
 /* =========================================
@@ -207,6 +207,7 @@ img {
 #youtubePlayerWindow {
     width: calc(100% - 80px);
     max-width: 840px;
+    margin: 35px auto;
 }
 
 /* =========================================
@@ -655,8 +656,8 @@ img {
 ========================================= */
 .totopbt {
     position: fixed;
-    right: 22px;
-    bottom: 22px;
+    right: max(22px, env(safe-area-inset-right));
+    bottom: max(22px, env(safe-area-inset-bottom));
     z-index: 1000;
 }
 .totopbt a {
@@ -670,6 +671,7 @@ img {
     border: 3px solid var(--yellow);
     font-family: var(--font-pixel);
     font-size: 12px;
+    white-space: nowrap;
     box-shadow: 3px 3px 0 var(--shadow);
 }
 .totopbt a:hover {
@@ -681,43 +683,7 @@ img {
 }
 
 /* =========================================
-   22. TABLET
-========================================= */
-@media only screen and (max-width: 1024px) {
-    .about-section,
-    .playlist-section {
-        width: 92%;
-    }
-    .playlist-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .winamp-body {
-        gap: 10px;
-        padding: 10px;
-    }
-    .card h3 {
-        font-size: 14px;
-    }
-    .playlist-section {
-        grid-template-columns: minmax(0, 1fr);
-        grid-template-rows: none;
-        gap: 12px;
-    }
-    .playlist-section h1,
-    .playlist-section .playlist-subtitle,
-    .playlist-section aside,
-    .playlist-section .playlist-grid {
-        grid-column: 1;
-        grid-row: auto;
-        margin: 0;
-    }
-    .playlist-section aside {
-        flex-direction: row;
-    }
-}
-
-/* =========================================
-   23. MOBILE
+   22. MOBILE
 ========================================= */
 @media only screen and (max-width: 768px) {
     html {
@@ -771,6 +737,7 @@ img {
     }
     #youtubePlayerWindow {
         width: calc(100% - 40px);
+        margin: 22px auto;
     }
     .winamp-titlebar {
         font-size: 10px;
@@ -839,29 +806,6 @@ img {
         gap: 10px;
         padding: 10px 0;
     }
-    /* 迷你播放器固定在頁首下方；占位元素保留原本影片的版面空間，避免內容跳動。 */
-    body.mini-player-active .winamp-right-box::before {
-        content: "";
-        display: block;
-        width: 100%;
-        aspect-ratio: 16 / 9;
-        flex: 0 0 auto;
-    }
-    body.mini-player-active .winamp-yt-box {
-        position: fixed;
-        top: calc(var(--header-height) + 8px);
-        right: 12px;
-        z-index: 9000;
-        width: min(140px, 38vw);
-        aspect-ratio: 16 / 9;
-        border-width: 3px;
-        box-shadow: 3px 3px 0 var(--black);
-    }
-    body.mini-player-active #youtubePlayerWindow[data-aos="flip-up"] {
-        transform: none !important;
-        opacity: 1 !important;
-        transition: none !important;
-    }
     .card {
         padding: 7px;
     }
@@ -879,13 +823,13 @@ img {
     }
     /* Back to Top */
     .totopbt {
-        right: 12px;
-        bottom: 12px;
+        right: max(12px, env(safe-area-inset-right));
+        bottom: max(12px, env(safe-area-inset-bottom));
     }
     .totopbt a {
-        width: 42px;
-        height: 42px;
-        font-size: 10px;
+        width: 52px;
+        height: 52px;
+        font-size: 11px;
     }
     .site-sticky-header,
     .site-sticky-header header {
@@ -901,32 +845,7 @@ img {
 }
 
 /* =========================================
-   24. SMALL MOBILE
-========================================= */
-@media only screen and (max-width: 380px) {
-    .winamp-titlebar {
-        font-size: 9px;
-    }
-    .winamp-window-controls {
-        font-size: 9px;
-    }
-    .milkdrop-controls {
-        grid-template-columns: 1fr;
-    }
-    .milkdrop-controls button {
-        width: 100%;
-        font-size: 11px;
-    }
-    .card h3 {
-        font-size: 11px;
-    }
-    .card .song-story {
-        font-size: 10px;
-    }
-}
-
-/* =========================================
-   25. ACCESSIBILITY
+   23. ACCESSIBILITY
 ========================================= */
 button:focus-visible,
 a:focus-visible,
@@ -936,7 +855,7 @@ a:focus-visible,
 }
 
 /* =========================================
-   26. REDUCED MOTION
+   24. REDUCED MOTION
 ========================================= */
 @media (prefers-reduced-motion: reduce) {
     html {

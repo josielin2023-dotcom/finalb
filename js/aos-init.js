@@ -1,5 +1,4 @@
 // [p2 專用] 初始化播放器視窗的 Flip 進場效果，並確保視窗能完整進入可視區域。
-let miniPlayerStateObserver;
 
 document.addEventListener("DOMContentLoaded", () => {
     if (!window.AOS || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -69,21 +68,18 @@ document.addEventListener("DOMContentLoaded", () => {
         return changed;
     };
 
-    // 播放器進入視窗才顯示 Flip 結果；手機迷你 YouTube 視窗則持續保持可見。
+    // 播放器進入視窗才顯示 Flip 結果。
     const updatePlayerWindows = () => {
         const header = document.querySelector(".site-sticky-header");
         const viewportTop = window.scrollY +
             (header ? header.getBoundingClientRect().bottom : 0) + 12;
         const viewportBottom = window.scrollY + window.innerHeight - 12;
-        const miniPlayerActive = document.body.classList.contains("mini-player-active");
 
         playerWindows.forEach(playerWindow => {
             const top = getDocumentTop(playerWindow);
             const bottom = top + playerWindow.offsetHeight;
             const enteringViewport = top < viewportBottom - 80 && bottom > viewportTop;
-            const keepMiniPlayerVisible =
-                playerWindow.id === "youtubePlayerWindow" && miniPlayerActive;
-            playerWindow.classList.toggle("aos-animate", enteringViewport || keepMiniPlayerVisible);
+            playerWindow.classList.toggle("aos-animate", enteringViewport);
         });
     };
 
@@ -94,11 +90,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     window.addEventListener("scroll", updatePlayerWindows, { passive: true });
     window.addEventListener("resize", fitAndUpdatePlayerWindows);
-    miniPlayerStateObserver = new MutationObserver(updatePlayerWindows);
-    miniPlayerStateObserver.observe(document.body, {
-        attributes: true,
-        attributeFilter: ["class"]
-    });
     fitAndUpdatePlayerWindows();
     document.documentElement.classList.add("aos-ready");
 });
