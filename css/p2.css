@@ -783,25 +783,51 @@ img {
     .playlist-section {
         width: calc(100% - 32px);
         margin: 12px auto 35px;
+        padding: 12px;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: none;
+        gap: 12px;
+        overflow: hidden;
     }
     .playlist-section h1 {
+        grid-column: 1;
+        grid-row: auto;
+        margin: 0;
         font-size: 25px;
     }
     .playlist-subtitle {
+        grid-column: 1;
+        grid-row: auto;
+        margin: 0;
         font-size: 9px;
         letter-spacing: 1px;
     }
     /* Category */
     .playlist-section aside {
+        grid-column: 1;
+        grid-row: auto;
+        align-self: stretch;
+        width: 100%;
+        min-width: 0;
+        flex-direction: row;
         gap: 4px;
+        padding: 4px;
     }
     .playlist-section aside .list {
+        flex: 1 1 0;
+        min-width: 0;
+        width: auto;
         min-height: 42px;
         padding: 7px 4px;
         font-size: 12px;
+        overflow-wrap: anywhere;
     }
     /* Song Grid */
     .playlist-grid {
+        grid-column: 1;
+        grid-row: auto;
+        width: 100%;
+        min-width: 0;
         grid-template-columns: minmax(0, 1fr);
         gap: 10px;
         padding: 10px 0;
@@ -825,11 +851,16 @@ img {
     .totopbt {
         right: max(12px, env(safe-area-inset-right));
         bottom: max(12px, env(safe-area-inset-bottom));
+        z-index: 10000;
+        max-width: calc(100vw - 24px);
     }
     .totopbt a {
-        width: 52px;
-        height: 52px;
-        font-size: 11px;
+        width: 48px;
+        height: 48px;
+        padding: 0;
+        font-size: 9px;
+        line-height: 1;
+        overflow: hidden;
     }
     .site-sticky-header,
     .site-sticky-header header {

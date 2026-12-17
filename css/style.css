@@ -740,6 +740,8 @@ article {
     .totopbt {
         right: max(12px, env(safe-area-inset-right));
         bottom: max(12px, env(safe-area-inset-bottom));
+        z-index: 10000;
+        max-width: calc(100vw - 24px);
     }
     .totopbt a {
         width: 40px;
