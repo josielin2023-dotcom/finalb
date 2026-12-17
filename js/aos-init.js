@@ -1,11 +1,48 @@
 // [p2 專用] 初始化播放器視窗的 Flip 進場效果，並確保視窗能完整進入可視區域。
 
 document.addEventListener("DOMContentLoaded", () => {
+    const isMobileViewport = window.matchMedia("(max-width: 768px)").matches;
+    const youtubeWindow = document.querySelector("#youtubePlayerWindow");
+    const youtubeFrame = document.querySelector("#ytPlayer");
+
+    // The mobile layout does not need a flip transform on the YouTube window.
+    // Disabling it also prevents the cross-origin iframe from capturing a
+    // transient transformed size in emulators.
+    if (isMobileViewport && youtubeWindow) {
+        youtubeWindow.removeAttribute("data-aos");
+        youtubeWindow.classList.remove("aos-init", "aos-animate");
+    }
+
+    const syncMobileYoutubeSize = () => {
+        if (!isMobileViewport || !youtubeWindow || !youtubeFrame) return;
+        const frameBox = youtubeWindow.querySelector(".winamp-yt-box");
+        if (!frameBox) return;
+
+        const rect = frameBox.getBoundingClientRect();
+        youtubeFrame.style.position = "absolute";
+        youtubeFrame.style.inset = "0";
+        youtubeFrame.style.width = `${rect.width}px`;
+        youtubeFrame.style.height = `${rect.height}px`;
+        youtubeFrame.style.maxWidth = "none";
+        youtubeFrame.style.minWidth = "100%";
+        youtubeFrame.style.minHeight = "100%";
+    };
+
+    if (isMobileViewport && youtubeWindow) {
+        syncMobileYoutubeSize();
+        window.addEventListener("resize", syncMobileYoutubeSize);
+        if ("ResizeObserver" in window) {
+            const frameObserver = new ResizeObserver(syncMobileYoutubeSize);
+            frameObserver.observe(youtubeWindow.querySelector(".winamp-yt-box"));
+        }
+    }
+
     if (!window.AOS || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         return;
     }
 
-    const playerWindows = Array.from(document.querySelectorAll("#winampPlayer, #youtubePlayerWindow"));
+    const playerWindows = Array.from(document.querySelectorAll("#winampPlayer, #youtubePlayerWindow"))
+        .filter(playerWindow => !isMobileViewport || playerWindow.id !== "youtubePlayerWindow");
     // 先移除 HTML 上的初始 AOS 標記，再由本檔依播放器可視狀態控制 Flip 動畫。
     playerWindows.forEach(playerWindow => playerWindow.removeAttribute("data-aos"));
 
