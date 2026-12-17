@@ -14,17 +14,23 @@
     <link rel="preconnect" href="https://script.google.com">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Noto+Sans+TC:wght@400;500;700;900&family=Silkscreen:wght@400;700&display=swap">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.css">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/snow.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
 
-    <!-- defer 讓瀏覽器先解析 HTML，再依序執行外部輪播套件與本站程式。 -->
+    <!-- defer 讓瀏覽器先解析 HTML，再依序執行外部套件與本站程式。 -->
     <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js" defer></script>
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js" defer></script>
     <script src="js/script.js" defer></script>
     <script src="js/main.js" defer></script>
+    <script type="module" src="js/home-gallery.js"></script>
 </head>
 
 <body id="gototop">
     <!-- 頁首品牌連結與行動版選單按鈕；按鈕狀態供輔助科技讀取。 -->
-    <header>
+    <header data-aos="zoom-in">
         <div class="logo">
             <a href="#gototop">
                 <span class="logo-en">CHRISTMAS PARTY</span>
@@ -39,10 +45,10 @@
     </header>
 
     <!-- 導覽列內容由 script.js 從 nav.html 載入。 -->
-    <nav id="nav" aria-label="主選單"></nav>
+    <nav id="nav" aria-label="主選單" data-aos="zoom-in"></nav>
 
     <!-- Swiper 輪播區：swiper-wrapper 包住各張投影片，pagination 顯示頁碼。 -->
-    <div class="swiper mySwiper">
+    <div class="swiper mySwiper" data-aos="zoom-in">
         <div class="swiper-wrapper">
             <!-- 首張主視覺：介紹派對主題，並提供前往提案區的連結。 -->
             <div class="swiper-slide">
@@ -100,7 +106,7 @@
     <main id="about">
         <section>
             <!-- 分類區標題與簡短說明。 -->
-            <div class="section-heading">
+            <div class="section-heading" data-aos="zoom-in">
                 <div class="section-en">CHRISTMAS PARTY GUIDE</div>
                 <h2>聖誕派對提案</h2>
                 <p>禮物、美食與音樂，一起打造難忘的節慶夜晚。</p>
@@ -108,7 +114,7 @@
             </div>
 
             <!-- 點選分類按鈕會更新目前分類，並重新篩選提案卡片。 -->
-            <aside id="product" aria-label="聖誕派對分類">
+            <aside id="product" aria-label="聖誕派對分類" data-aos="zoom-in">
             <button class="list active" type="button" data-file="gift" aria-pressed="true">
                 <span class="category-en">01 / GIFTS</span>
                 <span>聖誕禮物</span>
@@ -134,14 +140,16 @@
 
                 <!-- 卡片 HTML 範本；main.js 複製範本並填入 JSON 提案資料。 -->
                 <template id="card-template">
-                    <div class="card">
-                        <!-- 整張卡片連至提案詳細資訊，於新分頁開啟並隔離來源頁面。 -->
-                        <a data-field="link" target="_blank" rel="noopener noreferrer">
-                            <div class="imagebox">
-                                <!-- 圖片、標題及提案細節由 data-field 對應資料欄位填入。 -->
+                    <div class="card" data-aos="zoom-in">
+                        <div class="imagebox">
+                            <!-- 保留原圖連結作為燈箱載入失敗或未支援 JavaScript 時的替代方式。 -->
+                            <a class="gallery-image-link" data-field="image" data-cropped="true" target="_blank" rel="noopener noreferrer">
                                 <img data-field="image" alt="" loading="lazy" decoding="async">
-                                <span class="card-number"></span>
-                            </div>
+                            </a>
+                            <span class="card-number" aria-hidden="true"></span>
+                        </div>
+                        <!-- 卡片資訊仍連至提案詳細資訊，並於新分頁開啟。 -->
+                        <a class="card-info-link" data-field="link" target="_blank" rel="noopener noreferrer">
                             <div class="card-info">
                                 <div class="card-category">CHRISTMAS PICK</div>
                                 <h3 data-field="title"></h3>
@@ -160,8 +168,26 @@
     </main>
 
     <!-- 頁面內錨點連結，方便訪客快速回到最上方。 -->
-    <div class="totopbt"><a href="#gototop" aria-label="回到頂部">↑</a></div>
+    <div class="totopbt" data-aos="zoom-in"><a href="#gototop" aria-label="回到頂部">↑</a></div>
     <!-- 頁尾內容由 script.js 從 footer.html 載入。 -->
     <footer id="contact"></footer>
+
+    <div class="snow-container" aria-hidden="true">
+        <div class="snowflake"></div>
+        <div class="snowflake"></div>
+        <div class="snowflake"></div>
+        <div class="snowflake"></div>
+        <div class="snowflake"></div>
+        <div class="snowflake"></div>
+        <div class="snowflake"></div>
+        <div class="snowflake"></div>
+        <div class="snowflake"></div>
+        <div class="snowflake"></div>
+        <div class="snowflake"></div>
+        <div class="snowflake"></div>
+        <div class="snowflake"></div>
+        <div class="snowflake"></div>
+        <div class="snowflake"></div>
+    </div>
 </body>
 </html>

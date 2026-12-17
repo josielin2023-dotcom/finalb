@@ -57,10 +57,10 @@
         new Swiper(".mySwiper", {
             loop: true, // 循環播放投影片。
             // 一般情況自動播放；減少動態效果時停用。
-            autoplay: reduceMotion ? false : { delay: 800, disableOnInteraction: false, pauseOnMouseEnter: true },
+            autoplay: reduceMotion ? false : { delay:1000, disableOnInteraction: false, pauseOnMouseEnter: true },
             effect: "fade", // 使用淡入淡出切換效果。
             fadeEffect: { crossFade: true }, // 新舊投影片交疊淡化，讓轉場更平順。
-            speed: reduceMotion ? 0 : 100, // 設定轉場時間；偏好減少動態時立即切換。
+            speed: reduceMotion ? 0 : 500, // 設定轉場時間；偏好減少動態時立即切換。
             pagination: { el: ".swiper-pagination", clickable: true } // 顯示可點擊的頁碼指示器。
         });
     }

@@ -4,6 +4,24 @@
     const container = document.querySelector("#content");
     const template = document.querySelector("#card-template");
     const tabs = document.querySelectorAll("aside .list");
+    const aos = window.AOS;
+
+    if (aos) {
+        aos.init({
+            duration: 650,
+            easing: "ease-out-cubic",
+            offset: 80,
+            once: false,
+            disable: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        });
+
+        const componentObserver = new MutationObserver(() => aos.refreshHard());
+        ["#nav", "#contact"].forEach(selector => {
+            const element = document.querySelector(selector);
+            if (element) componentObserver.observe(element, { childList: true, subtree: true });
+        });
+    }
+
     // 必要的 HTML 元素不存在時，無法產生卡片，因此停止執行。
     if (!container || !template) return;
 
@@ -67,6 +85,17 @@
             }
         });
 
+        const imageLink = card.querySelector(".gallery-image-link");
+        const imageWidth = Number(item.imageWidth);
+        const imageHeight = Number(item.imageHeight);
+        if (imageLink && Number.isInteger(imageWidth) && imageWidth > 0 &&
+            Number.isInteger(imageHeight) && imageHeight > 0) {
+            imageLink.dataset.pswpWidth = String(imageWidth);
+            imageLink.dataset.pswpHeight = String(imageHeight);
+        } else if (imageLink) {
+            imageLink.classList.remove("gallery-image-link");
+        }
+
         // 顯示三位數序號，例如 NO. 001。
         card.querySelector(".card-number").textContent = `NO. ${String(index + 1).padStart(3, "0")}`;
         return card;
@@ -83,6 +112,7 @@
         const fragment = document.createDocumentFragment();
         items.forEach((item, i) => fragment.append(createCard(item, i)));
         container.replaceChildren(fragment);
+        if (aos) aos.refreshHard();
     }
 
     // 點選分類時更新目前分類、按鈕狀態與卡片內容。

@@ -14,6 +14,7 @@ const stopButton = document.getElementById("milkdropStop");
 const nextButton = document.getElementById("milkdropNext");
 
 let visualizer = null;
+let initializationPromise = null;
 let presets = {};
 let presetNames = [];
 
@@ -33,9 +34,9 @@ function setStatus(message) {
 }
 
 function getCanvasSize() {
-    if (!canvas?.parentElement) return null;
+    if (!canvas) return null;
 
-    const rect = canvas.parentElement.getBoundingClientRect();
+    const rect = canvas.getBoundingClientRect();
     const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
 
     return {
@@ -55,6 +56,7 @@ function resizeBackgroundCanvas() {
 
     backgroundCanvas.width = width;
     backgroundCanvas.height = height;
+    lastBackgroundDraw = 0;
 }
 
 function updateBackgroundCanvas() {
@@ -96,8 +98,17 @@ function updateBackgroundCanvas() {
    01. LOAD MILKDROP
 ===================================== */
 
-async function initializeMilkDrop() {
-    if (visualizer) return true;
+function initializeMilkDrop() {
+    if (visualizer) return Promise.resolve(true);
+    if (initializationPromise) return initializationPromise;
+
+    initializationPromise = loadMilkDrop().finally(() => {
+        initializationPromise = null;
+    });
+    return initializationPromise;
+}
+
+async function loadMilkDrop() {
 
     setStatus("LOADING MILKDROP...");
 

@@ -15,6 +15,9 @@
          CSS
     ================================== -->
     <link href="css/p2.css" rel="stylesheet" type="text/css">
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <link href="css/snow.css" rel="stylesheet" type="text/css">
+    <link href="css/footer.css" rel="stylesheet" type="text/css">
     <!-- Website Icon -->
     <link rel="icon" type="image/png" href="images/LOGO.png">
 
@@ -22,11 +25,13 @@
          jQuery
     ================================== -->
     <script src="https://code.jquery.com/jquery-3.7.1.min.js" defer></script>
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js" defer></script>
 
     <!-- =================================
          Main JavaScript
     ================================== -->
     <script src="js/p2.js" defer></script>
+    <script src="js/aos-init.js" defer></script>
 
 </head>
 
@@ -112,7 +117,9 @@
         <section
             class="winamp-container"
             id="winampPlayer"
-            aria-label="Winamp 音樂播放器"
+            aria-label="MilkDrop 音樂視覺化播放器"
+            data-aos="flip-up"
+            data-aos-once="false"
         >
 
 
@@ -121,7 +128,7 @@
             <div class="winamp-titlebar">
 
                 <span>
-                     CHRISTMAS MUSIC STATION
+                     MILKDROP VISUALIZER
                 </span>
 
                 <div
@@ -222,17 +229,38 @@
 
 
 
-                <!-- =================================
-                     RIGHT: YOUTUBE PLAYER
-                ================================== -->
+            </div>
+            <!-- END WINAMP BODY -->
 
+
+        </section>
+        <!-- END MILKDROP WINDOW -->
+
+
+        <!-- =================================
+             YOUTUBE MUSIC WINDOW
+        ================================== -->
+
+        <section
+            class="winamp-container youtube-window"
+            id="youtubePlayerWindow"
+            aria-label="YouTube 音樂播放器"
+            data-aos="flip-up"
+            data-aos-once="false"
+        >
+
+            <div class="winamp-titlebar">
+                <span>YOUTUBE MUSIC PLAYER</span>
+                <div class="winamp-window-controls" aria-hidden="true">
+                    <span>[ _ ]</span>
+                    <span>[ □ ]</span>
+                    <span>[ X ]</span>
+                </div>
+            </div>
+
+            <div class="winamp-body">
                 <div class="winamp-right-box">
-
-
-                    <!-- YouTube Video -->
-
                     <div class="winamp-yt-box">
-
                         <iframe
                             id="ytPlayer"
                             src="about:blank"
@@ -241,35 +269,22 @@
                             referrerpolicy="strict-origin-when-cross-origin"
                             allowfullscreen
                         ></iframe>
-
                     </div>
-
-
-                    <!-- NOW PLAYING MARQUEE -->
 
                     <div
                         id="winamp-marquee"
                         class="winamp-marquee"
                         aria-live="polite"
                     >
-
                         <span>
                             ▶ 準備派對音樂 - 點擊下方歌曲開始播放...
                         </span>
-
                     </div>
-
-
                 </div>
-                <!-- END RIGHT PLAYER -->
-
-
             </div>
-            <!-- END WINAMP BODY -->
-
 
         </section>
-        <!-- END WINAMP PLAYER -->
+        <!-- END YOUTUBE MUSIC WINDOW -->
 
 
 
@@ -280,6 +295,8 @@
         <section
             class="playlist-section"
             id="playlistSection"
+            data-aos="flip-up"
+            data-aos-once="false"
         >
 
 
@@ -380,6 +397,8 @@
         <section
             class="about-section"
             id="about"
+            data-aos="flip-up"
+            data-aos-once="false"
         >
 
             <h2>聖誕節同樂會</h2>

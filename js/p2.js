@@ -7,6 +7,16 @@ $(function () {
     let currentYtId = "";
     const desktopViewport = window.matchMedia("(min-width: 769px)");
 
+    function getDocumentTop(element) {
+        let top = 0;
+        let current = element;
+        while (current) {
+            top += current.offsetTop;
+            current = current.offsetParent;
+        }
+        return top;
+    }
+
     /* 共用區塊 */
     $nav.load("nav.html");
     $("footer").load("footer.html");
@@ -23,10 +33,12 @@ $(function () {
         if (event.key === "Escape") setMenu(false);
     });
     function updateMiniPlayer() {
-        const player = document.querySelector("#winampPlayer");
+        const player = document.querySelector("#youtubePlayerWindow");
+        if (!player) return;
+        const playerBottom = getDocumentTop(player) + player.offsetHeight - window.scrollY;
         const showMiniPlayer = !desktopViewport.matches &&
             currentYtId !== "" &&
-            player.getBoundingClientRect().bottom <= 75;
+            playerBottom <= 75;
         document.body.classList.toggle("mini-player-active", showMiniPlayer);
     }
     window.addEventListener("scroll", updateMiniPlayer, { passive: true });
@@ -90,6 +102,7 @@ $(function () {
             ? list.map(createCard)
             : $("<div>", { class: "empty", text: "NO SONGS FOUND IN THIS CATEGORY." }));
         markPlaying();
+        if (window.AOS) window.AOS.refresh();
     }
 
     /* 分類 */
@@ -103,7 +116,14 @@ $(function () {
     /* 點擊與鍵盤操作 */
     $grid.on("click", ".card", function () {
         playSong($(this).data("song"), false);
-        document.getElementById("winampPlayer").scrollIntoView({ block: "start" });
+        const playerWindow = document.getElementById("youtubePlayerWindow");
+        const documentTop = getDocumentTop(playerWindow);
+        const header = document.querySelector(".site-sticky-header");
+        const headerOffset = header ? header.getBoundingClientRect().height + 15 : 0;
+        window.scrollTo({
+            top: Math.max(0, documentTop - headerOffset),
+            behavior: "smooth"
+        });
     });
     $grid.on("keydown", ".card", function (e) {
         if (e.key === "Enter" || e.key === " ") {

@@ -2,6 +2,8 @@
     {
         "type": "gift",
         "image": "images/santa.png",
+        "imageWidth": 360,
+        "imageHeight": 309,
         "title": "聖誕驚喜交換禮物",
         "material": "包裝精美的小禮物",
         "size": "2–10 人",
@@ -11,6 +13,8 @@
     {
         "type": "gift",
         "image": "images/christmas-tree.png",
+        "imageWidth": 360,
+        "imageHeight": 583,
         "title": "手作聖誕禮盒",
         "material": "卡片、小飾品與甜點",
         "size": "全家一起",
@@ -20,6 +24,8 @@
     {
         "type": "gift",
         "image": "images/LOGO.png",
+        "imageWidth": 64,
+        "imageHeight": 64,
         "title": "同樂會紀念禮",
         "material": "合照、手繪卡或小徽章",
         "size": "全體參加者",
@@ -29,6 +35,8 @@
     {
         "type": "gift",
         "image": "images/santa.png",
+        "imageWidth": 360,
+        "imageHeight": 309,
         "title": "暖冬居家禮物組",
         "material": "毛襪、熱飲杯與暖暖包",
         "size": "2–8 人",
@@ -38,6 +46,8 @@
     {
         "type": "gift",
         "image": "images/christmas-tree.png",
+        "imageWidth": 360,
+        "imageHeight": 583,
         "title": "派對交換驚喜盒",
         "material": "實用小物與手寫祝福卡",
         "size": "4–12 人",
@@ -47,6 +57,8 @@
     {
         "type": "gift",
         "image": "images/LOGO.png",
+        "imageWidth": 64,
+        "imageHeight": 64,
         "title": "親子手作吊飾",
         "material": "木片、緞帶與彩色筆",
         "size": "2–6 人",
@@ -56,6 +68,8 @@
     {
         "type": "food",
         "image": "images/flower2.png",
+        "imageWidth": 1920,
+        "imageHeight": 795,
         "title": "溫暖節慶便當",
         "material": "烤雞、麵包與時蔬",
         "size": "4–8 人",
@@ -65,6 +79,8 @@
     {
         "type": "food",
         "image": "images/flower3.png",
+        "imageWidth": 1920,
+        "imageHeight": 795,
         "title": "聖誕甜點分享盤",
         "material": "餅乾、蛋糕與熱可可",
         "size": "6–12 人",
@@ -74,6 +90,8 @@
     {
         "type": "food",
         "image": "images/flower4.png",
+        "imageWidth": 1920,
+        "imageHeight": 795,
         "title": "繽紛蔬果餐桌",
         "material": "水果、沙拉與季節蔬菜",
         "size": "4–10 人",
@@ -83,6 +101,8 @@
     {
         "type": "food",
         "image": "images/flower2.png",
+        "imageWidth": 1920,
+        "imageHeight": 795,
         "title": "聖誕烤雞分享餐",
         "material": "香料烤雞、馬鈴薯與蔬菜",
         "size": "4–8 人",
@@ -92,6 +112,8 @@
     {
         "type": "food",
         "image": "images/flower3.png",
+        "imageWidth": 1920,
+        "imageHeight": 795,
         "title": "派對迷你漢堡拼盤",
         "material": "迷你漢堡與起司小點",
         "size": "6–10 人",
@@ -101,6 +123,8 @@
     {
         "type": "food",
         "image": "images/flower4.png",
+        "imageWidth": 1920,
+        "imageHeight": 795,
         "title": "繽紛蔬菜沾醬盤",
         "material": "新鮮蔬菜、烤時蔬與沾醬",
         "size": "4–10 人",
@@ -110,6 +134,8 @@
     {
         "type": "music",
         "image": "images/queen_event.png",
+        "imageWidth": 150,
+        "imageHeight": 100,
         "title": "經典搖滾暖場",
         "material": "Queen｜節奏開場",
         "size": "派對進場",
@@ -119,6 +145,8 @@
     {
         "type": "music",
         "image": "images/oasis_event.png",
+        "imageWidth": 150,
+        "imageHeight": 100,
         "title": "合唱懷舊金曲",
         "material": "Oasis｜朋友合唱",
         "size": "全場參與",
@@ -128,6 +156,8 @@
     {
         "type": "music",
         "image": "images/mj_event.png",
+        "imageWidth": 150,
+        "imageHeight": 100,
         "title": "復古舞池時刻",
         "material": "Michael Jackson｜全場起舞",
         "size": "舞池模式",
@@ -137,6 +167,8 @@
     {
         "type": "music",
         "image": "images/beatles_event.png",
+        "imageWidth": 150,
+        "imageHeight": 100,
         "title": "披頭四經典合唱",
         "material": "The Beatles｜旋律全場共鳴",
         "size": "適合全場",
@@ -146,6 +178,8 @@
     {
         "type": "music",
         "image": "images/nirvana_event.png",
+        "imageWidth": 150,
+        "imageHeight": 100,
         "title": "另類搖滾時段",
         "material": "Nirvana｜吉他搖滾",
         "size": "搖滾愛好者",
@@ -155,6 +189,8 @@
     {
         "type": "music",
         "image": "images/skidrow_event.png",
+        "imageWidth": 150,
+        "imageHeight": 100,
         "title": "金屬搖滾高潮",
         "material": "Skid Row｜派對加速",
         "size": "舞池時段",
