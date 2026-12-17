@@ -34,40 +34,6 @@ document.addEventListener("DOMContentLoaded", () => {
         return top;
     };
 
-    // 若播放器高於頁首以下可用高度，逐步縮小最大寬度，直到完整顯示。
-    const fitPlayerWindows = () => {
-        const header = document.querySelector(".site-sticky-header");
-        const availableHeight = window.innerHeight -
-            (header ? header.getBoundingClientRect().height : 0) - 32;
-        let changed = false;
-
-        playerWindows.forEach(playerWindow => {
-            const previousMaxWidth = playerWindow.style.maxWidth;
-            playerWindow.style.maxWidth = "";
-            if (playerWindow.offsetHeight <= availableHeight) {
-                changed = changed || previousMaxWidth !== "";
-                return;
-            }
-
-            let minWidth = 180;
-            let maxWidth = playerWindow.offsetWidth;
-            for (let i = 0; i < 12; i += 1) {
-                const candidateWidth = (minWidth + maxWidth) / 2;
-                playerWindow.style.maxWidth = `${candidateWidth}px`;
-                if (playerWindow.offsetHeight <= availableHeight) {
-                    minWidth = candidateWidth;
-                } else {
-                    maxWidth = candidateWidth;
-                }
-            }
-
-            playerWindow.style.maxWidth = `${Math.floor(minWidth)}px`;
-            changed = changed || previousMaxWidth !== playerWindow.style.maxWidth;
-        });
-
-        return changed;
-    };
-
     // 播放器進入視窗才顯示 Flip 結果。
     const updatePlayerWindows = () => {
         const header = document.querySelector(".site-sticky-header");
@@ -83,13 +49,8 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     };
 
-    const fitAndUpdatePlayerWindows = () => {
-        if (fitPlayerWindows()) window.AOS.refresh();
-        updatePlayerWindows();
-    };
-
     window.addEventListener("scroll", updatePlayerWindows, { passive: true });
-    window.addEventListener("resize", fitAndUpdatePlayerWindows);
-    fitAndUpdatePlayerWindows();
+    window.addEventListener("resize", updatePlayerWindows);
+    updatePlayerWindows();
     document.documentElement.classList.add("aos-ready");
 });
