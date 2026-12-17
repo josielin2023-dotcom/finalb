@@ -744,7 +744,7 @@ img {
         margin: 34px auto 52px;
     }
     #youtubePlayerWindow {
-        width: calc(100% - 24px);
+        width: calc(100vw - 24px);
         max-width: none;
         margin: 22px auto;
     }
@@ -776,10 +776,20 @@ img {
     }
     .winamp-yt-box {
         position: relative;
-        width: 100%;
-        max-width: 100%;
-        height: auto;
+        width: 100% !important;
+        max-width: none !important;
+        height: auto !important;
         aspect-ratio: 16 / 9;
+        contain: layout paint;
+    }
+    .winamp-yt-box iframe {
+        position: absolute !important;
+        inset: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        max-width: none !important;
+        min-width: 100% !important;
+        min-height: 100% !important;
     }
     .winamp-marquee {
         min-height: 38px;
