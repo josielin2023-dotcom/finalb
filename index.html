@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="zh-Hant">
 <head>
+    <!-- [首頁] 入口頁：主視覺與卡片結構在此，樣式、資料和互動分別由 css/style.css、js/main.js 等負責。 -->
     <!-- 設定文件編碼、手機版畫面比例、頁面標題與搜尋摘要。 -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -25,10 +26,22 @@
     <script src="https://unpkg.com/aos@2.3.4/dist/aos.js" defer></script>
     <script src="js/script.js" defer></script>
     <script src="js/main.js" defer></script>
+    <script src="js/tree-parallax.js" defer></script>
     <script type="module" src="js/home-gallery.js"></script>
 </head>
 
 <body id="gototop">
+    <!-- 首頁專屬的視差樹；tree-parallax.js 依捲動位置更新 CSS 角度變數。 -->
+    <div class="scroll-tree-stage" aria-hidden="true">
+        <img
+            class="scroll-tree"
+            id="scrollTree"
+            src="images/christmas-tree-parallax.png"
+            alt=""
+            decoding="async"
+        >
+    </div>
+
     <!-- 頁首品牌連結與行動版選單按鈕；按鈕狀態供輔助科技讀取。 -->
     <header data-aos="zoom-in">
         <div class="logo">
@@ -108,7 +121,7 @@
             <!-- 分類區標題與簡短說明。 -->
             <div class="section-heading" data-aos="zoom-in">
                 <div class="section-en">CHRISTMAS PARTY GUIDE</div>
-                <h2>聖誕派對提案</h2>
+                <h2><span class="heading-star" aria-hidden="true">★</span>聖誕派對提案</h2>
                 <p>禮物、美食與音樂，一起打造難忘的節慶夜晚。</p>
                 <div class="heading-decoration" aria-hidden="true">━━━━━━━━━ ✳ ━━━━━━━━━</div>
             </div>
@@ -148,7 +161,7 @@
                             </a>
                             <span class="card-number" aria-hidden="true"></span>
                         </div>
-                        <!-- 卡片資訊仍連至提案詳細資訊，並於新分頁開啟。 -->
+                        <!-- 卡片連結目標由 menu.json 的 link 設定；有目標時會在新分頁開啟。 -->
                         <a class="card-info-link" data-field="link" target="_blank" rel="noopener noreferrer">
                             <div class="card-info">
                                 <div class="card-category">CHRISTMAS PICK</div>
@@ -168,9 +181,14 @@
 
     <!-- 頁面內錨點連結，方便訪客快速回到最上方。 -->
     <div class="totopbt" data-aos="zoom-in"><a href="#gototop" aria-label="回到頂部">↑</a></div>
+    <!-- 禮物圖是頁尾上方的獨立裝飾，不屬於 footer.html 的共用頁尾內容。 -->
+    <div class="footer-gift-placement" aria-hidden="true">
+        <img src="images/gift.png" alt="" loading="lazy" decoding="async">
+    </div>
     <!-- 頁尾內容由 script.js 從 footer.html 載入。 -->
     <footer id="contact"></footer>
 
+    <!-- 雪花由 CSS 動畫控制；要增減雪花時，需同步檢查 snow.css 的 nth-child 設定。 -->
     <div class="snow-container" aria-hidden="true">
         <div class="snowflake"></div>
         <div class="snowflake"></div>

@@ -1,12 +1,14 @@
 /* =========================================
    01. GOOGLE FONTS
 ========================================= */
+/* [p2 專用] 由 p2.html 載入；音樂播放器、歌單與手機迷你播放器的樣式集中在此。 */
 @import url('https://fonts.googleapis.com/css2?family=DotGothic16&family=Noto+Sans+TC:wght@400;500;700;900&family=Silkscreen:wght@400;700&display=swap');
 
 /* =========================================
    02. COLOR SYSTEM
 ========================================= */
 :root {
+    /* 音樂頁專用色票與固定頁首高度；手機版高度會在 media query 覆寫。 */
     --white: #FFF9E8;
     --black: #081810;
     --blue: #173A30;
@@ -679,7 +681,7 @@ img {
 }
 
 /* =========================================
-   23. TABLET
+   22. TABLET
 ========================================= */
 @media only screen and (max-width: 1024px) {
     .about-section,
@@ -715,7 +717,7 @@ img {
 }
 
 /* =========================================
-   24. MOBILE
+   23. MOBILE
 ========================================= */
 @media only screen and (max-width: 768px) {
     html {
@@ -837,6 +839,7 @@ img {
         gap: 10px;
         padding: 10px 0;
     }
+    /* 迷你播放器固定在頁首下方；占位元素保留原本影片的版面空間，避免內容跳動。 */
     body.mini-player-active .winamp-right-box::before {
         content: "";
         display: block;
@@ -898,7 +901,7 @@ img {
 }
 
 /* =========================================
-   25. SMALL MOBILE
+   24. SMALL MOBILE
 ========================================= */
 @media only screen and (max-width: 380px) {
     .winamp-titlebar {
@@ -923,7 +926,7 @@ img {
 }
 
 /* =========================================
-   26. ACCESSIBILITY
+   25. ACCESSIBILITY
 ========================================= */
 button:focus-visible,
 a:focus-visible,
@@ -933,7 +936,7 @@ a:focus-visible,
 }
 
 /* =========================================
-   27. REDUCED MOTION
+   26. REDUCED MOTION
 ========================================= */
 @media (prefers-reduced-motion: reduce) {
     html {

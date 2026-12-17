@@ -1,3 +1,4 @@
+// [p2 專用] 初始化播放器視窗的 Flip 進場效果，並確保視窗能完整進入可視區域。
 let miniPlayerStateObserver;
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -6,7 +7,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     const playerWindows = Array.from(document.querySelectorAll("#winampPlayer, #youtubePlayerWindow"));
-    // Let scrolling into the visible page area trigger the player-window Flip animations.
+    // 先移除 HTML 上的初始 AOS 標記，再由本檔依播放器可視狀態控制 Flip 動畫。
     playerWindows.forEach(playerWindow => playerWindow.removeAttribute("data-aos"));
 
     window.AOS.init({
@@ -23,6 +24,7 @@ document.addEventListener("DOMContentLoaded", () => {
         playerWindow.classList.add("aos-init");
     });
 
+    // 計算播放器在整份文件中的座標，避免只用視窗座標判斷捲動位置。
     const getDocumentTop = element => {
         let top = 0;
         let current = element;
@@ -33,6 +35,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return top;
     };
 
+    // 若播放器高於頁首以下可用高度，逐步縮小最大寬度，直到完整顯示。
     const fitPlayerWindows = () => {
         const header = document.querySelector(".site-sticky-header");
         const availableHeight = window.innerHeight -
@@ -66,6 +69,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return changed;
     };
 
+    // 播放器進入視窗才顯示 Flip 結果；手機迷你 YouTube 視窗則持續保持可見。
     const updatePlayerWindows = () => {
         const header = document.querySelector(".site-sticky-header");
         const viewportTop = window.scrollY +

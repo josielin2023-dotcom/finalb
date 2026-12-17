@@ -1,4 +1,4 @@
-// 聖誕節同樂會：禮物、美食與音樂
+// [首頁專用] 讀取 menu.json，依分類複製 index.html 的卡片範本並初始化 AOS。
 (() => {
     // 取得卡片顯示區、卡片範本，以及分類切換按鈕。
     const container = document.querySelector("#content");

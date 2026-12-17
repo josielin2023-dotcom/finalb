@@ -1,9 +1,12 @@
 
+// [p2 專用] 載入 Butterchurn MilkDrop 視覺化、播放本機合成示範音效並管理畫布尺寸。
 const BUTTERCHURN_URL = "https://esm.sh/butterchurn@2.6.7";
 const PRESETS_URL = "https://esm.sh/butterchurn-presets@2.4.7";
+// 限制前景和背景的繪製頻率，降低長時間播放時的效能負擔。
 const VISUALIZER_FRAME_INTERVAL = 1000 / 30;
 const BACKGROUND_FRAME_INTERVAL = 1000 / 15;
 
+// 這些元素 ID 對應 p2.html；若改 ID，必須同步修改這裡。
 const canvas = document.getElementById("milkdropCanvas");
 const backgroundCanvas = document.getElementById("milkdropBackgroundCanvas");
 const backgroundContext = backgroundCanvas?.getContext("2d", { alpha: false });
@@ -29,10 +32,12 @@ let lastBackgroundDraw = 0;
 let demoTimer = null;
 let demoStep = 0;
 
+// 將初始化、播放和錯誤狀態顯示在播放器畫面下方。
 function setStatus(message) {
     if (statusText) statusText.textContent = message;
 }
 
+// 以 CSS 實際尺寸乘上裝置像素比設定畫布解析度，並限制最大像素比以控制效能。
 function getCanvasSize() {
     if (!canvas) return null;
 
@@ -45,6 +50,7 @@ function getCanvasSize() {
     };
 }
 
+// 背景取樣畫布使用視窗尺寸的四分之一，作為低解析度的裝飾背景。
 function resizeBackgroundCanvas() {
     if (!backgroundCanvas || !backgroundContext) return;
 
@@ -59,6 +65,7 @@ function resizeBackgroundCanvas() {
     lastBackgroundDraw = 0;
 }
 
+// 將主 MilkDrop 畫面等比例裁切後複製至背景畫布，避免畫面被拉伸。
 function updateBackgroundCanvas() {
     if (!backgroundCanvas || !backgroundContext || !canvas?.width || !canvas.height) return;
 

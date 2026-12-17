@@ -140,7 +140,7 @@
         "material": "Queen｜節奏開場",
         "size": "派對進場",
         "cost": "歡唱不設限",
-        "link": "detail.html"
+        "link": "p2.html"
     },
     {
         "type": "music",
@@ -151,7 +151,7 @@
         "material": "Oasis｜朋友合唱",
         "size": "全場參與",
         "cost": "歡唱不設限",
-        "link": "detail.html"
+        "link": "p2.html"
     },
     {
         "type": "music",
@@ -162,7 +162,7 @@
         "material": "Michael Jackson｜全場起舞",
         "size": "舞池模式",
         "cost": "歡唱不設限",
-        "link": "detail.html"
+        "link": "p2.html"
     },
     {
         "type": "music",
@@ -173,7 +173,7 @@
         "material": "The Beatles｜旋律全場共鳴",
         "size": "適合全場",
         "cost": "歡唱不設限",
-        "link": "detail.html"
+        "link": "p2.html"
     },
     {
         "type": "music",
@@ -184,7 +184,7 @@
         "material": "Nirvana｜吉他搖滾",
         "size": "搖滾愛好者",
         "cost": "歡唱不設限",
-        "link": "detail.html"
+        "link": "p2.html"
     },
     {
         "type": "music",
@@ -195,6 +195,6 @@
         "material": "Skid Row｜派對加速",
         "size": "舞池時段",
         "cost": "歡唱不設限",
-        "link": "detail.html"
+        "link": "p2.html"
     }
 ]

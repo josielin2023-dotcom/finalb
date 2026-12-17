@@ -1,5 +1,8 @@
+/* [共用] 兩頁 footer 都載入此樣式；footer.html 提供文字，這裡控制排版與外觀。 */
 footer {
     width: 100%;
+    position: relative;
+    z-index: 1;
     margin-top: 100px;
     padding: 27px 20px;
     text-align: center;

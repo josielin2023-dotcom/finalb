@@ -1,3 +1,4 @@
+/* [共用] index.html 與 p2.html 都有雪花容器；每個 nth-child 設定一片雪花的位置與速度。 */
 .snow-container {
     position: fixed;
     top: 0;
@@ -34,6 +35,7 @@
     }
 }
 
+/* 各雪花錯開水平位置、動畫時間與延遲，避免所有雪花同步移動。 */
 .snowflake:nth-child(1)  { --flake-x: 5%;  animation-duration: 7s;   animation-delay: 0s;   --size: 4px; }
 .snowflake:nth-child(2)  { --flake-x: 12%; animation-duration: 10s;  animation-delay: 2s;   --size: 6px; }
 .snowflake:nth-child(3)  { --flake-x: 20%; animation-duration: 8s;   animation-delay: 4s;   --size: 5px; }

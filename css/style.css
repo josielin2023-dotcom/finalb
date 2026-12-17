@@ -2,11 +2,13 @@
    CHRISTMAS PARTY
    Festive Celebration Design
 ========================================= */
+/* [首頁專用] 由 index.html 載入；首頁版面、卡片、視差樹和頁尾上方禮物都在此調整。 */
 
 /* =========================================
    01. FONT & COLOR
 ========================================= */
 :root {
+    /* 首頁共用色票；調整這組變數可一次更新多個區塊的配色。 */
     --cream: #F8F0D8;
     --cream-dark: #E8DCB5;
     --orange: #C83F4A;
@@ -47,6 +49,34 @@ body {
     font-family: var(--font-zh), sans-serif;
     font-size: 16px;
     line-height: 1.7;
+}
+/* 背景樹固定置中；樹圖本身的旋轉角度由 tree-parallax.js 寫入 --tree-angle。 */
+.scroll-tree-stage {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    z-index: 0;
+    width: min(78vw, 820px);
+    height: min(96vh, 920px);
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+}
+.scroll-tree {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    opacity: .2;
+    transform: perspective(1100px) rotateY(var(--tree-angle, 0deg));
+    transform-origin: center;
+    backface-visibility: hidden;
+    will-change: transform;
+}
+.swiper,
+main,
+footer {
+    position: relative;
+    z-index: 1;
 }
 img {
     max-width: 100%;
@@ -304,6 +334,14 @@ main {
     font-weight: 900;
     letter-spacing: 3px;
 }
+.heading-star {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--yellow);
+    font-size: .8em;
+    line-height: 1;
+    text-shadow: 0 0 14px rgba(245, 201, 94, .7);
+}
 .section-heading p {
     margin-top: 12px;
     color: var(--brown-light);
@@ -399,6 +437,7 @@ article {
 /* =========================================
    11. FOOD CARD
 ========================================= */
+/* 卡片預設為黑白；hover 套用於整張卡片，因此圖片與文字會一起放大並恢復彩色。 */
 .card {
     min-width: 0;
     color: var(--brown);
@@ -506,7 +545,7 @@ article {
 }
 
 /* =========================================
-   12. BACK TO TOP
+   12. BACK TO TOP / FOOTER GIFT
 ========================================= */
 .totopbt {
     position: fixed;
@@ -533,9 +572,31 @@ article {
     background: var(--orange-dark);
     transform: translate(-2px, -2px);
 }
+/* 頁尾上緣的獨立禮物裝飾；容器不佔版面高度，圖片貼齊 footer 上緣。 */
+.footer-gift-placement {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 0;
+    margin-top: 100px;
+    pointer-events: none;
+}
+.footer-gift-placement img {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: min(56vw, 520px);
+    max-width: none;
+    height: auto;
+    transform: translateX(-50%);
+    image-rendering: auto;
+}
+.footer-gift-placement + footer {
+    margin-top: 0;
+}
 
 /* =========================================
-   14. TABLET
+   13. TABLET
 ========================================= */
 @media screen and (max-width: 1200px) {
     #about > section {
@@ -551,7 +612,7 @@ article {
 }
 
 /* =========================================
-   15. MOBILE
+   14. MOBILE
 ========================================= */
 @media screen and (max-width: 768px) {
     html {
@@ -614,6 +675,19 @@ article {
         height: 55vh;
         min-height: 350px;
         max-height: 500px;
+    }
+    .scroll-tree-stage {
+        width: min(94vw, 520px);
+        height: 86vh;
+    }
+    .scroll-tree {
+        opacity: .16;
+    }
+    .footer-gift-placement {
+        margin-top: 70px;
+    }
+    .footer-gift-placement img {
+        width: min(86vw, 340px);
     }
     .hero-content {
         width: 88%;
@@ -691,7 +765,7 @@ article {
 }
 
 /* =========================================
-   16. SMALL MOBILE
+   15. SMALL MOBILE
 ========================================= */
 @media screen and (max-width: 380px) {
     .content {
