@@ -40,15 +40,14 @@
 
 | 檔案 | 用途 |
 | --- | --- |
-| `images/christmas-bg.jpg` | 首頁主視覺輪播背景 |
-| `images/santa.png` | 首頁輪播與 `menu.json` 提案圖片 |
-| `images/christmas-tree.png` | 首頁輪播與 `menu.json` 提案圖片 |
+| `images/bg1.jpeg`～`images/bg4.jpeg` | 首頁輪播主視覺背景 |
 | `images/christmas-tree-parallax.png` | 首頁固定背景樹；透明背景版本，角度由 `tree-parallax.js` 控制 |
 | `images/gift.png` | 首頁貼齊頁尾上緣的禮物裝飾 |
-| `images/flower2.png`、`images/flower3.png`、`images/flower4.png` | `menu.json` 中的美食提案圖片 |
-| `images/LOGO.png` | 品牌圖示，也是首頁／歌曲圖片載入失敗時的替代圖 |
-| `images/beatles_event.png`、`images/mj_event.png`、`images/nirvana_event.png`、`images/oasis_event.png`、`images/queen_event.png`、`images/skidrow_event.png` | `list.json` 的音樂卡片圖片；部分也用於首頁音樂提案 |
-| `images/flower.png` | 目前沒有程式引用的素材；確認不再需要前再刪除 |
+| `images/g1.jpeg`～`images/g6.jpeg` | `menu.json` 的禮物提案圖片 |
+| `images/f1.jpeg`～`images/f6.jpeg` | `menu.json` 的美食提案圖片 |
+| `images/m1.jpeg`～`images/m6.jpeg` | `menu.json` 的音樂提案圖片 |
+| `images/a1.png`～`images/a9.png` | `list.json` 的歌曲卡片圖片 |
+| `images/gift.png` | 音樂頁 favicon 與歌曲圖片載入失敗時的替代圖 |
 
 ## 2. 兩頁如何互相配合
 

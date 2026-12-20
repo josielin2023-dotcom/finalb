@@ -7,6 +7,8 @@ $(function () {
     let category = "90s";
     let currentYtId = "";
     const desktopViewport = window.matchMedia("(min-width: 769px)");
+    const mobileViewport = window.matchMedia("(max-width: 768px)");
+    const fallbackImage = "images/gift.png";
 
     // 計算元素相對整份文件的頂端座標，供點歌後捲動定位。
     function getDocumentTop(element) {
@@ -38,6 +40,37 @@ $(function () {
         if (event.matches) setMenu(false);
     });
 
+    // 手機版捲出 YouTube 視窗後，以底部迷你播放器繼續保留播放內容。
+    let miniPlayerFrame = null;
+    function updateMiniPlayer() {
+        const playerWindow = document.getElementById("youtubePlayerWindow");
+        const header = document.querySelector(".site-sticky-header");
+        if (!mobileViewport.matches || !playerWindow || !currentYtId) {
+            document.body.classList.remove("mini-player-active");
+            return;
+        }
+
+        const headerBottom = header ? header.getBoundingClientRect().bottom : 0;
+        const documentTop = getDocumentTop(playerWindow);
+        const miniThreshold = documentTop + playerWindow.offsetHeight - headerBottom - 12;
+        document.body.classList.toggle(
+            "mini-player-active",
+            window.scrollY > miniThreshold
+        );
+    }
+
+    function scheduleMiniPlayerUpdate() {
+        if (miniPlayerFrame !== null) return;
+        miniPlayerFrame = window.requestAnimationFrame(() => {
+            miniPlayerFrame = null;
+            updateMiniPlayer();
+        });
+    }
+
+    window.addEventListener("scroll", scheduleMiniPlayerUpdate, { passive: true });
+    window.addEventListener("resize", scheduleMiniPlayerUpdate);
+    mobileViewport.addEventListener("change", scheduleMiniPlayerUpdate);
+
     /* 跑馬燈 */
     // 使用 text() 寫入跑馬燈，避免歌曲資料被當成 HTML。
     function setMarquee(text) {
@@ -56,6 +89,7 @@ $(function () {
         markPlaying();
         $("#ytPlayer").attr("src",
             `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=${muted ? 1 : 0}&playsinline=1&rel=0`);
+        scheduleMiniPlayerUpdate();
         const name = `${song.title} - ${song.artist}`;
         setMarquee(muted
             ? `♪ 聖誕派對預備：${name} - 點擊播放器開啟聲音`
@@ -75,8 +109,8 @@ $(function () {
     // 建立一張歌曲卡片，圖片和文字都從 list.json 的同名欄位取值。
     function createCard(song) {
         const $img = $("<img>", { alt: `${song.title} 像素插畫`, loading: "lazy", decoding: "async" })
-            .one("error", function () { this.src = "images/LOGO.png"; })
-            .attr("src", song.image || "images/LOGO.png");
+            .one("error", function () { this.src = fallbackImage; })
+            .attr("src", song.image || fallbackImage);
 
         return $("<div>", { class: "card", role: "button", tabindex: 0, "aria-label": `播放歌曲：${song.title}` })
             .data("song", song)

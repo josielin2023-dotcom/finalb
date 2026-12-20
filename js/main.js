@@ -76,9 +76,14 @@
                 el.src = src;
             } else if (el.tagName === "A") {
                 const href = safeUrl(value);
-                // 只設定通過檢查的連結；無效時移除 target，避免開啟空連結頁面。
-                if (href) el.href = href;
-                else el.removeAttribute("target");
+                // 無效或空白連結不保留可點擊狀態，避免產生無作用的錨點。
+                if (href) {
+                    el.href = href;
+                } else {
+                    el.removeAttribute("href");
+                    el.removeAttribute("target");
+                    el.setAttribute("aria-disabled", "true");
+                }
             } else {
                 // 文字欄位透過 textContent 填入，避免資料被當成 HTML 解讀。
                 el.textContent = value;

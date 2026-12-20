@@ -336,7 +336,7 @@ document.addEventListener("song:play", stopOriginalAudio);
    05. PLAY BUTTON
 ===================================== */
 
-playButton.addEventListener("click", async () => {
+playButton?.addEventListener("click", async () => {
     const ready = await initializeMilkDrop();
 
     if (!ready || !audioContext) return;
@@ -363,7 +363,7 @@ playButton.addEventListener("click", async () => {
    06. STOP BUTTON
 ===================================== */
 
-stopButton.addEventListener("click", () => {
+stopButton?.addEventListener("click", () => {
     stopOriginalAudio();
 
     if (masterGain && audioContext) {
@@ -385,7 +385,7 @@ stopButton.addEventListener("click", () => {
    07. NEXT VISUAL BUTTON
 ===================================== */
 
-nextButton.addEventListener("click", async () => {
+nextButton?.addEventListener("click", async () => {
     const ready = await initializeMilkDrop();
 
     if (ready) changePreset();
