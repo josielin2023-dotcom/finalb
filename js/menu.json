@@ -1,7 +1,7 @@
 [
     {
         "type": "gift",
-        "image": "images/santa.png",
+        "image": "images/g1.jpeg",
         "imageWidth": 360,
         "imageHeight": 309,
         "title": "聖誕驚喜交換禮物",
@@ -12,7 +12,7 @@
     },
     {
         "type": "gift",
-        "image": "images/christmas-tree.png",
+        "image": "images/g2.jpeg",
         "imageWidth": 360,
         "imageHeight": 583,
         "title": "手作聖誕禮盒",
@@ -23,7 +23,7 @@
     },
     {
         "type": "gift",
-        "image": "images/LOGO.png",
+        "image": "images/g3.jpeg",
         "imageWidth": 64,
         "imageHeight": 64,
         "title": "同樂會紀念禮",
@@ -34,7 +34,7 @@
     },
     {
         "type": "gift",
-        "image": "images/santa.png",
+        "image": "images/g4.jpeg",
         "imageWidth": 360,
         "imageHeight": 309,
         "title": "暖冬居家禮物組",
@@ -45,7 +45,7 @@
     },
     {
         "type": "gift",
-        "image": "images/christmas-tree.png",
+        "image": "images/g5.jpeg",
         "imageWidth": 360,
         "imageHeight": 583,
         "title": "派對交換驚喜盒",
@@ -56,7 +56,7 @@
     },
     {
         "type": "gift",
-        "image": "images/LOGO.png",
+        "image": "images/g6.jpeg",
         "imageWidth": 64,
         "imageHeight": 64,
         "title": "親子手作吊飾",
@@ -67,7 +67,7 @@
     },
     {
         "type": "food",
-        "image": "images/flower2.png",
+        "image": "images/f1.jpeg",
         "imageWidth": 1920,
         "imageHeight": 795,
         "title": "溫暖節慶便當",
@@ -78,7 +78,7 @@
     },
     {
         "type": "food",
-        "image": "images/flower3.png",
+        "image": "images/f2.jpeg",
         "imageWidth": 1920,
         "imageHeight": 795,
         "title": "聖誕甜點分享盤",
@@ -89,7 +89,7 @@
     },
     {
         "type": "food",
-        "image": "images/flower4.png",
+        "image": "images/f3.jpeg",
         "imageWidth": 1920,
         "imageHeight": 795,
         "title": "繽紛蔬果餐桌",
@@ -100,7 +100,7 @@
     },
     {
         "type": "food",
-        "image": "images/flower2.png",
+        "image": "images/f4.jpeg",
         "imageWidth": 1920,
         "imageHeight": 795,
         "title": "聖誕烤雞分享餐",
@@ -111,7 +111,7 @@
     },
     {
         "type": "food",
-        "image": "images/flower3.png",
+        "image": "images/f5.jpeg",
         "imageWidth": 1920,
         "imageHeight": 795,
         "title": "派對迷你漢堡拼盤",
@@ -122,7 +122,7 @@
     },
     {
         "type": "food",
-        "image": "images/flower4.png",
+        "image": "images/f6.jpeg",
         "imageWidth": 1920,
         "imageHeight": 795,
         "title": "繽紛蔬菜沾醬盤",
@@ -133,7 +133,7 @@
     },
     {
         "type": "music",
-        "image": "images/queen_event.png",
+        "image": "images/m1.jpeg",
         "imageWidth": 150,
         "imageHeight": 100,
         "title": "經典搖滾暖場",
@@ -144,7 +144,7 @@
     },
     {
         "type": "music",
-        "image": "images/oasis_event.png",
+        "image": "images/m2.jpeg",
         "imageWidth": 150,
         "imageHeight": 100,
         "title": "合唱懷舊金曲",
@@ -155,7 +155,7 @@
     },
     {
         "type": "music",
-        "image": "images/mj_event.png",
+        "image": "images/m3.jpeg",
         "imageWidth": 150,
         "imageHeight": 100,
         "title": "復古舞池時刻",
@@ -166,7 +166,7 @@
     },
     {
         "type": "music",
-        "image": "images/beatles_event.png",
+        "image": "images/m4.jpeg",
         "imageWidth": 150,
         "imageHeight": 100,
         "title": "披頭四經典合唱",
@@ -177,7 +177,7 @@
     },
     {
         "type": "music",
-        "image": "images/nirvana_event.png",
+        "image": "images/m5.jpeg",
         "imageWidth": 150,
         "imageHeight": 100,
         "title": "另類搖滾時段",
@@ -188,7 +188,7 @@
     },
     {
         "type": "music",
-        "image": "images/skidrow_event.png",
+        "image": "images/m6.jpeg",
         "imageWidth": 150,
         "imageHeight": 100,
         "title": "金屬搖滾高潮",
