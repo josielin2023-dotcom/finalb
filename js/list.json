@@ -1,84 +1,84 @@
 
 [
     {
-        "image": "images/oasis_event.png",
-        "title": "Champagne Supernova",
-        "artist": "Oasis",
-        "youtubeId": "HBO0WlNbbHg",
-        "story": "夏日傍晚，和朋友坐在海邊看著夕陽慢慢沉下。微風吹過，大家聊著未來，也享受著這段不必急著長大的時光。",
-        "year": "1995",
+        "image": "images/a1.png",
+        "title": "White Christmas",
+        "artist": "Bing Crosby",
+        "youtubeId": "LwT3LS1e9aY",
+        "story": "如同白雪緩緩落下的冬日風景，溫柔而熟悉的旋律，描繪出人們心中最理想的聖誕模樣。閉上眼睛，彷彿回到了充滿燈光與祝福的節日時光。",
+        "year": "1942",
         "type": "90s"
     },
     {
-        "image": "images/nirvana_event.png",
-        "title": "Come As You Are",
-        "artist": "Nirvana",
-        "youtubeId": "vabnZ9-ex7o",
-        "story": "深夜獨自走在空蕩的街道，城市逐漸安靜，只剩耳機裡的旋律陪伴。此刻不需要迎合任何人，只想做最真實的自己。",
-        "year": "1991",
+        "image": "images/a2.png",
+        "title": "Jingle Bells",
+        "artist": "Frank Sinatra",
+        "youtubeId": "kSgWGnzixqk",
+        "story": "輕快活潑的旋律，搭配充滿節奏感的演唱，彷彿聽見雪橇鈴聲在冬日街道間響起。是一首讓人忍不住跟著哼唱的經典聖誕歌曲。",
+        "year": "1957",
         "type": "90s"
     },
     {
-        "image": "images/mj_event.png",
-        "title": "Smooth Criminal",
-        "artist": "Michael Jackson",
-        "youtubeId": "h_D3VFfhvs4",
-        "story": "霓虹燈閃爍的城市夜晚，一場神祕的追逐正在展開。皮鞋踏著急促節拍，彷彿走進一部充滿懸疑與舞蹈的電影。",
-        "year": "1987",
-        "type": "party"
-    },
-    {
-        "image": "images/queen_event.png",
-        "title": "Bohemian Rhapsody",
-        "artist": "Queen",
-        "youtubeId": "fJ9rUzIMcZQ",
-        "story": "一個人坐在深夜的房間裡，思緒從平靜逐漸變得混亂。情緒像一場華麗的舞台劇，不斷轉換場景，最後隨著音樂徹底爆發。",
-        "year": "1975",
-        "type": "british"
-    },
-    {
-        "image": "images/beatles_event.png",
-        "title": "Yellow Submarine",
-        "artist": "The Beatles",
-        "youtubeId": "m2uTFF_3MaA",
-        "story": "搭乘黃色潛水艇，潛入充滿奇幻生物的海底世界。五彩斑斕的魚群從窗外游過，大家一起唱歌，像回到無憂無慮的童年。",
-        "year": "1966",
-        "type": "british"
-    },
-    {
-        "image": "images/skidrow_event.png",
-        "title": "In A Darkened Room",
-        "artist": "Skid Row",
-        "youtubeId": "UG8YURv36ew",
-        "story": "深夜的房間沒有開燈，窗外下著雨，回憶卻一幕幕浮現。那些說不出口的遺憾與傷痛，在吉他的旋律中慢慢被釋放。",
-        "year": "1991",
+        "image": "images/a3.png",
+        "title": "The Christmas Song",
+        "artist": "Nat King Cole",
+        "youtubeId": "A8eWaR8ONvw",
+        "story": "溫暖醇厚的嗓音，搭配柔和的爵士編曲，描繪烤栗子、壁爐與家人團聚的畫面。用最簡單的旋律，傳遞聖誕節最珍貴的溫暖。",
+        "year": "1946",
         "type": "90s"
     },
     {
-        "image": "images/queen_event.png",
-        "title": "Don't Stop Me Now",
-        "artist": "Queen",
-        "youtubeId": "HgzGwKwLmgM",
-        "story": "節奏明快、氣氛高昂，適合派對逐漸熱絡時播放，讓大家一起跟著旋律投入其中。",
-        "year": "1978",
-        "type": "party"
-    },
-    {
-        "image": "images/mj_event.png",
-        "title": "Billie Jean",
-        "artist": "Michael Jackson",
-        "youtubeId": "Zi_XLOBDo_Y",
-        "story": "標誌性的低音節奏帶動舞池氣氛，適合派對進入熱舞時段時點播。",
-        "year": "1982",
-        "type": "party"
-    },
-    {
-        "image": "images/beatles_event.png",
-        "title": "Here Comes the Sun",
-        "artist": "The Beatles",
-        "youtubeId": "KQetemT1sWc",
-        "story": "輕快明亮的旋律適合派對中場，讓大家稍作休息，也能一起輕聲合唱。",
-        "year": "1969",
+        "image": "images/a4.png",
+        "title": "All I Want for Christmas Is You",
+        "artist": "Mariah Carey",
+        "youtubeId": "yXQViqx6GMY&t=1s",
+        "story": "充滿活力的節奏與標誌性的高音，一開場就讓聖誕氣氛瞬間升溫。比起華麗的禮物，最想要的其實只是與喜歡的人共度節日時光。",
+        "year": "1994",
         "type": "british"
+    },
+    {
+        "image": "images/a5.png",
+        "title": " Last Christmas",
+        "artist": "Wham!",
+        "youtubeId": "E8gmARGvPlI",
+        "story": "帶著復古合成器音色與淡淡感傷的流行旋律，唱出聖誕節裡關於愛情與遺憾的故事。即使旋律輕快，也藏著一份冬日獨有的浪漫。",
+        "year": "1984",
+        "type": "british"
+    },
+    {
+        "image": "images/a6.png",
+        "title": "Santa Tell Me",
+        "artist": "Ariana Grande",
+        "youtubeId": "nlR0MkrRklg",
+        "story": "俏皮輕快的節奏，融合現代流行與節慶元素，唱出對聖誕戀情的期待與小小不安。適合在閃爍的聖誕燈飾下，享受充滿青春氣息的冬日派對。",
+        "year": "2014",
+        "type": "british"
+    },
+    {
+        "image": "images/a7.png",
+        "title": "Christmas Time Is Here",
+        "artist": "Vince Guaraldi Trio",
+        "youtubeId": "SvK3jEXJFdg",
+        "story": "柔和的鋼琴旋律與慵懶的爵士節奏，交織出安靜而詩意的聖誕夜。沒有過多的熱鬧，只有冬日微光與淡淡的幸福感，適合一個人靜靜聆聽。",
+        "year": "1965",
+        "type": "party"
+    },
+    {
+        "image": "images/a8.png",
+        "title": " The Nutcracker",
+        "artist": "Pyotr Ilyich Tchaikovsky",
+        "youtubeId": "roITOz-5NKg",
+        "story": "以夢幻的管弦樂描繪奇幻的聖誕冒險，從玩具士兵到糖梅仙子的舞蹈，每段旋律都像打開一扇通往童話世界的大門，讓聖誕夜充滿想像力。",
+        "year": "1892",
+        "type": "party"
+    },
+    {
+        "image": "images/a9.png",
+        "title": " Have Yourself a Merry Little Christmas",
+        "artist": "Frank Sinatra",
+        "youtubeId": "VhvM-cTAinY",
+        "story": "溫柔細膩的嗓音，搭配優雅的旋律，唱出對團聚、陪伴與美好未來的期盼。即使冬天偶爾帶著寂寞，也希望每個人都能擁有一個溫暖而幸福的聖誕節。",
+        "year": "1957",
+        "type": "party"
     }
 ]
