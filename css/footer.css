@@ -1,4 +1,5 @@
-/* [共用] 兩頁 footer 都載入此樣式；footer.html 提供文字，這裡控制排版與外觀。 */
+/* [共用頁尾樣式] index.html 與 p2.html 都載入此檔。
+   控制頁尾文字排列、間距、主題色與手機版換行；不負責載入頁尾內容。 */
 footer {
     width: 100%;
     position: relative;

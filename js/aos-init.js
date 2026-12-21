@@ -1,13 +1,13 @@
-// [p2 專用] 初始化播放器視窗的 Flip 進場效果，並確保視窗能完整進入可視區域。
+// [p2 音樂頁專用] 控制播放器進場效果與手機版 YouTube 尺寸。
+// 修改前先確認 p2.html 中的 winampPlayer、youtubePlayerWindow 與 ytPlayer ID。
 
 document.addEventListener("DOMContentLoaded", () => {
     const isMobileViewport = window.matchMedia("(max-width: 768px)").matches;
     const youtubeWindow = document.querySelector("#youtubePlayerWindow");
     const youtubeFrame = document.querySelector("#ytPlayer");
 
-    // The mobile layout does not need a flip transform on the YouTube window.
-    // Disabling it also prevents the cross-origin iframe from capturing a
-    // transient transformed size in emulators.
+    // 手機版不套用 YouTube 視窗的 Flip 變形。
+    // 保持 iframe 尺寸穩定，也可避免跨來源內容取得錯誤的暫時尺寸。
     if (isMobileViewport && youtubeWindow) {
         youtubeWindow.removeAttribute("data-aos");
         youtubeWindow.classList.remove("aos-init", "aos-animate");

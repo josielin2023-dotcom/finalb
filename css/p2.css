@@ -1,7 +1,8 @@
 /* =========================================
    01. GOOGLE FONTS
 ========================================= */
-/* [p2 專用] 由 p2.html 載入；音樂播放器與歌單的樣式集中在此。 */
+/* [p2 音樂頁專用樣式] 由 p2.html 載入。
+   控制固定頁首、MilkDrop 視窗、YouTube 播放器、歌曲分類與迷你播放器版面。 */
 @import url('https://fonts.googleapis.com/css2?family=DotGothic16&family=Noto+Sans+TC:wght@400;500;700;900&family=Silkscreen:wght@400;700&display=swap');
 
 /* =========================================
@@ -28,7 +29,7 @@
     --font-main: "DotGothic16", "Noto Sans TC", sans-serif;
     --font-pixel: "Silkscreen", "DotGothic16", monospace;
     --font-mono: "Silkscreen", "DotGothic16", monospace;
-    /* Header */
+    /* 固定頁首高度變數 */
     --header-height: 100px;
     --nav-height: 50px;
     --sticky-header-height: 150px;
@@ -94,7 +95,7 @@ img {
 }
 /* =========================================
    04. STICKY HEADER
-   Logo + Hamburger + Navigation
+   Logo、漢堡選單與導覽列
 ========================================= */
 .site-sticky-header {
     position: sticky;
@@ -103,7 +104,7 @@ img {
     width: 100%;
     background: var(--bg);
 }
-/* Header */
+/* 固定頁首容器 */
 .site-sticky-header header {
     position: relative;
     z-index: 2;
@@ -115,7 +116,7 @@ img {
     background: var(--bg);
     border-bottom: 4px solid var(--yellow);
 }
-/* Logo */
+/* 品牌識別 */
 .logo {
     text-align: center;
 }
@@ -139,7 +140,7 @@ img {
     letter-spacing: 3px;
     color: var(--silver);
 }
-/* Hamburger Menu */
+/* 行動版漢堡選單 */
 .menu {
     display: none;
     width: 42px;
@@ -269,7 +270,7 @@ img {
     opacity: 0.3;
     pointer-events: none;
 }
-/* MilkDrop Frame */
+/* MilkDrop 顯示框架 */
 .milkdrop-visualizer-frame {
     position: relative;
     width: 100%;
@@ -279,7 +280,7 @@ img {
     border: 4px solid var(--yellow);
     box-shadow: inset 0 0 0 3px var(--black);
 }
-/* MilkDrop Canvas */
+/* MilkDrop 前景畫布 */
 #milkdropCanvas {
     position: absolute;
     inset: 0;
@@ -291,7 +292,7 @@ img {
     border: 0;
     background: #000000;
 }
-/* Hide the canvas when it is disabled. */
+/* 視覺化停用時隱藏畫布。 */
 #milkdropCanvas[hidden] {
     display: none !important;
 }
@@ -426,7 +427,7 @@ img {
     padding-left: 100%;
     animation: winamp-marquee-scroll 15s linear infinite;
 }
-/* Scrolling Animation */
+/* 跑馬燈捲動動畫 */
 @keyframes winamp-marquee-scroll {
     0% {
         transform: translateX(0);
@@ -435,7 +436,7 @@ img {
         transform: translateX(-100%);
     }
 }
-/* Pause on Hover */
+/* 滑鼠停留時暫停跑馬燈 */
 .winamp-marquee:hover span {
     animation-play-state: paused;
 }
@@ -568,7 +569,7 @@ img {
     padding: 0;               /* 歸零以確保頂部與左右兩欄切齊 */
     align-items: start;
 }
-/* JS Content Container */
+/* JavaScript 動態歌單容器 */
 .playlist-grid > .content {
     display: contents;
 }
@@ -590,13 +591,13 @@ img {
         box-shadow 0.12s steps(2, end),
         background 0.12s steps(2, end);
 }
-/* Hover */
+/* 卡片滑鼠懸停效果 */
 .card:hover {
     transform: translate(-2px, -3px);
     background: var(--silver);
     box-shadow: 7px 7px 0 var(--black);
 }
-/* Playing */
+/* 目前播放中的卡片效果 */
 .card.playing {
     background: #F9E6A6;
     border: 3px solid var(--red);
@@ -604,7 +605,7 @@ img {
         0 0 0 2px var(--yellow),
         5px 5px 0 var(--black);
 }
-/* Image Box */
+/* 歌曲縮圖容器 */
 .card .imgbox {
     width: 100%;
     aspect-ratio: 1 / 1;
@@ -620,7 +621,7 @@ img {
     image-rendering: crisp-edges;
     image-rendering: pixelated;
 }
-/* Title */
+/* 歌曲標題 */
 .card h3 {
     margin: 12px 0 5px;
     color: var(--red);
@@ -628,7 +629,7 @@ img {
     font-size: 16px;
     line-height: 1.5;
 }
-/* Artist and Year */
+/* 歌手與年份 */
 .card span {
     display: block;
     color: #59614B;
@@ -704,7 +705,7 @@ img {
     body {
         font-size: 14px;
     }
-    /* Hamburger */
+    /* 漢堡選單 */
     .menu {
         display: block;
         position: absolute;
@@ -770,7 +771,7 @@ img {
         min-height: 38px;
         font-size: 10px;
     }
-    /* Right Player */
+    /* YouTube 播放器區塊 */
     .winamp-right-box {
         width: 100%;
     }
@@ -794,13 +795,13 @@ img {
         min-height: 38px;
         font-size: 10px;
     }
-    /* About */
+    /* 關於區塊 */
     .about-section {
         width: 94%;
         margin: 35px auto;
         padding: 25px 15px;
     }
-    /* Playlist */
+    /* 歌單區塊 */
     .playlist-section {
         width: calc(100% - 32px);
         margin: 12px auto 35px;
@@ -823,7 +824,7 @@ img {
         font-size: 9px;
         letter-spacing: 1px;
     }
-    /* Category */
+    /* 分類按鈕 */
     .playlist-section aside {
         grid-column: 1;
         grid-row: auto;
@@ -843,7 +844,7 @@ img {
         font-size: 12px;
         overflow-wrap: anywhere;
     }
-    /* Song Grid */
+    /* 歌曲卡片網格 */
     .playlist-grid {
         grid-column: 1;
         grid-row: auto;
@@ -868,7 +869,7 @@ img {
         font-size: 11px;
         line-height: 1.5;
     }
-    /* Back to Top */
+    /* 返回頂部按鈕 */
     .totopbt {
         right: max(12px, env(safe-area-inset-right));
         bottom: max(12px, env(safe-area-inset-bottom));

@@ -1,4 +1,5 @@
-// [首頁專用] 讀取捲動進度並更新背景樹的 CSS 變數；樹的位置和尺寸在 css/style.css。
+// [首頁專用] 使用頁面捲動比例更新聖誕樹的視角角度。
+// 樹的位置、尺寸與透明度由 css/style.css 控制，本檔只更新 --tree-angle。
 (() => {
     const tree = document.querySelector("#scrollTree");
     if (!tree || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;

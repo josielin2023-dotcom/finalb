@@ -2,7 +2,8 @@
    CHRISTMAS PARTY
    Festive Celebration Design
 ========================================= */
-/* [首頁專用] 由 index.html 載入；首頁版面、卡片、視差樹和頁尾上方禮物都在此調整。 */
+/* [首頁專用樣式] 由 index.html 載入。
+   控制版面、固定頁首、Swiper 主視覺、分類卡片、視差聖誕樹與禪意式響應式樣式。 */
 
 /* =========================================
    01. FONT & COLOR
@@ -606,7 +607,7 @@ article {
         font-size: 15px;
         padding-top: 75px;
     }
-    /* Header 固定 */
+    /* 固定頁首 */
     header {
         width: 100%;
         height: 75px;
@@ -631,7 +632,7 @@ article {
         top: 50%;
         transform: translateY(-50%);
     }
-    /* 手機導覽列固定在 Header 下方 */
+    /* 手機導覽列固定在頁首下方 */
     nav {
         display: none;
         width: 100%;
@@ -702,7 +703,7 @@ article {
     .section-heading p {
         font-size: 13px;
     }
-    /* Category */
+    /* 分類頁籤 */
     aside {
         margin-bottom: 20px;
     }

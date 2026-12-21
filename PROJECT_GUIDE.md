@@ -1,6 +1,11 @@
 # 專案檔案與互動教學
 
-這個網站有兩個入口頁：`index.html` 是首頁，`p2.html` 是音樂頁（專案中也稱 p2）。本指南依「誰載入誰、誰負責什麼」整理檔案；保留既有資料夾和相對路徑，避免搬檔後圖片、JSON 或頁面片段失效。
+本專案是純 HTML、CSS 與 JavaScript 的聖誕派對網站，共有兩個入口頁：
+
+- `index.html`：主視覺、派對提案分類與卡片。
+- `p2.html`：MilkDrop 視覺化、YouTube 播放器與歌曲清單。
+
+所有頁面都直接由瀏覽器載入，不需要編譯工具。修改時請保留既有檔案路徑與元素 ID；特別是 HTML 與 JavaScript 之間使用的 `id`、`data-file`、`data-field` 和 JSON 欄位名稱。
 
 ## 1. 檔案地圖
 
@@ -10,7 +15,7 @@
 | --- | --- | --- |
 | [`index.html`](./index.html) | 首頁結構、主視覺輪播、分類按鈕、卡片範本、樹與頁尾禮物位置 | 載入首頁 CSS 和下列 JavaScript |
 | [`css/style.css`](./css/style.css) | 首頁色彩、輪播、分類、卡片、樹的尺寸／置中、禮物圖片與版面斷點 | `data-aos` 外觀、卡片 hover、手機版規則 |
-| [`js/script.js`](./js/script.js) | 首頁共用載入與互動：載入導覽／頁尾、手機選單、Swiper | 使用 `nav.html`、`footer.html` |
+| [`js/script.js`](./js/script.js) | 首頁選單與 Swiper 輪播互動 | 讀取 `#nav`、`#menuBtn` 與 `.mySwiper` |
 | [`js/main.js`](./js/main.js) | 讀取首頁提案、分類篩選、產生卡片、啟動首頁 AOS | 使用 `js/menu.json` 和 `#card-template` |
 | [`js/home-gallery.js`](./js/home-gallery.js) | PhotoSwipe 首頁圖片燈箱 | 尋找 `.gallery-image-link` 與圖片像素尺寸 |
 | [`js/tree-parallax.js`](./js/tree-parallax.js) | 依捲動進度改變背景樹的水平視角 | 將角度寫入 `#scrollTree` 的 `--tree-angle` |
@@ -22,7 +27,7 @@
 | --- | --- | --- |
 | [`p2.html`](./p2.html) | 播放器、歌單分類、卡片容器與介紹區 | 頁面 ID 供 `p2.js`、`milkdrop.js` 尋找 |
 | [`css/p2.css`](./css/p2.css) | 音樂頁專用色彩、Winamp/MilkDrop、YouTube、歌單卡片、手機迷你播放器 | 斷點和 `body.mini-player-active` 控制小播放器 |
-| [`js/p2.js`](./js/p2.js) | 載入共用片段與歌曲資料、建立歌卡、播放 YouTube、分類切換、手機迷你播放器 | 使用 `js/list.json`；播放歌曲時發出 `song:play` |
+| [`js/p2.js`](./js/p2.js) | 載入歌曲資料、建立歌卡、播放 YouTube、切換分類與管理迷你播放器 | 使用 `js/list.json`；播放歌曲時發出 `song:play` |
 | [`js/milkdrop.js`](./js/milkdrop.js) | 載入 Butterchurn/MilkDrop、渲染視覺效果、合成示範音效 | 使用 `p2.html` 裡的 Canvas、狀態欄與按鈕 ID |
 | [`js/aos-init.js`](./js/aos-init.js) | 音樂頁播放器進入視窗時的 Flip 動畫與尺寸適配 | 監聽捲動、視窗大小與迷你播放器狀態 |
 | [`js/list.json`](./js/list.json) | 音樂頁歌曲資料 | `type` 對應 90s、british、party 分類 |
@@ -31,8 +36,6 @@
 
 | 檔案 | 用途 |
 | --- | --- |
-| [`nav.html`](./nav.html) | 由兩頁各自的 JavaScript 載入的導覽連結片段 |
-| [`footer.html`](./footer.html) | 由兩頁各自的 JavaScript 載入的頁尾文字片段 |
 | [`css/footer.css`](./css/footer.css) | 兩頁共用的頁尾排版與顏色 |
 | [`css/snow.css`](./css/snow.css) | 兩頁共用雪花容器、單片雪花動畫與減少動態效果設定 |
 
@@ -54,7 +57,7 @@
 ### 首頁資料流程
 
 1. 瀏覽器讀取 `index.html`，先建立輪播、分類按鈕、`#content` 卡片容器和 `<template id="card-template">`。
-2. `js/script.js` 載入 `nav.html`、`footer.html`，設定手機選單並建立 Swiper 輪播。
+2. `js/script.js` 設定手機選單、處理輪播圖片載入錯誤並建立 Swiper 輪播。
 3. `js/main.js` 讀取 `js/menu.json`，用 `type` 篩選目前分類，複製卡片範本後把欄位填進 `[data-field]`。
 4. `js/home-gallery.js` 將卡片圖片連結交給 PhotoSwipe；`js/tree-parallax.js` 更新背景樹角度。
 5. `css/style.css` 控制版面和 hover/AOS 外觀；`css/snow.css`、`css/footer.css` 提供共用效果。
@@ -62,7 +65,7 @@
 ### 音樂頁資料流程
 
 1. `p2.html` 建立 MilkDrop、YouTube、歌單分類與 `#playlistGrid` 容器。
-2. `js/p2.js` 透過 jQuery 載入共用導覽／頁尾，再讀取 `js/list.json` 產生歌曲卡片。
+2. `js/p2.js` 透過 jQuery 設定選單與分類互動，再讀取 `js/list.json` 產生歌曲卡片。
 3. 點歌時 `p2.js` 更新 YouTube iframe 和跑馬燈，並把頁面滑到 YouTube 視窗；手機捲出播放器後加入 `mini-player-active`。
 4. `js/milkdrop.js` 使用同一頁的 Canvas 顯示視覺效果。YouTube 開始有聲播放時，`song:play` 事件會停止 MilkDrop 示範音效，避免聲音重疊。
 5. `js/aos-init.js` 管理兩個播放器視窗的 Flip 進場；`css/p2.css` 管理播放器、歌卡和迷你播放器樣式。
@@ -87,8 +90,8 @@
 
 ### 共用內容與素材路徑
 
-- 導覽項目：改 [`nav.html`](./nav.html)；首頁由 `script.js` 載入，音樂頁由 `p2.js` 載入。
-- 頁尾文字：改 [`footer.html`](./footer.html)；外觀在 `css/footer.css`。
+- 導覽項目：首頁修改 `index.html` 的 `#nav`，音樂頁修改 `p2.html` 的 `#mainNav`。
+- 頁尾文字：首頁修改 `index.html` 的 `<footer>`，音樂頁修改 `p2.html` 的 `<footer>`；外觀兩頁共用 `css/footer.css`。
 - 圖片路徑以專案根目錄為基準（例如 `images/LOGO.png`）。加入素材後，要同步改 HTML 或 JSON 的路徑。
 - `menu.json`、`list.json` 必須保持合法 JSON：使用雙引號、最後一項不可多逗號，也不可直接寫 `//` 註解；欄位說明請維護在本指南。
 

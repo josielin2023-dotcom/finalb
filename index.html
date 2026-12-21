@@ -1,15 +1,16 @@
 <!doctype html>
 <html lang="zh-Hant">
 <head>
-    <!-- [首頁] 入口頁：主視覺與卡片結構在此，樣式、資料和互動分別由 css/style.css、js/main.js 等負責。 -->
-    <!-- 設定文件編碼、手機版畫面比例、頁面標題與搜尋摘要。 -->
+    <!-- [首頁入口] 此檔負責頁面結構與可見文字。
+         外觀由 css/style.css 與共用 CSS 控制，資料與互動由 js/main.js、js/script.js 等程式控制。 -->
+    <!-- 文件設定：繁體中文、編碼、手機版畫面比例、頁面標題與搜尋摘要。 -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>聖誕節派對!</title>
     <meta name="description" content="聖誕禮物、美食與音樂，為節日聚會帶來歡樂。">
     <meta name="theme-color" content="#173A30">
 
-    <!-- 預先連接外部資源網站，並載入字型、輪播套件與本站樣式。 -->
+    <!-- 外部資源與本站樣式：字型、Swiper、PhotoSwipe、AOS、雪花及首頁版面。 -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://script.google.com">
@@ -21,7 +22,7 @@
     <link rel="stylesheet" href="css/footer.css">
     <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
 
-    <!-- defer 讓瀏覽器先解析 HTML，再依序執行外部套件與本站程式。 -->
+    <!-- defer 會在 HTML 解析後執行一般腳本；module 腳本負責載入 PhotoSwipe。 -->
     <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js" defer></script>
     <script src="https://unpkg.com/aos@2.3.4/dist/aos.js" defer></script>
     <script src="js/script.js" defer></script>
@@ -31,7 +32,7 @@
 </head>
 
 <body id="gototop">
-    <!-- 首頁專屬的視差樹；tree-parallax.js 依捲動位置更新 CSS 角度變數。 -->
+    <!-- 首頁視差裝飾：tree-parallax.js 依捲動位置更新樹的旋轉角度。 -->
     <div class="scroll-tree-stage" aria-hidden="true">
         <img
             class="scroll-tree"
@@ -42,7 +43,7 @@
         >
     </div>
 
-    <!-- 頁首品牌連結與行動版選單按鈕；按鈕狀態供輔助科技讀取。 -->
+    <!-- 頁首品牌與行動版選單：menuBtn 的狀態會同步 aria-expanded 與 aria-label。 -->
     <header data-aos="zoom-in">
         <div class="logo">
             <a href="#gototop">
@@ -57,10 +58,14 @@
         </button>
     </header>
 
-    <!-- 導覽列內容由 script.js 從 nav.html 載入。 -->
-    <nav id="nav" aria-label="主選單" data-aos="zoom-in"></nav>
+    <!-- 主導覽：連結是目前的資料；行動版展開方式由 js/script.js 控制。 -->
+    <nav id="nav" aria-label="主選單" data-aos="zoom-in">
+        <a href="p2.html">聖誕主頁</a>
+        <a href="p2.html">派對提案</a>
+        <a href="p2.html">音樂清單</a>
+    </nav>
 
-    <!-- Swiper 輪播區：swiper-wrapper 包住各張投影片，pagination 顯示頁碼。 -->
+    <!-- 主視覺輪播：每個 swiper-slide 是一張投影片，pagination 可點選切換。 -->
     <div class="swiper mySwiper" data-aos="zoom-in">
         <div class="swiper-wrapper">
             <!-- 首張主視覺：介紹派對主題，並提供前往提案區的連結。 -->
@@ -115,10 +120,10 @@
         <div class="swiper-pagination"></div>
     </div>
 
-    <!-- 主要內容：包含派對介紹、分類按鈕與由 JavaScript 產生的提案卡片。 -->
+    <!-- 主內容區：介紹文字、分類頁籤與由 JavaScript 產生的提案卡片。 -->
     <main id="about">
         <section>
-            <!-- 分類區標題與簡短說明。 -->
+            <!-- 區塊標題：新增分類時，也要同步更新 data-file 與 JSON 的 type。 -->
             <div class="section-heading" data-aos="zoom-in">
                 <div class="section-en">CHRISTMAS PARTY GUIDE</div>
                 <h2><span class="heading-star" aria-hidden="true">★</span>聖誕派對點子</h2>
@@ -126,7 +131,7 @@
                 <div class="heading-decoration" aria-hidden="true">━━━━━━━━━ ✳ ━━━━━━━━━</div>
             </div>
 
-            <!-- 點選分類按鈕會更新目前分類，並重新篩選提案卡片。 -->
+            <!-- 分類頁籤：點擊後更新 active、aria-pressed，並重新篩選卡片。 -->
             <aside id="product" aria-label="聖誕派對分類" data-aos="zoom-in">
             <button class="list active" type="button" data-file="gift" aria-pressed="true">
                 <span class="category-en">01 / GIFTS</span>
@@ -142,7 +147,7 @@
             </button>
             </aside>
 
-            <!-- 提案內容區：初始顯示載入提示，之後由 main.js 更新。 -->
+            <!-- 提案容器：載入期間顯示提示，成功後由 js/main.js 替換成卡片。 -->
             <article>
                 <div class="content" id="content" aria-live="polite">
                     <div class="loading">
@@ -151,17 +156,17 @@
                     </div>
                 </div>
 
-                <!-- 卡片 HTML 範本；main.js 複製範本並填入 JSON 提案資料。 -->
+                <!-- 卡片範本：main.js 複製此範本，再依 data-field 對應 JSON 欄位。 -->
                 <template id="card-template">
                     <div class="card" data-aos="zoom-in">
                         <div class="imagebox">
-                            <!-- 保留原圖連結作為燈箱載入失敗或未支援 JavaScript 時的替代方式。 -->
+                            <!-- 圖片連結同時作為燈箱入口與一般瀏覽器開圖備援。 -->
                             <a class="gallery-image-link" data-field="image" data-cropped="true" target="_blank" rel="noopener noreferrer">
                                 <img data-field="image" alt="" loading="lazy" decoding="async">
                             </a>
                             <span class="card-number" aria-hidden="true"></span>
                         </div>
-                        <!-- 卡片連結目標由 menu.json 的 link 設定；有目標時會在新分頁開啟。 -->
+                        <!-- 卡片連結由 menu.json 的 link 提供；無效網址會移除可點擊狀態。 -->
                         <a class="card-info-link" data-field="link" target="_blank" rel="noopener noreferrer">
                             <div class="card-info">
                                 <div class="card-category">CHRISTMAS PICK</div>
@@ -179,16 +184,22 @@
         </section>
     </main>
 
-    <!-- 頁面內錨點連結，方便訪客快速回到最上方。 -->
+    <!-- 返回頂部錨點：gototop 位於 body 上，點擊後回到頁面最上方。 -->
     <div class="totopbt" data-aos="zoom-in"><a href="#gototop" aria-label="回到頂部">↑</a></div>
-    <!-- 禮物圖是頁尾上方的獨立裝飾，不屬於 footer.html 的共用頁尾內容。 -->
+    <!-- 頁尾禮物裝飾：獨立於共用頁尾，定位規則在 css/style.css。 -->
     <div class="footer-gift-placement" aria-hidden="true">
         <img src="images/gift.png" alt="" loading="lazy" decoding="async">
     </div>
-    <!-- 頁尾內容由 script.js 從 footer.html 載入。 -->
-    <footer id="contact"></footer>
+    <!-- 共用頁尾外觀：版面細節由 css/footer.css 控制。 -->
+    <footer id="contact">
+        <div class="footer-inner">
+            <p>聖誕節派對 · 禮物、美食與音樂</p>
+            <p><a href="mailto:vesperorion1989@gmail.com">聯絡派對主辦</a></p>
+            <p>&copy; 2026 聖誕快樂</p>
+        </div>
+    </footer>
 
-    <!-- 雪花由 CSS 動畫控制；要增減雪花時，需同步檢查 snow.css 的 nth-child 設定。 -->
+    <!-- 雪花容器：雪花數量、位置與動畫需與 css/snow.css 的 nth-child 設定同步維護。 -->
     <div class="snow-container" aria-hidden="true">
         <div class="snowflake"></div>
         <div class="snowflake"></div>

@@ -1,4 +1,5 @@
-/* [共用] index.html 與 p2.html 都有雪花容器；每個 nth-child 設定一片雪花的位置與速度。 */
+/* [共用雪花效果] index.html 與 p2.html 都載入此檔。
+   HTML 容器中的每個 snowflake 與 nth-child 逐一對應；減少動態效果時完全隱藏雪花。 */
 .snow-container {
     position: fixed;
     top: 0;

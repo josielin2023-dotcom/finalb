@@ -3,7 +3,8 @@
 <html lang="zh-Hant">
 
 <head>
-    <!-- [p2 音樂頁] 播放器與歌單的結構在此；互動分別由 p2.js、milkdrop.js、aos-init.js 控制。 -->
+    <!-- [p2 音樂頁入口] 此檔負責播放器、歌單與介紹區塊的結構。
+         資料與互動由 p2.js、milkdrop.js、aos-init.js 控制。 -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -12,26 +13,19 @@
 
     <title>聖誕節派對</title>
 
-    <!-- =================================
-         CSS
-    ================================== -->
+    <!-- 樣式表：音樂頁、AOS、雪花與共用頁尾。 -->
     <link href="css/p2.css?v=20261217" rel="stylesheet" type="text/css">
     <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
     <link href="css/snow.css" rel="stylesheet" type="text/css">
     <link href="css/footer.css" rel="stylesheet" type="text/css">
-    <!-- Website Icon -->
+    <!-- 網站圖示：使用禮物素材作為頁籤圖示。 -->
     <link rel="icon" type="image/png" href="images/gift.png">
 
-    <!-- =================================
-         jQuery（使用點擊切換、分類頁籤、AJAX 載入、
-         依資料動態產生 HTML 與篩選歌單）
-    ================================== -->
+    <!-- 函式庫腳本：jQuery 控制選單與歌單，AOS 控制進場動畫。 -->
     <script src="https://code.jquery.com/jquery-3.7.1.min.js" defer></script>
     <script src="https://unpkg.com/aos@2.3.4/dist/aos.js" defer></script>
 
-    <!-- =================================
-         Main JavaScript
-    ================================== -->
+    <!-- 主要一般腳本：先載入歌單控制，再載入畫面動畫設定。 -->
     <script src="js/p2.js" defer></script>
     <script src="js/aos-init.js" defer></script>
 
@@ -40,23 +34,20 @@
 
 <body id="gototop">
 
-    <!-- 低解析度背景取樣畫布；milkdrop.js 從主視覺 Canvas 複製畫面到這裡。 -->
+    <!-- 背景取樣畫布：milkdrop.js 會把前景 Canvas 縮小複製到這裡。 -->
     <canvas
         id="milkdropBackgroundCanvas"
         aria-hidden="true"
     ></canvas>
 
-    <!-- =================================
-         01. STICKY HEADER
-         Logo + Hamburger + Navigation
-    ================================== -->
+    <!-- 區塊 01：固定頁首、品牌、漢堡選單與導覽列。 -->
 
     <div class="site-sticky-header">
 
-        <!-- HEADER -->
+        <!-- 頁首容器 -->
         <header>
 
-            <!-- Logo -->
+            <!-- 品牌連結：回到首頁最上方。 -->
             <div class="logo">
                 <a href="index.html" aria-label="回到聖誕節派對首頁">
                     <span class="logo-en">CHRISTMAS PARTY</span>
@@ -65,7 +56,7 @@
             </div>
 
 
-            <!-- Mobile Hamburger Menu -->
+            <!-- 行動版選單按鈕：狀態由 p2.js 同步到無障碍屬性。 -->
             <button
                 type="button"
                 class="menu"
@@ -94,12 +85,16 @@
         </header>
 
 
-        <!-- 共用導覽片段由 js/p2.js 載入 nav.html；連結內容只需在 nav.html 修改。 -->
+        <!-- 共用導覽列：連結回首頁或首頁的主要區塊。 -->
 
         <nav
             id="mainNav"
             aria-label="主要導覽"
-        ></nav>
+        >
+            <a href="index.html">聖誕主頁</a>
+            <a href="index.html">派對提案</a>
+            <a href="index.html">音樂清單</a>
+        </nav>
 
     </div>
 
@@ -125,7 +120,7 @@
         >
 
 
-            <!-- WINAMP TITLE BAR -->
+            <!-- 播放器標題列：裝飾按鈕不會觸發真實視窗操作。 -->
 
             <div class="winamp-titlebar">
 
@@ -155,14 +150,12 @@
             <div class="winamp-body">
 
 
-                <!-- =================================
-                     LEFT: MILKDROP VISUALIZER
-                ================================== -->
+                <!-- 左側：MilkDrop 視覺化畫面與控制按鈕。 -->
 
                 <div class="winamp-screen-box">
 
 
-                    <!-- MilkDrop 前景畫布；CSS 控制顯示尺寸，milkdrop.js 同步實際像素解析度。 -->
+                    <!-- MilkDrop 前景畫布：CSS 控制尺寸，milkdrop.js 設定實際像素解析度。 -->
 
                     <div class="milkdrop-visualizer-frame">
 
@@ -176,7 +169,7 @@
                     </div>
 
 
-                    <!-- 狀態列與下方三個按鈕的 ID 由 milkdrop.js 綁定事件和更新文字。 -->
+                    <!-- 狀態列：播放、停止及切換預設時由 milkdrop.js 更新文字。 -->
 
                     <div
                         id="milkdropStatus"
@@ -190,7 +183,7 @@
                     </div>
 
 
-                    <!-- MilkDrop Controls -->
+                    <!-- MilkDrop 控制列：各按鈕 ID 不可任意改名。 -->
 
                     <div class="milkdrop-controls">
 
@@ -239,9 +232,7 @@
         <!-- END MILKDROP WINDOW -->
 
 
-        <!-- =================================
-             YOUTUBE MUSIC WINDOW
-        ================================== -->
+        <!-- YouTube 音樂視窗：iframe 的來源由 p2.js 播放歌曲時更新。 -->
 
         <section
             class="winamp-container youtube-window"
@@ -299,14 +290,14 @@
         >
 
 
-            <!-- Playlist Heading -->
+            <!-- 歌單標題：說明區塊用途。 -->
 
             <h1>
                 聖誕歌單
             </h1>
 
 
-            <!-- Playlist Subtitle -->
+            <!-- 歌單副標題：提供下一步操作提示。 -->
 
             <p class="playlist-subtitle">
 
@@ -316,7 +307,7 @@
 
 
 
-            <!-- 分類按鈕的 data-file 要與 js/list.json 每筆歌曲的 type 值相同。 -->
+            <!-- 分類頁籤：data-file 必須與 js/list.json 的 type 完全相同。 -->
 
             <aside aria-label="歌曲分類">
 
@@ -361,7 +352,7 @@
 
 
 
-            <!-- 歌曲卡片由 js/p2.js 讀取 js/list.json 後動態產生。 -->
+            <!-- 歌曲清單容器：js/p2.js 讀取 js/list.json 後動態產生卡片。 -->
 
             <article
                 id="playlistGrid"
@@ -435,7 +426,13 @@
          06. FOOTER
     ================================== -->
 
-    <footer></footer>
+    <footer>
+        <div class="footer-inner">
+            <p>聖誕節派對 · 禮物、美食與音樂</p>
+            <p><a href="mailto:vesperorion1989@gmail.com">聯絡派對主辦</a></p>
+            <p>&copy; 2026 聖誕快樂</p>
+        </div>
+    </footer>
 
 
 
@@ -449,7 +446,7 @@
     ></script>
 
 
-<!-- 雪花數量需與 css/snow.css 的 nth-child 位置設定一起維護。 -->
+<!-- 雪花容器：雪花數量與 css/snow.css 的 nth-child 設定需同步維護。 -->
 <div class="snow-container" aria-hidden="true">
     <div class="snowflake"></div>
     <div class="snowflake"></div>

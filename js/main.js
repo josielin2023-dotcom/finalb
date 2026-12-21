@@ -1,4 +1,5 @@
-// [首頁專用] 讀取 menu.json，依分類複製 index.html 的卡片範本並初始化 AOS。
+// [首頁專用] 負責 AOS 初始化、讀取 menu.json、篩選分類，以及複製卡片範本。
+// 卡片欄位由 index.html 中 data-field 的名稱對應到 JSON 同名欄位。
 (() => {
     // 取得卡片顯示區、卡片範本，以及分類切換按鈕。
     const container = document.querySelector("#content");

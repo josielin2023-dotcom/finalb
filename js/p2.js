@@ -1,5 +1,6 @@
-// [p2 專用] p2.html 的主要控制器：載入共用片段和 list.json，建立歌卡並控制 YouTube。
-// jQuery 功能註記：點擊切換、分類頁籤、AJAX 載入、依資料產生 HTML、篩選資料。
+// [p2 音樂頁專用] 負責手機選單、歌曲分類、歌卡、YouTube 播放與迷你播放器捲動。
+// 資料來源：js/list.json。分類值必須與 p2.html 中的 data-file 相同。
+// jQuery 用於取得元素、綁定事件、載入 JSON，以及動態建立歌曲卡片。
 $(function () {
     const $nav = $("#mainNav");
     const $menu = $(".menu");
@@ -20,10 +21,6 @@ $(function () {
         }
         return top;
     }
-
-    /* 共用區塊：jQuery AJAX 載入 nav.html、footer.html */
-    $nav.load("nav.html");
-    $("footer").load("footer.html");
 
     /* 點擊互動：手機選單點擊切換展開狀態，只切換 class，顯示方式交給 CSS */
     function setMenu(open) {

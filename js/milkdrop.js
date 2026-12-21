@@ -1,5 +1,6 @@
 
-// [p2 專用] 載入 Butterchurn MilkDrop 視覺化、播放本機合成示範音效並管理畫布尺寸。
+// [p2 音樂頁專用] 載入 Butterchurn MilkDrop、合成示範音效，並同步管理前景與背景畫布。
+// 所有元素 ID 都對應 p2.html；改名時兩個檔案必須同時更新。
 const BUTTERCHURN_URL = "https://esm.sh/butterchurn@2.6.7";
 const PRESETS_URL = "https://esm.sh/butterchurn-presets@2.4.7";
 // 限制前景和背景的繪製頻率，降低長時間播放時的效能負擔。
