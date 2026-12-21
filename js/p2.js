@@ -1,4 +1,5 @@
 // [p2 專用] p2.html 的主要控制器：載入共用片段和 list.json，建立歌卡並控制 YouTube。
+// jQuery 功能註記：點擊切換、分類頁籤、AJAX 載入、依資料產生 HTML、篩選資料。
 $(function () {
     const $nav = $("#mainNav");
     const $menu = $(".menu");
@@ -7,7 +8,6 @@ $(function () {
     let category = "90s";
     let currentYtId = "";
     const desktopViewport = window.matchMedia("(min-width: 769px)");
-    const mobileViewport = window.matchMedia("(max-width: 768px)");
     const fallbackImage = "images/gift.png";
 
     // 計算元素相對整份文件的頂端座標，供點歌後捲動定位。
@@ -21,11 +21,11 @@ $(function () {
         return top;
     }
 
-    /* 共用區塊 */
+    /* 共用區塊：jQuery AJAX 載入 nav.html、footer.html */
     $nav.load("nav.html");
     $("footer").load("footer.html");
 
-    /* 手機選單：只切換 class，顯示方式交給 CSS */
+    /* 點擊互動：手機選單點擊切換展開狀態，只切換 class，顯示方式交給 CSS */
     function setMenu(open) {
         $nav.toggleClass("show", open);
         $menu.attr("aria-expanded", String(open))
@@ -39,37 +39,6 @@ $(function () {
     desktopViewport.addEventListener("change", event => {
         if (event.matches) setMenu(false);
     });
-
-    // 手機版捲出 YouTube 視窗後，以底部迷你播放器繼續保留播放內容。
-    let miniPlayerFrame = null;
-    function updateMiniPlayer() {
-        const playerWindow = document.getElementById("youtubePlayerWindow");
-        const header = document.querySelector(".site-sticky-header");
-        if (!mobileViewport.matches || !playerWindow || !currentYtId) {
-            document.body.classList.remove("mini-player-active");
-            return;
-        }
-
-        const headerBottom = header ? header.getBoundingClientRect().bottom : 0;
-        const documentTop = getDocumentTop(playerWindow);
-        const miniThreshold = documentTop + playerWindow.offsetHeight - headerBottom - 12;
-        document.body.classList.toggle(
-            "mini-player-active",
-            window.scrollY > miniThreshold
-        );
-    }
-
-    function scheduleMiniPlayerUpdate() {
-        if (miniPlayerFrame !== null) return;
-        miniPlayerFrame = window.requestAnimationFrame(() => {
-            miniPlayerFrame = null;
-            updateMiniPlayer();
-        });
-    }
-
-    window.addEventListener("scroll", scheduleMiniPlayerUpdate, { passive: true });
-    window.addEventListener("resize", scheduleMiniPlayerUpdate);
-    mobileViewport.addEventListener("change", scheduleMiniPlayerUpdate);
 
     /* 跑馬燈 */
     // 使用 text() 寫入跑馬燈，避免歌曲資料被當成 HTML。
@@ -89,7 +58,6 @@ $(function () {
         markPlaying();
         $("#ytPlayer").attr("src",
             `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=${muted ? 1 : 0}&playsinline=1&rel=0`);
-        scheduleMiniPlayerUpdate();
         const name = `${song.title} - ${song.artist}`;
         setMarquee(muted
             ? `♪ 聖誕派對預備：${name} - 點擊播放器開啟聲音`
@@ -98,7 +66,7 @@ $(function () {
         if (!muted) document.dispatchEvent(new CustomEvent("song:play"));
     }
 
-    // 依目前 YouTube ID 標記正在播放的歌曲卡片。
+    // 依資料動態標記正在播放的歌曲卡片（jQuery each）。
     function markPlaying() {
         $grid.children(".card").each(function () {
             $(this).toggleClass("playing", $(this).data("song").youtubeId === currentYtId);
@@ -122,7 +90,7 @@ $(function () {
             );
     }
 
-    // 依目前分類重新產生卡片，並在 DOM 更新後通知 AOS 重新掃描。
+    // 篩選資料並依分類動態產生卡片（jQuery empty/append）。
     function render() {
         const list = songs.filter(song => song.type === category);
         $grid.empty().append(list.length
@@ -132,7 +100,7 @@ $(function () {
         if (window.AOS) window.AOS.refresh();
     }
 
-    /* 分類 */
+    /* 分類頁籤：點擊切換分類、更新按鈕狀態並重新篩選歌單 */
     $(".list").on("click", function () {
         category = String($(this).data("file"));
         $(".list").removeClass("active").attr("aria-pressed", "false");
@@ -140,7 +108,7 @@ $(function () {
         if (songs) render();
     });
 
-    /* 點擊與鍵盤操作 */
+    /* 點擊互動：點擊歌曲卡片切換播放內容；支援鍵盤觸發 */
     $grid.on("click", ".card", function () {
         playSong($(this).data("song"), false);
         const playerWindow = document.getElementById("youtubePlayerWindow");
@@ -159,7 +127,7 @@ $(function () {
         }
     });
 
-    /* 載入歌單，首次靜音自動播放第一首 */
+    /* AJAX 載入歌單（$.getJSON）；載入後依資料動態產生卡片，首次靜音自動播放第一首 */
     $.getJSON("js/list.json")
         .done(data => {
             if (!Array.isArray(data)) {
