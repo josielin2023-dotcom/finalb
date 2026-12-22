@@ -25,7 +25,7 @@
     --yellow: #F5C95E;
     --red: #74212A;
     --shadow: rgba(0, 0, 0, 0.38);
-    /* Typography */
+    /* 字型變數 */
     --font-main: "DotGothic16", "Noto Sans TC", sans-serif;
     --font-pixel: "Silkscreen", "DotGothic16", monospace;
     --font-mono: "Silkscreen", "DotGothic16", monospace;
@@ -419,7 +419,7 @@ img {
     }
 }
 
-/* Marquee Text */
+/* 跑馬燈文字 */
 .winamp-marquee span {
     display: inline-block;
     flex-shrink: 0;
@@ -636,7 +636,7 @@ img {
     font-size: 12px;
     line-height: 1.6;
 }
-/* Song Story */
+/* 歌曲故事文字 */
 .card .song-story {
     display: block;
     margin-top: 10px;
@@ -713,7 +713,7 @@ img {
         top: 50%;
         transform: translateY(-50%);
     }
-    /* Mobile Navigation */
+    /* 手機版導覽列 */
        #mainNav {
         display: none;
         position: absolute;   /* 原本是 fixed */
@@ -735,7 +735,7 @@ img {
         text-align: center;
         border-bottom: 1px solid rgba(255,255,255,.2);
     }
-    /* Winamp */
+    /* Winamp 播放器區塊 */
     .winamp-container {
         margin: 22px auto;
     }

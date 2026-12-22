@@ -25,6 +25,7 @@
     <!-- defer 會在 HTML 解析後執行一般腳本；module 腳本負責載入 PhotoSwipe。 -->
     <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js" defer></script>
     <script src="https://unpkg.com/aos@2.3.4/dist/aos.js" defer></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" defer></script>
     <script src="js/script.js" defer></script>
     <script src="js/main.js" defer></script>
     <script src="js/tree-parallax.js" defer></script>
@@ -58,7 +59,7 @@
         </button>
     </header>
 
-    <!-- 主導覽：連結是目前的資料；行動版展開方式由 js/script.js 控制。 -->
+    <!-- 主導覽：提供兩個頁面入口；行動版展開方式由 js/script.js 控制。 -->
     <nav id="nav" aria-label="主選單" data-aos="zoom-in">
         <a href="p2.html">聖誕主頁</a>
         <a href="p2.html">派對提案</a>
@@ -147,7 +148,7 @@
             </button>
             </aside>
 
-            <!-- 提案容器：載入期間顯示提示，成功後由 js/main.js 替換成卡片。 -->
+            <!-- 提案容器：載入期間顯示提示，成功後由 js/main.js 建立並插入卡片。 -->
             <article>
                 <div class="content" id="content" aria-live="polite">
                     <div class="loading">
@@ -156,30 +157,6 @@
                     </div>
                 </div>
 
-                <!-- 卡片範本：main.js 複製此範本，再依 data-field 對應 JSON 欄位。 -->
-                <template id="card-template">
-                    <div class="card" data-aos="zoom-in">
-                        <div class="imagebox">
-                            <!-- 圖片連結同時作為燈箱入口與一般瀏覽器開圖備援。 -->
-                            <a class="gallery-image-link" data-field="image" data-cropped="true" target="_blank" rel="noopener noreferrer">
-                                <img data-field="image" alt="" loading="lazy" decoding="async">
-                            </a>
-                            <span class="card-number" aria-hidden="true"></span>
-                        </div>
-                        <!-- 卡片連結由 menu.json 的 link 提供；無效網址會移除可點擊狀態。 -->
-                        <a class="card-info-link" data-field="link" target="_blank" rel="noopener noreferrer">
-                            <div class="card-info">
-                                <div class="card-category">CHRISTMAS PICK</div>
-                                <h3 data-field="title"></h3>
-                                <div class="card-details">
-                                    <span class="detail-label">亮點</span><span data-field="material"></span>
-                                    <span class="detail-label">對象</span><span data-field="size"></span>
-                                    <span class="detail-label">預算</span><span data-field="cost"></span>
-                                </div>
-                            </div>
-                        </a>
-                    </div>
-                </template>
             </article>
         </section>
     </main>

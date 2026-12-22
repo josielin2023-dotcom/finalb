@@ -103,7 +103,7 @@ function updateBackgroundCanvas() {
 }
 
 /* =====================================
-   01. LOAD MILKDROP
+   01. 載入 MilkDrop
 ===================================== */
 
 function initializeMilkDrop() {
@@ -186,7 +186,7 @@ async function loadMilkDrop() {
 }
 
 /* =====================================
-   02. CHANGE VISUAL PRESET
+   02. 切換視覺預設
 ===================================== */
 
 function changePreset() {
@@ -209,8 +209,8 @@ function changePreset() {
 }
 
 /* =====================================
-   03. ORIGINAL SYNTHESIZED DEMO SOUND
-   No MP3 required
+   03. 合成示範音效
+   使用 Web Audio，不載入 MP3
 ===================================== */
 
 function createOriginalAudio() {
@@ -304,7 +304,7 @@ function createOriginalAudio() {
 }
 
 /* =====================================
-   04. STOP SOUND
+   04. 停止示範音效
 ===================================== */
 
 function stopOriginalAudio() {
@@ -334,7 +334,7 @@ function stopOriginalAudio() {
 document.addEventListener("song:play", stopOriginalAudio);
 
 /* =====================================
-   05. PLAY BUTTON
+   05. 播放按鈕
 ===================================== */
 
 playButton?.addEventListener("click", async () => {
@@ -361,7 +361,7 @@ playButton?.addEventListener("click", async () => {
 });
 
 /* =====================================
-   06. STOP BUTTON
+   06. 停止按鈕
 ===================================== */
 
 stopButton?.addEventListener("click", () => {
@@ -383,7 +383,7 @@ stopButton?.addEventListener("click", () => {
 });
 
 /* =====================================
-   07. NEXT VISUAL BUTTON
+   07. 切換視覺按鈕
 ===================================== */
 
 nextButton?.addEventListener("click", async () => {
@@ -393,7 +393,7 @@ nextButton?.addEventListener("click", async () => {
 });
 
 /* =====================================
-   08. MILKDROP RENDER LOOP
+   08. MilkDrop 繪製迴圈
 ===================================== */
 
 function startRendering() {
@@ -419,7 +419,7 @@ function startRendering() {
 }
 
 /* =====================================
-   09. RESPONSIVE RESIZE
+   09. 響應式畫布尺寸
 ===================================== */
 
 function resizeVisualizer() {
@@ -450,14 +450,14 @@ if (window.ResizeObserver && milkdropFrame) {
 }
 
 /* =====================================
-   10. AUTO START VISUALIZER
+   10. 自動啟動視覺化
 ===================================== */
 
 resizeBackgroundCanvas();
 initializeMilkDrop();
 
 /* =====================================
-   11. CLEANUP
+   11. 頁面卸載清理
 ===================================== */
 
 window.addEventListener("beforeunload", () => {

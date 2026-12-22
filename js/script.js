@@ -1,7 +1,7 @@
 // [首頁專用] 負責行動版選單、輪播圖片錯誤處理與 Swiper 初始化。
 // 輪播與選單會讀取 index.html 中既有的 mySwiper、nav 和 menuBtn 元素。
 (() => {
-    // 取得導覽列與選單按鈕，供後續載入內容及控制選單使用。
+    // 取得導覽列與行動版選單按鈕。
     const nav = document.querySelector("#nav");
     const menuBtn = document.querySelector("#menuBtn");
 

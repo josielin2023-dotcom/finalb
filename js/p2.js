@@ -65,34 +65,62 @@ $(function () {
 
     // 依資料動態標記正在播放的歌曲卡片（jQuery each）。
     function markPlaying() {
-        $grid.children(".card").each(function () {
+        $grid.find(".card").each(function () {
             $(this).toggleClass("playing", $(this).data("song").youtubeId === currentYtId);
         });
     }
 
-    /* 卡片 */
-    // 建立一張歌曲卡片，圖片和文字都從 list.json 的同名欄位取值。
-    function createCard(song) {
-        const $img = $("<img>", { alt: `${song.title} 像素插畫`, loading: "lazy", decoding: "async" })
-            .one("error", function () { this.src = fallbackImage; })
-            .attr("src", song.image || fallbackImage);
-
-        return $("<div>", { class: "card", role: "button", tabindex: 0, "aria-label": `播放歌曲：${song.title}` })
-            .data("song", song)
-            .append(
-                $("<div>", { class: "imgbox" }).append($img),
-                $("<h3>").text(`▶ ${song.title || "Unknown Song"}`),
-                $("<span>").text(`${song.artist || "Unknown Artist"} (${song.year || "N/A"})`),
-                $("<span>", { class: "song-story" }).text(song.story || "A song with a special memory.")
-            );
+    // 將文字安全地轉成 HTML 內容，避免 JSON 資料被當成 HTML 執行。
+    function escapeHtml(value) {
+        return $("<div>").text(value == null ? "" : String(value)).html();
     }
 
-    // 篩選資料並依分類動態產生卡片（jQuery empty/append）。
+    /* 卡片：將一筆歌曲資料轉成安全的 HTML 字串。 */
+    function createCard(song) {
+        const title = escapeHtml(song.title || "Unknown Song");
+        const artist = escapeHtml(song.artist || "Unknown Artist");
+        const year = escapeHtml(song.year || "N/A");
+        const story = escapeHtml(song.story || "A song with a special memory.");
+        const image = escapeHtml(song.image || fallbackImage);
+
+        return `
+            <div class="card" role="button" tabindex="0" aria-label="播放歌曲：${title}">
+                <div class="imgbox">
+                    <img src="${image}" alt="${title} 像素插畫" loading="lazy" decoding="async">
+                </div>
+                <h3>▶ ${title}</h3>
+                <span>${artist} (${year})</span>
+                <span class="song-story">${story}</span>
+            </div>`;
+    }
+
+    // 篩選資料：逐筆比對 song.type 與 category，再一次更新 .content。
     function render() {
-        const list = songs.filter(song => song.type === category);
-        $grid.empty().append(list.length
-            ? list.map(createCard)
-            : $("<div>", { class: "empty", text: "NO SONGS FOUND IN THIS CATEGORY." }));
+        let html = "";
+        const matchedSongs = [];
+
+        $.each(songs, function (_, song) {
+            if (String(song?.type || "") === category) {
+                html += createCard(song);
+                matchedSongs.push(song);
+            }
+        });
+
+        const $content = $grid.find(".content");
+        $content.empty();
+        if (html) {
+            $content.append(html);
+            $content.find(".card").each(function (index) {
+                $(this).data("song", matchedSongs[index]);
+                $(this).find("img").one("error", function () {
+                    this.src = fallbackImage;
+                });
+            });
+        } else {
+            $content.append(
+                $("<div>", { class: "empty", text: "NO SONGS FOUND IN THIS CATEGORY." })
+            );
+        }
         markPlaying();
         if (window.AOS) window.AOS.refresh();
     }
@@ -128,12 +156,13 @@ $(function () {
     $.getJSON("js/list.json")
         .done(data => {
             if (!Array.isArray(data)) {
-                $grid.html('<div class="empty">PLAYLIST DATA FORMAT ERROR.</div>');
+                $grid.find(".content").html('<div class="empty">PLAYLIST DATA FORMAT ERROR.</div>');
                 return;
             }
             songs = data;
-            render();
+            // 載入完成後先自動觸發一次目前的分類標籤。
+            $(".list.active").trigger("click");
             if (songs.length) playSong(songs[0], true);
         })
-        .fail(() => $grid.html('<div class="empty">ERROR LOADING PLAYLIST. PLEASE RELOAD.</div>'));
+        .fail(() => $grid.find(".content").html('<div class="empty">ERROR LOADING PLAYLIST. PLEASE RELOAD.</div>'));
 });

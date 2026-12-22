@@ -1,5 +1,5 @@
 // [p2 音樂頁專用] 控制播放器進場效果與手機版 YouTube 尺寸。
-// 修改前先確認 p2.html 中的 winampPlayer、youtubePlayerWindow 與 ytPlayer ID。
+// 本檔使用 p2.html 中的 winampPlayer、youtubePlayerWindow 與 ytPlayer。
 
 document.addEventListener("DOMContentLoaded", () => {
     const isMobileViewport = window.matchMedia("(max-width: 768px)").matches;

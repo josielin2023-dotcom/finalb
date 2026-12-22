@@ -1,124 +1,196 @@
 # 專案檔案與互動教學
 
-本專案是純 HTML、CSS 與 JavaScript 的聖誕派對網站，共有兩個入口頁：
+本專案是純前端聖誕派對網站，瀏覽器直接載入 HTML、CSS、JavaScript 與 JSON。網站有兩個入口頁：
 
-- `index.html`：主視覺、派對提案分類與卡片。
-- `p2.html`：MilkDrop 視覺化、YouTube 播放器與歌曲清單。
+- `index.html`：主視覺輪播、禮物／美食／音樂分類及首頁卡片。
+- `p2.html`：MilkDrop 視覺化、YouTube 播放器與歌曲分類。
 
-所有頁面都直接由瀏覽器載入，不需要編譯工具。修改時請保留既有檔案路徑與元素 ID；特別是 HTML 與 JavaScript 之間使用的 `id`、`data-file`、`data-field` 和 JSON 欄位名稱。
-
-## 1. 檔案地圖
-
-### 首頁：`index.html`
-
-| 檔案 | 用途 | 主要互動 |
-| --- | --- | --- |
-| [`index.html`](./index.html) | 首頁結構、主視覺輪播、分類按鈕、卡片範本、樹與頁尾禮物位置 | 載入首頁 CSS 和下列 JavaScript |
-| [`css/style.css`](./css/style.css) | 首頁色彩、輪播、分類、卡片、樹的尺寸／置中、禮物圖片與版面斷點 | `data-aos` 外觀、卡片 hover、手機版規則 |
-| [`js/script.js`](./js/script.js) | 首頁選單與 Swiper 輪播互動 | 讀取 `#nav`、`#menuBtn` 與 `.mySwiper` |
-| [`js/main.js`](./js/main.js) | 讀取首頁提案、分類篩選、產生卡片、啟動首頁 AOS | 使用 `js/menu.json` 和 `#card-template` |
-| [`js/home-gallery.js`](./js/home-gallery.js) | PhotoSwipe 首頁圖片燈箱 | 尋找 `.gallery-image-link` 與圖片像素尺寸 |
-| [`js/tree-parallax.js`](./js/tree-parallax.js) | 依捲動進度改變背景樹的水平視角 | 將角度寫入 `#scrollTree` 的 `--tree-angle` |
-| [`js/menu.json`](./js/menu.json) | 首頁禮物、美食、音樂提案資料 | `type` 必須對應首頁分類按鈕的 `data-file` |
-
-### 音樂頁：`p2.html`（p2）
-
-| 檔案 | 用途 | 主要互動 |
-| --- | --- | --- |
-| [`p2.html`](./p2.html) | 播放器、歌單分類、卡片容器與介紹區 | 頁面 ID 供 `p2.js`、`milkdrop.js` 尋找 |
-| [`css/p2.css`](./css/p2.css) | 音樂頁專用色彩、Winamp/MilkDrop、YouTube、歌單卡片、手機迷你播放器 | 斷點和 `body.mini-player-active` 控制小播放器 |
-| [`js/p2.js`](./js/p2.js) | 載入歌曲資料、建立歌卡、播放 YouTube、切換分類與管理迷你播放器 | 使用 `js/list.json`；播放歌曲時發出 `song:play` |
-| [`js/milkdrop.js`](./js/milkdrop.js) | 載入 Butterchurn/MilkDrop、渲染視覺效果、合成示範音效 | 使用 `p2.html` 裡的 Canvas、狀態欄與按鈕 ID |
-| [`js/aos-init.js`](./js/aos-init.js) | 音樂頁播放器進入視窗時的 Flip 動畫與尺寸適配 | 監聽捲動、視窗大小與迷你播放器狀態 |
-| [`js/list.json`](./js/list.json) | 音樂頁歌曲資料 | `type` 對應 90s、british、party 分類 |
-
-### 共用資源
-
-| 檔案 | 用途 |
-| --- | --- |
-| [`css/footer.css`](./css/footer.css) | 兩頁共用的頁尾排版與顏色 |
-| [`css/snow.css`](./css/snow.css) | 兩頁共用雪花容器、單片雪花動畫與減少動態效果設定 |
-
-### 圖片素材
-
-| 檔案 | 用途 |
-| --- | --- |
-| `images/bg1.jpeg`～`images/bg4.jpeg` | 首頁輪播主視覺背景 |
-| `images/christmas-tree-parallax.png` | 首頁固定背景樹；透明背景版本，角度由 `tree-parallax.js` 控制 |
-| `images/gift.png` | 首頁貼齊頁尾上緣的禮物裝飾 |
-| `images/g1.jpeg`～`images/g6.jpeg` | `menu.json` 的禮物提案圖片 |
-| `images/f1.jpeg`～`images/f6.jpeg` | `menu.json` 的美食提案圖片 |
-| `images/m1.jpeg`～`images/m6.jpeg` | `menu.json` 的音樂提案圖片 |
-| `images/a1.png`～`images/a9.png` | `list.json` 的歌曲卡片圖片 |
-| `images/gift.png` | 音樂頁 favicon 與歌曲圖片載入失敗時的替代圖 |
-
-## 2. 兩頁如何互相配合
-
-### 首頁資料流程
-
-1. 瀏覽器讀取 `index.html`，先建立輪播、分類按鈕、`#content` 卡片容器和 `<template id="card-template">`。
-2. `js/script.js` 設定手機選單、處理輪播圖片載入錯誤並建立 Swiper 輪播。
-3. `js/main.js` 讀取 `js/menu.json`，用 `type` 篩選目前分類，複製卡片範本後把欄位填進 `[data-field]`。
-4. `js/home-gallery.js` 將卡片圖片連結交給 PhotoSwipe；`js/tree-parallax.js` 更新背景樹角度。
-5. `css/style.css` 控制版面和 hover/AOS 外觀；`css/snow.css`、`css/footer.css` 提供共用效果。
-
-### 音樂頁資料流程
-
-1. `p2.html` 建立 MilkDrop、YouTube、歌單分類與 `#playlistGrid` 容器。
-2. `js/p2.js` 透過 jQuery 設定選單與分類互動，再讀取 `js/list.json` 產生歌曲卡片。
-3. 點歌時 `p2.js` 更新 YouTube iframe 和跑馬燈，並把頁面滑到 YouTube 視窗；手機捲出播放器後加入 `mini-player-active`。
-4. `js/milkdrop.js` 使用同一頁的 Canvas 顯示視覺效果。YouTube 開始有聲播放時，`song:play` 事件會停止 MilkDrop 示範音效，避免聲音重疊。
-5. `js/aos-init.js` 管理兩個播放器視窗的 Flip 進場；`css/p2.css` 管理播放器、歌卡和迷你播放器樣式。
-
-## 3. 要改哪裡的文字、圖片或資料
+## 一、檔案角色
 
 ### 首頁
 
-- 主視覺文字、輪播圖片、分類按鈕名稱、頁面介紹：改 [`index.html`](./index.html)。
-- 卡片內容：改 [`js/menu.json`](./js/menu.json)。每筆資料的 `type`、`image`、`title`、`material`、`size`、`cost`、`link` 會填入 `index.html` 的同名 `data-field`。
-- 換卡片範本或欄位：同步修改 `index.html` 的 `#card-template` 和 [`js/main.js`](./js/main.js)。
-- PhotoSwipe 需要正確的 `imageWidth`、`imageHeight`（原圖像素尺寸）；缺少尺寸時，程式會保留一般連結但不把圖片加入燈箱。
-- 改分類名稱時，首頁按鈕 `data-file` 必須與 `menu.json` 的 `type` 相同（目前是 `gift`、`food`、`music`）。
-- 換樹或頁尾禮物：改 `index.html` 中 `#scrollTree`／`images/gift.png` 的路徑；不要把它們移進共用頁尾，樹與禮物的版面規則在 `css/style.css`。
+| 檔案 | 功能 | 教學重點 |
+| --- | --- | --- |
+| `index.html` | 首頁結構、輪播、分類按鈕、卡片容器與頁尾 | 卡片 HTML 由 JavaScript 動態建立，不是預先寫在此檔中的固定卡片 |
+| `css/style.css` | 首頁版面、配色、輪播、卡片及響應式樣式 | 修改主色、卡片尺寸或手機版版面 |
+| `js/script.js` | 行動版選單與 Swiper 輪播 | 使用 `#nav`、`#menuBtn`、`.mySwiper` |
+| `js/main.js` | 讀取首頁資料、篩選分類並建立卡片 HTML | 使用 `js/menu.json`、`#product .list`、`#content` |
+| `js/home-gallery.js` | 把卡片圖片連接 PhotoSwipe 圖片燈箱 | 圖片資料中的像素尺寸會成為燈箱尺寸 |
+| `js/tree-parallax.js` | 依捲動位置旋轉背景聖誕樹 | 將角度寫入 `#scrollTree` 的 `--tree-angle` |
+| `js/menu.json` | 首頁禮物、美食與音樂提案資料 | `type` 必須與分類按鈕的 `data-file` 相同 |
 
 ### 音樂頁
 
-- 歌曲、歌手、年份、故事、分類和縮圖：改 [`js/list.json`](./js/list.json)。
-- 每筆 `youtubeId` 填 YouTube 影片 ID（不是整段網址）；`type` 必須對應 `p2.html` 的分類按鈕 `data-file`。
-- 播放器按鈕和狀態文字：改 `p2.html` 對應 ID 的元素，再確認 `js/milkdrop.js` 使用相同 ID。
-- 頁面介紹文字與分類名稱：改 [`p2.html`](./p2.html)。
-
-### 共用內容與素材路徑
-
-- 導覽項目：首頁修改 `index.html` 的 `#nav`，音樂頁修改 `p2.html` 的 `#mainNav`。
-- 頁尾文字：首頁修改 `index.html` 的 `<footer>`，音樂頁修改 `p2.html` 的 `<footer>`；外觀兩頁共用 `css/footer.css`。
-- 圖片路徑以專案根目錄為基準（例如 `images/LOGO.png`）。加入素材後，要同步改 HTML 或 JSON 的路徑。
-- `menu.json`、`list.json` 必須保持合法 JSON：使用雙引號、最後一項不可多逗號，也不可直接寫 `//` 註解；欄位說明請維護在本指南。
-
-## 4. 效果在哪裡調整
-
-| 效果 | 控制位置 | 可調項目 |
+| 檔案 | 功能 | 教學重點 |
 | --- | --- | --- |
-| 首頁主色、字體 | `css/style.css` 的 `:root` | `--cream`、`--orange`、`--brown`、字型變數 |
-| 首頁輪播切換 | `js/script.js` | autoplay `delay`、`effect`、`speed` |
-| 首頁 AOS 進場 | `index.html` 的 `data-aos`、`js/main.js` | 動畫名稱、duration、offset；目前主要區塊用 `zoom-in` |
-| 首頁卡片黑白／彩色、放大 | `css/style.css` 的 `.card`、`.card[data-aos]:hover` | 預設 `grayscale(1)`、hover filter、scale |
-| PhotoSwipe 燈箱留白 | `js/home-gallery.js` | `paddingFn` 的垂直留白 |
-| 雪花數量、位置、速度、大小 | `index.html`／`p2.html` 的 `.snowflake` 數量與 `css/snow.css` 的 `nth-child` | `--flake-x`、`animation-duration`、`animation-delay`、`--size` |
-| 背景樹位置、大小、透明度 | `css/style.css` 的 `.scroll-tree-stage`、`.scroll-tree` | 容器寬高、透明度、置中方式 |
-| 背景樹旋轉角度 | `js/tree-parallax.js` | `angle` 的最小角度與總變化範圍 |
-| 頁尾禮物貼齊方式 | `index.html`、`css/style.css` 的 `.footer-gift-placement` | 圖片寬度、上方留白、手機版尺寸 |
-| 音樂頁顏色與字型 | `css/p2.css` 的 `:root` | `--blue`、`--red`、`--yellow`、字型與播放器尺寸 |
-| 歌單欄數與手機迷你播放器 | `css/p2.css`、`js/p2.js` | media query、`mini-player-active`、YouTube 視窗尺寸 |
-| MilkDrop 畫面更新率／背景取樣率 | `js/milkdrop.js` | `VISUALIZER_FRAME_INTERVAL`、`BACKGROUND_FRAME_INTERVAL` |
-| MilkDrop 音色 | `js/milkdrop.js` 的 `createOriginalAudio()` | 音符頻率、振盪器波形、音量與音符間隔 |
-| 音樂頁 Flip 動畫與播放器適配 | `js/aos-init.js` | duration、offset、播放器可視高度與尺寸 |
-| 頁尾外觀 | `css/footer.css` | 共用頁尾間距、顏色、手機版換行 |
+| `p2.html` | 音樂頁結構、播放器、分類按鈕與歌單容器 | 所有互動元件有對應的固定 ID |
+| `css/p2.css` | 音樂頁版面、Winamp 外觀、歌單與手機版樣式 | 修改播放器、卡片或迷你播放器版面 |
+| `js/p2.js` | 載入歌曲、篩選分類、建立歌卡並播放 YouTube | 使用 `js/list.json`、`#playlistGrid`、`#ytPlayer` |
+| `js/milkdrop.js` | 建立 MilkDrop 視覺化與合成示範音效 | 使用頁面中的兩個 Canvas、狀態列及三個控制鈕 |
+| `js/aos-init.js` | 控制播放器進場與手機版 YouTube 尺寸 | 監聽捲動、視窗尺寸及偏好減少動態效果設定 |
+| `js/list.json` | 歌曲標題、歌手、年份、故事、圖片與 YouTube ID | `type` 必須與分類按鈕的 `data-file` 相同 |
 
-兩頁都有 `prefers-reduced-motion` 設定。新增動畫時，請保留使用者要求減少動態效果時的停用／簡化行為。
+### 共用資源
 
-## 5. 建議的預覽與檢查方式
+| 檔案 | 功能 |
+| --- | --- |
+| `css/footer.css` | 首頁與音樂頁共用的頁尾版面 |
+| `css/snow.css` | 首頁與音樂頁共用的雪花動畫及減少動態效果設定 |
+| `images/` | 輪播、聖誕樹、禮物、提案卡片與歌曲縮圖素材 |
 
-- 使用 VS Code Live Server 或其他本機 HTTP 伺服器預覽。首頁和音樂頁會 `fetch` JSON 與 HTML 片段，直接用 `file://` 開啟時可能被瀏覽器的本機檔案安全規則擋住。
-- 首頁改完先測分類切換、圖片燈箱和頁尾；音樂頁改完測分類、播放、MilkDrop 三個控制，以及手機迷你播放器。
-- 檢查圖片路徑大小寫與 JSON 格式；可用瀏覽器開發者工具的 Console/Network 找載入失敗。
+## 二、新增或修改資料流程
+
+### 首頁：新增一張禮物、美食或音樂卡片
+
+1. 在 `js/menu.json` 新增一個物件。
+2. 設定符合分類的 `type`：
+   - `gift`：聖誕禮物
+   - `food`：節慶美食
+   - `music`：聖誕音樂
+3. 設定 `image`、`title`、`material`、`size`、`cost` 與 `link`。
+4. 瀏覽器載入 `index.html` 後，[`js/main.js`](./js/main.js)執行 `$.getJSON("js/menu.json")`。
+5. 點擊分類按鈕時，程式讀出按鈕的 `data-file`，再逐筆比對資料的 `type`。
+6. 符合的資料會由 `createCard()` 建立卡片字串。
+7. 卡片字串透過 `.append(html)` 插入 `index.html` 的 `#content`。
+
+例如：
+
+```json
+{
+  "type": "gift",
+  "image": "images/g1.jpeg",
+  "imageWidth": 1920,
+  "imageHeight": 795,
+  "title": "收藏品",
+  "material": "公仔、娃娃、卡片",
+  "size": "喜歡收藏的人",
+  "cost": "$300–500 元",
+  "link": "p2.html"
+}
+```
+
+標題來自 `title`；`js/main.js` 中的：
+
+```js
+<h3>${title}</h3>
+```
+
+決定標題放在卡片的 `<h3>`。
+
+### 音樂頁：新增一首歌曲
+
+1. 在 `js/list.json` 新增一個物件。
+2. 設定 `image`、`title`、`artist`、`youtubeId`、`story`、`year` 與 `type`。
+3. `youtubeId`只填 11 個字元左右的 YouTube 影片 ID，不要貼整段網址。
+4. 瀏覽器載入 `p2.html` 後，[`js/p2.js`](./js/p2.js)執行 `$.getJSON("js/list.json")`。
+5. 載入完成後，程式自動觸發目前分類按鈕。
+6. `render()`逐筆比對 `song.type === category`。
+7. `createCard()`建立卡片字串，再插入 `#playlistGrid` 內的 `.content`。
+
+標題來自 `song.title`；[`js/p2.js`](./js/p2.js)中的：
+
+```js
+<h3>▶ ${title}</h3>
+```
+
+決定標題位置。
+
+## 三、分類篩選原理
+
+首頁分類按鈕位於 `index.html`：
+
+```html
+<button class="list active" data-file="gift">聖誕禮物</button>
+```
+
+[`js/main.js`](./js/main.js)點擊時讀出：
+
+```js
+currentType = String($(this).data("file"));
+```
+
+然後逐筆比對：
+
+```js
+if (String(item?.type || "") === currentType)
+```
+
+音樂頁同樣使用：
+
+```html
+<button class="list active" data-file="90s">經典</button>
+```
+
+與：
+
+```js
+category = String($(this).data("file"));
+if (String(song?.type || "") === category)
+```
+
+因此按鈕的 `data-file` 必須與 JSON 的 `type` 完全相同。
+
+## 四、修改後如何更新
+
+- 使用 Live Server 或其他本機 HTTP 伺服器預覽。
+- 修改 JSON、HTML、CSS 或 JavaScript 後，儲存並重新整理瀏覽器。
+- 部署到正式主機後，需要重新部署或確認 Vercel 部署完成。
+- GitHub、Vercel 是區分大小寫的平台：`list.json` 和 `List.json` 是不同檔名。
+- 必須透過 HTTP 預覽。直接使用 `file://` 可能因瀏覽器安全規則而無法載入 JSON。
+
+## 五、公開與隱私
+
+瀏覽器會下載全部可存取的靜態資料與圖片。任何人都可能透過開發者工具或直接輸入網址取得：
+
+- `js/list.json`
+- `js/menu.json`
+- `images/a1.png`
+- `images/g1.jpeg`
+
+先把不公開資料留在前端 JSON 只能「暫時隱藏分類」，不能保護內容。真正需要權限控制時，資料應放在伺服器、資料庫或需要驗證的 API 中。
+
+## 六、安全的文字與 HTML 寫入
+
+目前兩份 JavaScript 都使用 `escapeHtml()` 將資料轉成安全文字，再拼進卡片 HTML：
+
+```js
+function escapeHtml(value) {
+    return $("<div>").text(value == null ? "" : String(value)).html();
+}
+```
+
+- 使用者或外部資料不要直接交給 `.html()`。
+- `.text()`、`textContent`與適當跳脫，可避免資料被解析成惡意 HTML。
+- 圖片與連結仍需驗證；目前圖片會驗證網址，YouTube 也會驗證影片 ID 格式。
+
+## 七、常見修改位置
+
+| 修改需求 | 修改位置 |
+| --- | --- |
+| 首頁文字或輪播 | `index.html` |
+| 首頁卡片欄位或圖片資料 | `js/menu.json` |
+| 首頁卡片 HTML 與篩選邏輯 | `js/main.js` |
+| 首頁配色或版面 | `css/style.css` |
+| 首頁輪播設定 | `js/script.js` |
+| 首頁圖片燈箱留白 | `js/home-gallery.js` |
+| 背景聖誕樹角度 | `js/tree-parallax.js` |
+| 音樂資料或年份 | `js/list.json` |
+| 歌曲卡片或分類邏輯 | `js/p2.js` |
+| 播放器文字或按鈕 ID | `p2.html` |
+| MilkDrop 視覺化或音效 | `js/milkdrop.js` |
+| AOS 進場與 iframe 尺寸 | `js/aos-init.js` |
+| 音樂頁配色或版面 | `css/p2.css` |
+| 雪花數量或動畫 | `p2.html`／`index.html`及`css/snow.css` |
+| 共用頁尾外觀 | `css/footer.css` |
+
+## 八、檢查清單
+
+- 新增資料後確認 JSON 格式正確：雙引號、逗號位置與欄位拼字。
+- 確認分類的 `type` 與按鈕的 `data-file` 相同。
+- 確認圖片路徑存在且大小寫正確。
+- 確認 YouTube ID不是完整網址。
+- 使用開發者工具的 Console 查看 JavaScript 錯誤。
+- 使用 Network 的 Fetch/XHR 確認 JSON 是否載入成功。
+- 首頁測試分類、燈箱、輪播與頁尾。
+- 音樂頁測試分類、YouTube 播放、MilkDrop 三個控制與手機版播放器。
+- 兩頁測試鍵盤操作、無障礙狀態與 `prefers-reduced-motion`。
