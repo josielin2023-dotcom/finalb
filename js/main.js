@@ -57,9 +57,10 @@ $(function () {
         const imageHeight = Number(item.imageHeight);
         const validSize = Number.isInteger(imageWidth) && imageWidth > 0 &&
             Number.isInteger(imageHeight) && imageHeight > 0;
+        // PhotoSwipe 讀取 data-pswp-src 開啟圖片；href 同時保留無 JavaScript 時的圖片瀏覽備援。
         const imageAttributes = validSize
-            ? ` data-pswp-width="${imageWidth}" data-pswp-height="${imageHeight}"`
-            : "";
+            ? ` data-pswp-src="${escapeHtml(image)}" data-pswp-width="${imageWidth}" data-pswp-height="${imageHeight}"`
+            : ` data-pswp-src="${escapeHtml(image)}"`;
         const linkAttributes = link
             ? ` href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer"`
             : ' aria-disabled="true"';
@@ -71,7 +72,7 @@ $(function () {
         return `
             <div class="card" data-aos="zoom-in">
                 <div class="imagebox">
-                    <a class="gallery-image-link"${imageAttributes}${linkAttributes.replace(" target=", ' target=')}>
+                    <a class="gallery-image-link" href="${escapeHtml(image)}"${imageAttributes}>
                         <img src="${escapeHtml(image)}" alt="${title}" loading="lazy" decoding="async"
                             onerror="this.closest('.imagebox').hidden=true">
                     </a>
